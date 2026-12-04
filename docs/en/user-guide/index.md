@@ -1,7 +1,7 @@
 ---
 title: "xtab user guide"
 description: "How to work with xtab: sign in, set up a workspace, a base and tables, enter records, set up fields and views, search, and move data from spreadsheets and back."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 0
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Вход"
 description: "Первое письмо от xtab — приглашение со ссылкой."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "ru"
 order: 1
 ---

@@ -1,12 +1,12 @@
 ---
 title: "Rich text"
-description: "The field Long text with formatting keeps notes, descriptions and instructions with headings, lists, links and quotes."
-version: "v0.9.0"
+description: "The field Rich text keeps notes, descriptions and instructions with headings, lists, links and quotes."
+version: "v0.9.1"
 lang: "en"
 order: 12
 ---
 
-The field **Long text with formatting** keeps notes, descriptions and instructions with headings, lists, links and quotes.
+The field **Rich text** keeps notes, descriptions and instructions with headings, lists, links and quotes.
 
 - **Edit:** select the cell and press Enter, or double-click it, to open the editor. The buttons on top: headings, bold, italic, strikethrough, code, link, lists, quote, code block, clear formatting, undo and redo.
 - **Save** with Ctrl+Enter or Tab (Tab also moves to the next cell); **cancel the edit** with Esc.

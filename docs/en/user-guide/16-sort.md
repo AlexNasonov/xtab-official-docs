@@ -1,7 +1,7 @@
 ---
 title: "Sort"
 description: "Click Sort above the table, then Add sort, choose a field and a direction. The second and further sorts order the records with equal values of the first one."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 16
 ---
@@ -22,4 +22,8 @@ If you change a value and the record should move by the sort or disappear by the
 
 ![A record stays in place until you leave the row](img/sorted-held.png)
 
-If you have no right to change the view, you can still set a filter and a sort: only you see them, and they reset when the page reloads. The bar above the table then shows **Temporary filter and sort** with a **Reset** button.
+If another user deletes the record whose cell you are editing, or their change takes it out of the view, the editor closes. What you typed is saved in that record, and the bar above the table says «The record is no longer in the view — the value was saved in it». If the record was deleted, the value is not saved: «The record was deleted or is not available — the value was not saved». The value never goes into a neighbouring record.
+
+If someone changes the fields of the table while the editor of a cell, the record window or the dialog of a new record is open, what you typed is not lost: the table updates after it closes; the record window says so at its bottom, the dialog of a new record above its fields. If the field you are typing into in the record window is deleted meanwhile, «The field was deleted in another window or by another user — the value was not saved» appears under the field, and what you typed stays in it.
+
+If you have no right to change the view, you can still set a filter and a sort: only you see them, and they reset when the page reloads. The bar above the table then shows **Temporary filter and sort** with a **Reset** button. They stay when someone changes the fields of the table meanwhile. A condition on a deleted field stays in the panel of the filter marked «Field deleted» and does not apply, and the **Filter** button shows a mark: remove or correct the condition. A sort and a grouping by a deleted field go.

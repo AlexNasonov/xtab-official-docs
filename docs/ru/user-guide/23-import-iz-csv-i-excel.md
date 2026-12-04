@@ -1,7 +1,7 @@
 ---
 title: "Импорт из CSV и Excel"
 description: "Подходят файлы CSV и XLSX до 50 МБ; кодировку и разделитель CSV xtab определяет сам."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "ru"
 order: 23
 ---

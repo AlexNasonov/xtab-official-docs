@@ -1,0 +1,30 @@
+{
+  "bundles": [
+    {
+      "bytes": 782686243,
+      "file": "xtab-v0.9.1-linux-amd64.tar.gz",
+      "platform": "linux/amd64",
+      "sha256": "b32617bd3b556eb04caa96ca1436443c48b0d805bed3b662f49a8e66d83a07f9"
+    },
+    {
+      "bytes": 767249290,
+      "file": "xtab-v0.9.1-linux-arm64.tar.gz",
+      "platform": "linux/arm64",
+      "sha256": "e901f6f5faea522272ff52914fca7d45fb14452fdf3773b57657a3bf56a36e9f"
+    }
+  ],
+  "checksums": "releases/v0.9.1/SHA256SUMS",
+  "sbom": [
+    {
+      "bytes": 629745,
+      "file": "xtab-v0.9.1-server.cdx.json",
+      "sha256": "1905c481bcd5933d5b335604b6f4fb36258bd0aa0a8fec5547d974dcb0dcb1c0"
+    },
+    {
+      "bytes": 280727,
+      "file": "xtab-v0.9.1-web.cdx.json",
+      "sha256": "e851e528a3852b4e73eba62d2a442e2dd69e63ffa15a0e89561928e0d76c718a"
+    }
+  ],
+  "version": "v0.9.1"
+}

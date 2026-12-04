@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Xtab API",
-    "description": "REST API of Xtab: workspaces, bases, tables, fields, views, records, imports and exports, members and their roles.",
+    "title": "xtab API",
+    "description": "REST API of xtab: workspaces, bases, tables, fields, views, records, imports and exports, members and their roles.",
     "license": {
       "name": "LicenseRef-Proprietary",
       "identifier": "LicenseRef-Proprietary"
     },
-    "version": "0.9.0"
+    "version": "0.9.1"
   },
   "servers": [
     {
@@ -21,7 +21,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Log in: a session cookie `__Host-xtab_session`. Every failure — wrong password, unknown\nor inactive account — gets the same answer in the same time. An account with a second\nfactor gets no session yet: `202` with the token of the waiting login.",
+        "summary": "Sign in: a session cookie `__Host-xtab_session`. Every failure — wrong password, unknown\nor inactive account — gets the same answer in the same time. An account with a second\nfactor gets no session yet: `202` with the token of the waiting sign-in.",
         "operationId": "login",
         "requestBody": {
           "content": {
@@ -35,7 +35,7 @@
         },
         "responses": {
           "200": {
-            "description": "Logged in; the session cookie is set",
+            "description": "Signed in; the session cookie is set",
             "content": {
               "application/json": {
                 "schema": {
@@ -119,7 +119,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Confirm the person of the session again with the password: for\nten minutes the session may do what needs it, e.g. export more than 1000 records. A wrong\npassword keeps the session; attempts count in the limits of login.",
+        "summary": "Confirm the person of the session again with the password: for\nten minutes the session may do what needs it, e.g. export more than 1000 records. A wrong\npassword keeps the session; attempts count in the limits of sign-in.",
         "operationId": "step_up",
         "requestBody": {
           "content": {
@@ -173,7 +173,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Set the first password of an invited account and log in.",
+        "summary": "Set the first password of an invited account and sign in.",
         "operationId": "accept_invitation",
         "requestBody": {
           "content": {
@@ -187,7 +187,7 @@
         },
         "responses": {
           "200": {
-            "description": "Account active, logged in",
+            "description": "Account active, signed in",
             "content": {
               "application/json": {
                 "schema": {
@@ -196,8 +196,28 @@
               }
             }
           },
+          "401": {
+            "description": "unauthenticated: the account was blocked or deleted during the sign-in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "422": {
             "description": "validation-failed: token-invalid or a rule of the password",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded or transaction-conflict, with Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -217,7 +237,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Request a letter with a reset link. Always `202`, at once: whether the account exists\nis not revealed.",
+        "summary": "Request an email with a reset link. Always `202`, at once: whether the account exists\nis not revealed.",
         "operationId": "reset_request",
         "requestBody": {
           "content": {
@@ -231,7 +251,7 @@
         },
         "responses": {
           "202": {
-            "description": "Accepted; a letter is sent if the account may get one"
+            "description": "Accepted; an email is sent if the account may get one"
           },
           "429": {
             "description": "rate-limited",
@@ -268,10 +288,20 @@
         },
         "responses": {
           "204": {
-            "description": "Password set; log in again"
+            "description": "Password set; sign in again"
           },
           "422": {
             "description": "validation-failed: token-invalid or a rule of the password",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded or transaction-conflict, with Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -398,7 +428,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: the current password is wrong, or the new one is too short, too long, the e-mail or breached",
+            "description": "validation-failed: the current password is wrong, or the new one is too short, too long, the email address or breached",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -425,7 +455,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "The second factor of a waiting login: a code of the authenticator app or a recovery code.\nA right one sets the session cookie; five wrong ones end the waiting login.",
+        "summary": "The second factor of a waiting sign-in: a code of the authenticator app or a recovery code.\nA right one sets the session cookie; five wrong ones end the waiting sign-in.",
         "operationId": "second_factor",
         "requestBody": {
           "content": {
@@ -439,11 +469,21 @@
         },
         "responses": {
           "200": {
-            "description": "Logged in; the session cookie is set",
+            "description": "Signed in; the session cookie is set",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthenticated: the account was blocked or deleted during the sign-in",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -459,7 +499,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: code-invalid, or token-invalid — the waiting login is over, log in again",
+            "description": "validation-failed: code-invalid, or token-invalid — the waiting sign-in is over, sign in again",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -470,6 +510,16 @@
           },
           "429": {
             "description": "rate-limited, with Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded or transaction-conflict, with Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -520,7 +570,7 @@
         "tags": [
           "me"
         ],
-        "summary": "Start the second factor by an authenticator app, with the password confirmed a moment\nbefore: a new secret to add to the app. It guards the login once a first code confirms it.",
+        "summary": "Start the second factor by an authenticator app, with the password confirmed a moment\nbefore: a new secret to add to the app. It guards the sign-in once a first code confirms it.",
         "operationId": "start_totp",
         "responses": {
           "200": {
@@ -665,7 +715,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Start a login by a passkey: the options for the browser, which offers the passkeys it has\nfor this address. The chosen passkey names the account; no e-mail is asked.",
+        "summary": "Start a sign-in by a passkey: the options for the browser, which offers the passkeys it has\nfor this address. The chosen passkey names the account; no email address is asked.",
         "operationId": "login_options",
         "responses": {
           "200": {
@@ -709,7 +759,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Log in by a passkey: the answer of the browser to the options. The device checks its\nowner, so neither the password nor the code of the app is asked; every failure gets the\nsame answer.",
+        "summary": "Sign in by a passkey: the answer of the browser to the options. The device checks its\nowner, so neither the password nor the code of the app is asked; every failure gets the\nsame answer.",
         "operationId": "passkey_login",
         "requestBody": {
           "content": {
@@ -723,7 +773,7 @@
         },
         "responses": {
           "200": {
-            "description": "Logged in; the session cookie is set",
+            "description": "Signed in; the session cookie is set",
             "content": {
               "application/json": {
                 "schema": {
@@ -1027,7 +1077,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Remove every second factor of another account of the organization — the authenticator\napp, the recovery codes, the passkeys — and close its sessions (administrator, with the\npassword confirmed a moment before). The person gets a letter and sets the factor up\nagain after a login with the password.",
+        "summary": "Remove every second factor of another account of the organization — the authenticator\napp, the recovery codes, the passkeys — and close its sessions (administrator, with the\npassword confirmed a moment before). The person gets an email and sets the factor up\nagain after a sign-in with the password.",
         "operationId": "reset_second_factor",
         "parameters": [
           {
@@ -1195,7 +1245,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Log in with a new password when the current one expired: the same answers as\n`POST /auth/login` once the new password passes the policy.",
+        "summary": "Sign in with a new password when the current one expired: the same answers as\n`POST /auth/login` once the new password passes the policy.",
         "operationId": "renew",
         "requestBody": {
           "content": {
@@ -1209,7 +1259,7 @@
         },
         "responses": {
           "200": {
-            "description": "Logged in with the new password; the session cookie is set",
+            "description": "Signed in with the new password; the session cookie is set",
             "content": {
               "application/json": {
                 "schema": {
@@ -1281,6 +1331,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again. `defaults` carries the policy to show as in the 200 answer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -1339,7 +1399,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Unlock an account locked by failed logins (administrator); an account not locked stays as\nit is.",
+        "summary": "Unlock an account locked by failed sign-ins (administrator); an account not locked stays as\nit is.",
         "operationId": "unlock",
         "parameters": [
           {
@@ -1542,7 +1602,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Give oneself a role in a workspace or a base (administrator), to see its data: the\npassword is confirmed a moment before, the audit keeps it and the owners of the place get\na letter. The flag of an administrator alone gives no access to data.",
+        "summary": "Give oneself a role in a workspace or a base (administrator), to see its data: the\npassword is confirmed a moment before, the audit keeps it and the owners of the place get\nan email. The flag of an administrator alone gives no access to data.",
         "operationId": "grant_self",
         "requestBody": {
           "content": {
@@ -1660,7 +1720,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Delete an account on the request of the person (administrator): its data is exported to\nan archive — the link goes to the person, the administrator downloads it here — and the\naccount is anonymized: no name, no e-mail, no way to log in, its e-mail free again. Its\nvalues in tables and the audit keep it as «Deleted user No. N». The sessions end and the\ntokens stop at once; the rest takes the worker a few seconds. The e-mail of the account,\ntyped again, and the password confirmed a moment before confirm it.",
+        "summary": "Delete an account on the request of the person (administrator): its data is exported to\nan archive — the link goes to the person, the administrator downloads it here — and the\naccount is anonymized: no name, no email address, no way to sign in, its email address free again. Its\nvalues in tables and the audit keep it as «Deleted user No. N». The sessions end and the\ntokens stop at once; the rest takes the worker a few seconds. The email address of the account,\ntyped again, and the password confirmed a moment before confirm it.",
         "operationId": "anonymize_user",
         "parameters": [
           {
@@ -1725,7 +1785,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: user — one's own account, or deleted already; email — not the e-mail of the account",
+            "description": "validation-failed: user — one's own account, or deleted already; email — not the email address of the account",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1870,7 +1930,7 @@
         "tags": [
           "me"
         ],
-        "summary": "Ask for an export of one's own data: a ZIP archive of JSON files — the profile, the\ngroups and roles, the sessions, the API tokens without their values and the events of the\naudit about oneself. It is ready in a few seconds and lives a day; a letter with a link\nto it goes to one's e-mail. The password confirmed a moment before confirms it.",
+        "summary": "Ask for an export of one's own data: a ZIP archive of JSON files — the profile, the\ngroups and roles, the sessions, the API tokens without their values and the events of the\naudit about oneself. It is ready in a few seconds and lives a day; an email with a link\nto it goes to one's email address. The password confirmed a moment before confirms it.",
         "operationId": "export_own_data",
         "responses": {
           "202": {
@@ -1958,7 +2018,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "The archive of the data of an account by the link of its letter, within its day: no\nsession is needed — the account may be deleted already. The token goes in the body, so\nit never reaches the logs of addresses.",
+        "summary": "The archive of the data of an account by the link of its email, within its day: no\nsession is needed — the account may be deleted already. The token goes in the body, so\nit never reaches the logs of addresses.",
         "operationId": "data_export_by_link",
         "requestBody": {
           "content": {
@@ -2323,6 +2383,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again. `defaults` carries the policy to show as in the 200 answer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -2675,7 +2745,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "The providers of the login page.",
+        "summary": "The providers of the sign-in page.",
         "operationId": "login_providers",
         "responses": {
           "200": {
@@ -2699,7 +2769,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Start a login through a provider: the browser goes to the provider, the state of the\nlogin goes into the cookie `__Host-oidc` for 10 minutes.",
+        "summary": "Start a sign-in through a provider: the browser goes to the provider, the state of the\nsign-in goes into the cookie `__Host-oidc` for 10 minutes.",
         "operationId": "start",
         "parameters": [
           {
@@ -2732,7 +2802,7 @@
           {
             "name": "silent",
             "in": "query",
-            "description": "`true` — a silent login (`prompt=none`) after the end of a session.",
+            "description": "`true` — a silent sign-in (`prompt=none`) after the end of a session.",
             "required": false,
             "schema": {
               "type": "boolean"
@@ -2741,7 +2811,7 @@
         ],
         "responses": {
           "303": {
-            "description": "To the provider; on a failure to the login page with `?sso=<code>`"
+            "description": "To the provider; on a failure to the sign-in page with `?sso=<code>`"
           }
         },
         "security": [
@@ -2754,13 +2824,13 @@
         "tags": [
           "auth"
         ],
-        "summary": "The return from a provider: a session, a binding or a confirmation, then the path the\nlogin started for.",
+        "summary": "The return from a provider: a session, a binding or a confirmation, then the path the\nsign-in started for.",
         "operationId": "callback",
         "parameters": [
           {
             "name": "code",
             "in": "query",
-            "description": "The code of the login.",
+            "description": "The code of the sign-in.",
             "required": false,
             "schema": {
               "type": "string"
@@ -2769,7 +2839,7 @@
           {
             "name": "state",
             "in": "query",
-            "description": "The `state` of the login.",
+            "description": "The `state` of the sign-in.",
             "required": false,
             "schema": {
               "type": "string"
@@ -2778,7 +2848,7 @@
           {
             "name": "iss",
             "in": "query",
-            "description": "The issuer of the answer (RFC 9207); when given, it must be the provider of the login.",
+            "description": "The issuer of the answer (RFC 9207); when given, it must be the provider of the sign-in.",
             "required": false,
             "schema": {
               "type": "string"
@@ -2796,7 +2866,7 @@
         ],
         "responses": {
           "303": {
-            "description": "To the path of the login with the session cookie; on a failure to the login page or the profile with `?sso=<code>`"
+            "description": "To the path of the sign-in with the session cookie; on a failure to the sign-in page or the profile with `?sso=<code>`"
           }
         },
         "security": [
@@ -3144,7 +3214,7 @@
         "tags": [
           "sso"
         ],
-        "summary": "Set the group of the providers a group follows: its members are then set at every login\nthrough a provider (administrator, the password confirmed a moment before).",
+        "summary": "Set the group of the providers a group follows: its members are then set at every sign-in\nthrough a provider (administrator, the password confirmed a moment before).",
         "operationId": "map_sso_group",
         "parameters": [
           {
@@ -3248,6 +3318,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again. `defaults` carries the policy to show as in the 200 answer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -3330,7 +3410,7 @@
         "tags": [
           "me"
         ],
-        "summary": "Unbind one's own account from a provider (the person confirmed a moment before). The\nlast way to log in stays: an account without a password keeps its last provider.",
+        "summary": "Unbind one's own account from a provider (the person confirmed a moment before). The\nlast way to sign in stays: an account without a password keeps its last provider.",
         "operationId": "unlink_sso_provider",
         "parameters": [
           {
@@ -3385,7 +3465,7 @@
         "tags": [
           "me"
         ],
-        "summary": "Ask to change one's own e-mail: the password confirms it; a letter with a link goes to the\nnew address and a notice to the old one. The address changes when the link is opened.",
+        "summary": "Ask to change one's own email address: the password confirms it; an email with a link goes\nto the new address and a notice to the old one. The address changes when the link is opened.",
         "operationId": "change_email",
         "requestBody": {
           "content": {
@@ -3399,7 +3479,7 @@
         },
         "responses": {
           "202": {
-            "description": "Asked: the letter is on its way"
+            "description": "Asked: the email is on its way"
           },
           "401": {
             "description": "unauthenticated",
@@ -3412,7 +3492,7 @@
             }
           },
           "409": {
-            "description": "mail-not-configured: letters are off in this installation",
+            "description": "mail-not-configured: email is off in this installation",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3422,7 +3502,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: not an e-mail, the current one, taken, or a wrong password",
+            "description": "validation-failed: not an email address, the current one, taken, or a wrong password",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3449,7 +3529,7 @@
         "tags": [
           "auth"
         ],
-        "summary": "Confirm a new e-mail by the token of the link of its letter.",
+        "summary": "Confirm a new email address by the token of the link of its email.",
         "operationId": "confirm_email",
         "requestBody": {
           "content": {
@@ -3463,7 +3543,7 @@
         },
         "responses": {
           "204": {
-            "description": "The e-mail of the account is the new one"
+            "description": "The email address of the account is the new one"
           },
           "422": {
             "description": "validation-failed: token-invalid, or the address was taken meanwhile",
@@ -3563,7 +3643,7 @@
         "tags": [
           "meta"
         ],
-        "summary": "The matrix of rights of this version, generated from the code: the rights this build\nenforces, without the ones still planned; readable by everyone who is logged in — the\nrules of access are not a secret. The texts are in the language of the user.",
+        "summary": "The matrix of rights of this version, generated from the code: the rights this build\nenforces, without the ones still planned; readable by everyone who is signed in — the\nrules of access are not a secret. The texts are in the language of the user.",
         "operationId": "permissions",
         "responses": {
           "200": {
@@ -3594,7 +3674,7 @@
         "tags": [
           "meta"
         ],
-        "summary": "The license of the installation: its state and the days left, for everyone who is logged\nin — the interface warns before changes stop; to whom it is issued and why an installed\nfile is not used — for administrators of the organization.",
+        "summary": "The license of the installation: its state and the days left, for everyone who is signed\nin — the interface warns before changes stop; to whom it is issued and why an installed\nfile is not used — for administrators of the organization.",
         "operationId": "license",
         "responses": {
           "200": {
@@ -3859,7 +3939,7 @@
         "tags": [
           "instance"
         ],
-        "summary": "Sets the announcement for every user of the installation: a banner over every page and the\nlogin page from its start to its end. Replaces the one before.",
+        "summary": "Sets the announcement for every user of the installation: a banner over every page and the\nsign-in page from its start to its end. Replaces the one before.",
         "operationId": "set_announcement",
         "requestBody": {
           "content": {
@@ -3932,7 +4012,7 @@
         "tags": [
           "meta"
         ],
-        "summary": "The announcement of the administrator of the instance that has not ended — the page shows\nit from its start — for everyone, the login page too. The page asks once a minute: the\nanswer carries its tag, and `If-None-Match` with it answers `304`.",
+        "summary": "The announcement of the administrator of the instance that has not ended — the page shows\nit from its start — for everyone, the sign-in page too. The page asks once a minute: the\nanswer carries its tag, and `If-None-Match` with it answers `304`.",
         "operationId": "announcement",
         "responses": {
           "200": {
@@ -6304,7 +6384,7 @@
         "tags": [
           "automations"
         ],
-        "summary": "Mark the step of unknown outcome of a run done (creator of the base): the letter or the\nrequest had its effect, so the run goes on from the next step without repeating it.",
+        "summary": "Mark the step of unknown outcome of a run done (creator of the base): the email or the\nrequest had its effect, so the run goes on from the next step without repeating it.",
         "operationId": "mark_done",
         "parameters": [
           {
@@ -6554,7 +6634,7 @@
         "tags": [
           "automations"
         ],
-        "summary": "Try the steps of an automation — saved or not, enabled or not — on a record (creator of\nthe base). The server runs them as a run would, with the rights of the owner: HTTP requests\ngo for real, through the policy «Outgoing addresses»; changes of records and letters are\nonly shown — nothing is written or sent, and the run log gets no run. A person has one\ntrial at a time and ten a minute, an organization a hundred an hour; the result is kept\nfor an hour and only its author reads it.",
+        "summary": "Try the steps of an automation — saved or not, enabled or not — on a record (creator of\nthe base). The server runs them as a run would, with the rights of the owner: HTTP requests\ngo for real, through the policy «Outgoing addresses»; changes of records and emails are\nonly shown — nothing is written or sent, and the run log gets no run. A person has one\ntrial at a time and ten a minute, an organization a hundred an hour; the result is kept\nfor an hour and only its author reads it.",
         "operationId": "create_test",
         "parameters": [
           {
@@ -7604,6 +7684,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -7611,7 +7701,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Change the policy of the organization on tokens (administrator). Tokens issued before\nkeep their terms.",
+        "summary": "Change the policy of the organization on tokens (administrator). Tokens issued before\nkeep their terms. Asking for less — no end required, sensitive permissions or tokens of\nservice accounts without addresses allowed again, a longer life, more issuers — needs the\npassword confirmed a moment before.",
         "operationId": "set_token_policy",
         "requestBody": {
           "content": {
@@ -7635,7 +7725,7 @@
             }
           },
           "403": {
-            "description": "forbidden: not an administrator",
+            "description": "forbidden: not an administrator; step-up-required: confirm the password to ask for less",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7742,7 +7832,7 @@
         "tags": [
           "members"
         ],
-        "summary": "The policy «Outgoing addresses»: where HTTP actions, webhooks and letters of automations\nmay go.",
+        "summary": "The policy «Outgoing addresses»: where HTTP actions, webhooks and emails of automations\nmay go.",
         "operationId": "get_outgoing",
         "responses": {
           "200": {
@@ -7751,6 +7841,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OutgoingPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -7812,7 +7912,7 @@
         "tags": [
           "members"
         ],
-        "summary": "The domains of e-mail people may be invited from.",
+        "summary": "The domains of email addresses people may be invited from.",
         "operationId": "get_invitations",
         "responses": {
           "200": {
@@ -7821,6 +7921,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InvitationPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -7894,6 +8004,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -7961,6 +8081,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BrowserMetricsPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -8044,6 +8174,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -8104,6 +8244,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -8157,6 +8307,86 @@
         }
       }
     },
+    "/org/record-history-policy": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "summary": "The depth of the history of records (every member): how many days the history of a record\nreaches back, with the bounds the installation sets.",
+        "operationId": "get_record_history",
+        "responses": {
+          "200": {
+            "description": "The policy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordHistoryPolicy"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: the stored policy does not read; an administrator saves it again",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "members"
+        ],
+        "summary": "Change the depth of the history of records (administrator): from 30 days to the longest\ndepth of the installation; older changes are forgotten at the next hourly cleaning, so a\nshorter depth than the one saved needs the password confirmed a moment before.",
+        "operationId": "set_record_history",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordHistoryPolicyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordHistoryPolicy"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: not an administrator; step-up-required: confirm the password to shorten the history",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: out-of-range",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/org/users": {
       "get": {
         "tags": [
@@ -8187,7 +8417,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "A part of the name or of the e-mail, regardless of case; at most 200 characters.",
+            "description": "A part of the name or of the email address, regardless of case; at most 200 characters.",
             "required": false,
             "schema": {
               "type": "string"
@@ -9215,6 +9445,496 @@
         }
       }
     },
+    "/tables/{table}/records/{record}/history": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "The history of a record (reader of the base): its creation, changes and deletion, newest\nfirst — who made each, when and from where, and each field from what to what. Computed and\nsystem fields are not told; a field of several values tells what it gained and lost.",
+        "operationId": "record_history",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` of the page before: the older changes after it.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Changes per page, 1 to 50; 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the history, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` out of 1–50",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` is not a cursor of this history",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/comments": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "The comments of a record (reader of the base): a page from the newest, the oldest of it\nfirst, with how many the record has and whether the reader may write one. Comments are plain\ntext with mentions of people.",
+        "operationId": "list_record_comments",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` of the page before: the older comments.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Comments per page, 1 to 50; 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of comments, the newest last",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` out of 1–50",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` is not a cursor of these comments",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Writes a comment on a record (commenter of the base and above): plain text with line breaks\nand mentions of people of the base. The author is the person of the request.",
+        "operationId": "add_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The comment written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the role is below «Commenter»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `parts` — `empty`, `too-long`, `too-many`; `parts[i].mention` — `mention-unknown`: not a person who may be mentioned here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/comments/{comment}": {
+      "delete": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Deletes a comment of a record for good: one's own (commenter of the base and above), or any\n(owner of the base).",
+        "operationId": "delete_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "403": {
+            "description": "forbidden: a comment of another to one who does not own the base, or the role is below «Commenter»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the record or the comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Changes a comment of the person on a record (its author, commenter of the base and above):\nthe comment of another is never changed.",
+        "operationId": "change_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The comment changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: a comment of another, or the role is below «Commenter»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the record or the comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: as of a new comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/mentions": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "The people who may be mentioned in a comment of a record (commenter of the base and above):\nthose with a role in the base, active, up to 20 by name.",
+        "operationId": "record_mention_candidates",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "A text the name or the email address holds, up to 100 characters; none — anyone.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The people, by name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentionCandidates"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `q` longer than 100 characters",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the role is below «Commenter»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tables/{table}/formula-preview": {
       "post": {
         "tags": [
@@ -9994,8 +10714,28 @@
               }
             }
           },
+          "400": {
+            "description": "malformed-request: the body broke off",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "404": {
             "description": "not-found: no such link or upload",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "request-timeout: the bytes stopped or came too slowly",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10014,8 +10754,18 @@
               }
             }
           },
-          "413": {
-            "description": "too-large",
+          "422": {
+            "description": "validation-failed: empty — no bytes, or too-large — beyond the limit of the question",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "too-many-uploads: the node takes no more uploads now; dependency-unavailable: no storage of files; request-timeout: the time of the transfer is over",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10032,7 +10782,7 @@
         "tags": [
           "records"
         ],
-        "summary": "Search the records of a base (reader of the base): by word forms and the start of the\nlast word, else by fragment; up to 20 records of a table and 50 in all, the best first.",
+        "summary": "Search the records of a base (reader of the base): by word forms and the start of the\nlast word, else by fragment; up to 20 records of a table and 50 in all. The record named as\nthe text comes first, then those whose names start with it, then the best by rank. Records\nfound only by the names of their linked records come last, without a fragment.",
         "operationId": "search_base",
         "parameters": [
           {
@@ -10326,7 +11076,7 @@
             }
           },
           "403": {
-            "description": "forbidden: no right to edit the records of the table",
+            "description": "forbidden: no right to edit the records of the table, or no role in its base — a person given an interface alone uploads through its element",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10336,7 +11086,7 @@
             }
           },
           "404": {
-            "description": "not-found: no such field or record",
+            "description": "not-found: no such record of the table",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10422,6 +11172,16 @@
               }
             }
           },
+          "400": {
+            "description": "malformed-request: the body broke off",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "404": {
             "description": "not-found: no such upload of this account, or it is done",
             "content": {
@@ -10453,7 +11213,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: unsupported-file or too-large",
+            "description": "validation-failed: unsupported-file, empty or too-large",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10463,7 +11223,7 @@
             }
           },
           "503": {
-            "description": "too-many-uploads: the node takes no more uploads now; dependency-unavailable: no storage of files",
+            "description": "too-many-uploads: the node takes no more uploads now; dependency-unavailable: no storage of files; request-timeout: the time of the transfer is over",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11662,7 +12422,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: the draft no longer fits the tables of the base",
+            "description": "validation-failed: the draft no longer fits the tables of the base, or a condition of a required filter or of the filter of a tab has no value",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11929,6 +12689,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -11948,6 +12728,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12039,6 +12829,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12058,6 +12868,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Count"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12149,6 +12969,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12168,6 +13008,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Groups"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12268,6 +13118,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "responses": {
@@ -12277,6 +13147,770 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element or the record",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/history": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "The history of a record of an element (its user): only the fields the element shows — a\nchange of none of them is not told — and not found outside its required filter.",
+        "operationId": "element_record_history",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` of the page before: the older changes after it.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Changes per page, 1 to 50; 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the history, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` out of 1–50, or `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element or the record",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` is not a cursor of this history",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/comments": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "The comments of a record of an element (its user): a page from the newest, the oldest of it\nfirst; not found outside its required filter.",
+        "operationId": "element_record_comments",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` of the page before: the older comments.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Comments per page, 1 to 50; 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of comments, the newest last",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` out of 1–50, or `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element or the record",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` is not a cursor of these comments",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Writes a comment on a record of an element (its user, at the level «work», where the element\nlets comment): plain text with line breaks and mentions.",
+        "operationId": "element_add_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The comment written",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the element does not let comment, or the level is below «work»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element or the record",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `parts` — `empty`, `too-long`, `too-many`; `parts[i].mention` — `mention-unknown`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/comments/{comment}": {
+      "delete": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Deletes a comment of a record of an element for good: one's own where one may comment, or\nany by the owner of the base.",
+        "operationId": "element_delete_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: a comment of another to one who does not own the base, or one who may not comment here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element, the record or the comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Changes a comment of the person on a record of an element (its author, where they may\ncomment).",
+        "operationId": "element_change_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The comment changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: a comment of another, or one who may not comment here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element, the record or the comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: as of a new comment",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/mentions": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "The people who may be mentioned in a comment of a record of an element (its user, where they\nmay comment): those with a role in the base and those given the interface, up to 20 by name.",
+        "operationId": "element_record_mention_candidates",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: the records chosen up its chain, as in its other\nrequests.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "A text the name or the email address holds, up to 100 characters; none — anyone.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The people, by name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentionCandidates"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `q` longer than 100 characters, or `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: one who may not comment here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12370,6 +14004,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12389,6 +14043,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12488,6 +14152,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12507,6 +14191,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12618,6 +14312,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12637,6 +14351,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12738,6 +14462,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12757,6 +14501,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12858,6 +14612,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12877,6 +14651,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ElementSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12980,6 +14764,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12999,6 +14803,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Pressed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13122,6 +14936,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -13151,6 +14985,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FormSubmitted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13271,6 +15115,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -13290,6 +15154,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Choices"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13316,6 +15190,499 @@
           },
           "422": {
             "description": "validation-failed: `values`, `search`, `limit`, `offset` or `check` beyond their limits, `via` — wrong-element: not an element that creates in the form; choices-too-heavy: not found in time",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/files/{file}": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "A file of a record an element shows (its user): an image, a video or a sound is shown by\nthe browser, anything else downloaded; a script in a file never runs. One range of bytes may\nbe asked for (`Range: bytes=…`); `If-None-Match` with the tag of the bytes answers `304`.",
+        "operationId": "element_file",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "description": "`fil_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` or `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` writes numbers as strings.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "206": {
+            "description": "The range of bytes asked for",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "304": {
+            "description": "The file is the one the browser has"
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element, or a file not in a field the element shows of a record it shows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "range-not-satisfiable: the range is beyond the file",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-downloads: eight are on their way, or the node is busy",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: the storage of files does not answer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/files/{file}/thumbs/{size}": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "A thumbnail of an image of a record an element shows (its user): 64, 256 or 1024 px on its\nlonger side, a JPEG or, for an image with transparency, a PNG. Made in the background after\nthe upload: until then, and for files that are no images, `404`.",
+        "operationId": "element_file_thumbnail",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "description": "`fil_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "path",
+            "description": "64, 256 or 1024",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` or `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` writes numbers as strings.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The thumbnail",
+            "content": {
+              "image/jpeg": {}
+            }
+          },
+          "304": {
+            "description": "The file is the one the browser has"
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element, a file not in a field the element shows of a record it shows, no such size, or the thumbnail is not made",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-downloads: eight are on their way, or the node is busy",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: the storage of files does not answer",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/uploads": {
+      "post": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Start an upload of a file through an element (its user at the level «work»): for a field\nof attachments the element lets change, up to the limit of the installation (100 MB by\ndefault) — for a record it shows where it lets change records, for a new record where it\nlets create them. The bytes follow by `PUT /uploads/{upload}`; the record takes the file by\na write through the same element.",
+        "operationId": "element_upload",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "The number of the element",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` or `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` writes numbers as strings.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — the draft, for a creator of the base trying it out before publishing.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "An element that follows another one: `rec_…` chosen in the element it follows, then in\nthe one that one follows, comma separated, up to 64 characters. Without it the element\nshows no records and changes none.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementUpload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The upload and its file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the element does not let change the field, or records, or create them; a form; the level «view»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: the interface, the element, or the record among those it shows",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: the element no longer fits its table",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: the name, the size, or a field that is not of attachments of the table of the element",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-uploads: four are on their way",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: no storage of files",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13524,6 +15891,10 @@
           "reorder": {
             "type": "boolean",
             "description": "Move records in the manual order of the table, which every view and element shares —\na grid or a list only, and only while no sort orders them."
+          },
+          "comment": {
+            "type": "boolean",
+            "description": "Write comments on the records it shows — a list, a kanban, a card, a grid with its record\nwindow, a form that changes or shows its record; everyone who sees a record reads its\ncomments."
           }
         },
         "additionalProperties": false
@@ -13587,7 +15958,7 @@
       },
       "Announcement": {
         "type": "object",
-        "description": "The announcement of the administrator of the instance: a banner every user sees from its\nstart to its end, on the login page too. Its text is shown as text.",
+        "description": "The announcement of the administrator of the instance: a banner every user sees from its\nstart to its end, on the sign-in page too. Its text is shown as text.",
         "required": [
           "text",
           "starts_at",
@@ -13610,14 +15981,14 @@
       },
       "AnonymizeInput": {
         "type": "object",
-        "description": "The deletion of an account on the request of the person (`POST\n/org/users/{user}/anonymize`): its e-mail typed again confirms which one.",
+        "description": "The deletion of an account on the request of the person (`POST\n/org/users/{user}/anonymize`): its email address typed again confirms which one.",
         "required": [
           "email"
         ],
         "properties": {
           "email": {
             "type": "string",
-            "description": "The e-mail of the account, as the administrator typed it."
+            "description": "The email address of the account, as the administrator typed it."
           }
         }
       },
@@ -13635,7 +16006,7 @@
           },
           "value": {
             "type": "string",
-            "description": "The expression; its value must fit the field."
+            "description": "The expression; its value must fit the field: a choice of a select is a text in quotes,\n`\"Approved\"`, one of the choices of the field."
           }
         },
         "additionalProperties": false
@@ -13802,7 +16173,7 @@
           "lockouts": {
             "type": "integer",
             "format": "int32",
-            "description": "Accounts locked by failed logins within 10 minutes that raise an alert.",
+            "description": "Accounts locked by failed sign-ins within 10 minutes that raise an alert.",
             "minimum": 0
           },
           "exports": {
@@ -14102,7 +16473,7 @@
               "string",
               "null"
             ],
-            "description": "Why the trial could not run."
+            "description": "Why the trial could not run: a sentence in the language of the request, not a code."
           },
           "condition_met": {
             "type": [
@@ -14133,7 +16504,7 @@
       },
       "AutomationTestInput": {
         "type": "object",
-        "description": "A trial of an automation on a record: the steps of a definition — saved or not — run on\nthe record by the server. Requests go for real, through the policy «Outgoing addresses»;\nchanges of records and letters are only shown, nothing is written or sent.",
+        "description": "A trial of an automation on a record: the steps of a definition — saved or not — run on\nthe record by the server. Requests go for real, through the policy «Outgoing addresses»;\nchanges of records and emails are only shown, nothing is written or sent.",
         "required": [
           "table",
           "definition",
@@ -14259,7 +16630,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/TestLetter",
-                "description": "The letter it would send."
+                "description": "The email it would send."
               },
               {
                 "type": "null"
@@ -14390,7 +16761,7 @@
       },
       "BaseFound": {
         "type": "object",
-        "description": "The records found in a base, the best first.",
+        "description": "The records found in a base: the record named as the text first, then those whose names\nstart with it, then the best.",
         "required": [
           "records"
         ],
@@ -14690,7 +17061,7 @@
               "object",
               "null"
             ],
-            "description": "Apply only if these fields still have these values; `null` — empty."
+            "description": "Apply only if these fields still have these values, the fields it does not change\ntoo; `null` — empty. A value of a field the server computes — a formula, a lookup, a\ncount, a rollup — is refused, `422` `read-only`, except `null`."
           }
         },
         "additionalProperties": false
@@ -14953,6 +17324,208 @@
         },
         "additionalProperties": false
       },
+      "Comment": {
+        "type": "object",
+        "description": "A comment of a record.",
+        "required": [
+          "id",
+          "author",
+          "parts",
+          "created_at",
+          "mine",
+          "deletable"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`cmt_…`."
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentPerson",
+            "description": "Who wrote it."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentPart"
+            },
+            "description": "Its parts in order."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When it was written, RFC 3339."
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When it was last changed, RFC 3339; absent — never."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Written by the reader: they may change it while they may comment."
+          },
+          "deletable": {
+            "type": "boolean",
+            "description": "The reader may delete it: their own while they may comment, any — the owner of the base."
+          }
+        }
+      },
+      "CommentInput": {
+        "type": "object",
+        "description": "A comment as written.",
+        "required": [
+          "parts"
+        ],
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentPartInput"
+            },
+            "description": "Its parts in order, up to 200: up to 5000 characters of text and 20 mentions. Control\ncharacters but the line break are taken out and the spaces around the whole are cut."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommentPart": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "A text, with line breaks; shown as it is, never as markup.",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "A text, with line breaks; shown as it is, never as markup."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "A person mentioned, by the name they have now.",
+            "required": [
+              "mention"
+            ],
+            "properties": {
+              "mention": {
+                "$ref": "#/components/schemas/CommentPerson",
+                "description": "A person mentioned, by the name they have now."
+              }
+            }
+          }
+        ],
+        "description": "A part of a comment: a text, or a person mentioned."
+      },
+      "CommentPartInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "A text, with line breaks.",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "A text, with line breaks."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "`usr_…` of a person who may be mentioned here.",
+            "required": [
+              "mention"
+            ],
+            "properties": {
+              "mention": {
+                "type": "string",
+                "description": "`usr_…` of a person who may be mentioned here."
+              }
+            }
+          }
+        ],
+        "description": "A part of a comment as written: a text, or a person mentioned by `usr_…`."
+      },
+      "CommentPerson": {
+        "type": "object",
+        "description": "A person a comment names: its author or one it mentions.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "`false` — no longer active in the organization."
+          }
+        }
+      },
+      "CommentRefusal": {
+        "type": "string",
+        "description": "Why the reader may not comment the record.",
+        "enum": [
+          "role",
+          "element"
+        ]
+      },
+      "Comments": {
+        "type": "object",
+        "description": "A page of the comments of a record.",
+        "required": [
+          "comments",
+          "count",
+          "can_comment"
+        ],
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "description": "The comments, the oldest of the page first: the newest is the last."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as `before` for the page of older comments; absent on the oldest page."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many comments the record has, counted up to 1000: 1000 means more than 999."
+          },
+          "can_comment": {
+            "type": "boolean",
+            "description": "Whether the reader may write a comment here."
+          },
+          "can_comment_reason": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommentRefusal",
+                "description": "Why not, when they may not."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "ConditionFailed": {
         "type": "object",
         "description": "A record whose condition failed.",
@@ -14978,12 +17551,19 @@
       },
       "ConditionInput": {
         "type": "object",
-        "description": "`{\"field\", \"op\", \"value\"}`.",
+        "description": "`{\"via\"?, \"field\", \"op\", \"value\"}`.",
         "required": [
           "field",
           "op"
         ],
         "properties": {
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`fld_…` or names of the link fields leading from the table to the table of `field`,\nin order, up to three links with a compared link; none — `field` is of the table."
+          },
           "field": {
             "type": "string",
             "description": "`fld_…` or the name of the field."
@@ -14997,7 +17577,7 @@
               "object",
               "null"
             ],
-            "description": "The value: by the type of the field and the operator; absent or `null` — the\ncondition is being filled in and does not filter yet."
+            "description": "The value: by the type of the field and the operator, or another field of the same\nrecord, `{\"field\": \"fld_…\"}` — without `via`; absent or `null` — the condition is\nbeing filled in and does not filter yet."
           }
         },
         "additionalProperties": false
@@ -15082,7 +17662,7 @@
           },
           "user_email": {
             "type": "string",
-            "description": "The present e-mail of the person; empty once the account is anonymized."
+            "description": "The present email address of the person; empty once the account is anonymized."
           },
           "requested_by": {
             "type": [
@@ -15125,7 +17705,7 @@
       },
       "DataExportLink": {
         "type": "object",
-        "description": "The link of a letter with the export of the data of an account (`POST\n/auth/data-export`).",
+        "description": "The link of an email with the export of the data of an account (`POST\n/auth/data-export`).",
         "required": [
           "token"
         ],
@@ -15269,6 +17849,25 @@
           "definition": {
             "$ref": "#/components/schemas/InterfaceDefinition",
             "description": "The whole draft."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ElementBar": {
+        "type": "object",
+        "description": "What the creator of a grid or a list hid of the line over its records — the search, the\nperson's own sort and, of a list, the number of records; nothing by default.",
+        "properties": {
+          "hidden": {
+            "type": "boolean",
+            "description": "The whole line hidden: no search, no sort of the person and, of a list, no number of\nrecords; its messages show over the records only while there are any."
+          },
+          "no_search": {
+            "type": "boolean",
+            "description": "The search hidden."
+          },
+          "no_sort": {
+            "type": "boolean",
+            "description": "The person's own sort hidden and not applied: the records go in the order of the\nelement."
           }
         },
         "additionalProperties": false
@@ -15419,6 +18018,10 @@
                 },
                 "description": "The fields shown and which of them may be changed."
               },
+              "actions": {
+                "$ref": "#/components/schemas/Actions",
+                "description": "What may be done with the record beside its fields: only `comment`."
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -15426,6 +18029,29 @@
                 ]
               }
             }
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecordFieldSpec",
+                "description": "One field of the record chosen in another element of the page, written as soon as it\nchanges."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "record_field"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "One field of the record chosen in another element of the page, written as soon as it\nchanges."
           },
           {
             "allOf": [
@@ -15593,6 +18219,13 @@
                 },
                 "description": "`fld_…` offered."
               },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FilterPathSpec"
+                },
+                "description": "Paths through links offered beside them: the person filters through these only,\neach whole, and chooses no record of a table of a path as the value."
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -15657,9 +18290,42 @@
         },
         "additionalProperties": false
       },
+      "ElementUpload": {
+        "type": "object",
+        "description": "A file asked to be uploaded through an element of an interface: the bytes follow by\n`PUT /uploads/{upload}`.",
+        "required": [
+          "name",
+          "size",
+          "field"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Its name."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Its size in bytes.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` of a field of attachments the element lets change."
+          },
+          "record": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`rec_…` of the record whose cell the file is for — one the element shows; none for a\nnew record."
+          }
+        },
+        "additionalProperties": false
+      },
       "EmailChange": {
         "type": "object",
-        "description": "A change of one's own e-mail (`POST /me/email`): the password confirms it, a letter to\nthe new address finishes it.",
+        "description": "A change of one's own email address (`POST /me/email`): the password confirms it, an email to\nthe new address finishes it.",
         "required": [
           "email",
           "password"
@@ -15667,7 +18333,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "The new e-mail."
+            "description": "The new email address."
           },
           "password": {
             "type": "string",
@@ -15679,7 +18345,7 @@
       },
       "EmailConfirm": {
         "type": "object",
-        "description": "The confirmation of a new e-mail by the link of its letter (`POST /auth/email/confirm`).",
+        "description": "The confirmation of a new email address by the link of the email sent to it (`POST /auth/email/confirm`).",
         "required": [
           "token"
         ],
@@ -15693,7 +18359,7 @@
       },
       "ExpiredPasswordBody": {
         "type": "object",
-        "description": "A login whose password expired (`POST /auth/password/expired`): the e-mail, the current\npassword and the new one.",
+        "description": "A sign-in whose password expired (`POST /auth/password/expired`): the email address, the current\npassword and the new one.",
         "required": [
           "email",
           "password",
@@ -15702,7 +18368,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "E-mail of the account."
+            "description": "Email address of the account."
           },
           "password": {
             "type": "string",
@@ -16022,7 +18688,7 @@
       },
       "FieldValidation": {
         "type": "object",
-        "description": "Which values a field takes beyond its type; an empty value always passes. `min` and\n`max` — inclusive bounds of a number, an amount, a percent (its share, as in records), a\nduration (seconds), a date or a moment; `min_length` and `max_length` — of a text, in\ncharacters; `pattern` — a regular expression the whole text must match: characters,\n`.`, classes `[…]`, `\\d`, `\\s`, `\\w` and their opposites, quantifiers up to `{255}`, groups,\n`|`, `^`, `$` and `(?i)` at the start, without back references or look-around, at most\n1,000 characters (of a text, an e-mail, a URL or a phone); `message` — shown in place of\nthe standard message when a value fails, up to 200 characters. Values already stored are\nnot checked again.",
+        "description": "Which values a field takes beyond its type; an empty value always passes. `min` and\n`max` — inclusive bounds of a number, an amount, a percent (its share, as in records), a\nduration (seconds), a date or a moment; `min_length` and `max_length` — of a text, in\ncharacters; `pattern` — a regular expression the whole text must match: characters,\n`.`, classes `[…]`, `\\d`, `\\s`, `\\w` and their opposites, quantifiers up to `{255}`, groups,\n`|`, `^`, `$` and `(?i)` at the start, without back references or look-around, at most\n1,000 characters (of a text, an email address, a URL or a phone), a pattern given anew also\nwithin the size of its repetitions unfolded; `message` — shown in place of\nthe standard message when a value fails, up to 200 characters. Values already stored are\nnot checked again.",
         "properties": {
           "min": {
             "type": [
@@ -16073,6 +18739,14 @@
         },
         "additionalProperties": false
       },
+      "FilesLook": {
+        "type": "string",
+        "description": "How the files of a field of attachments show: one under another, or one at a time.",
+        "enum": [
+          "list",
+          "carousel"
+        ]
+      },
       "FilterInput": {
         "oneOf": [
           {
@@ -16089,6 +18763,28 @@
           }
         ],
         "description": "A node of a filter as the API carries it."
+      },
+      "FilterPathSpec": {
+        "type": "object",
+        "description": "A path through links an element «filter» offers.",
+        "required": [
+          "via",
+          "field"
+        ],
+        "properties": {
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`fld_…` of the link fields walked from the table of the filter, each in the table the\none before leads to; up to three links, the field at the end counted when it is a\nlink."
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` of the field of the last table the person sets a condition on."
+          }
+        },
+        "additionalProperties": false
       },
       "FormAnswers": {
         "type": "object",
@@ -16363,6 +19059,10 @@
           "window": {
             "type": "boolean",
             "description": "Only in a window: the form stands in no cell of the page and opens from a button or\na record."
+          },
+          "actions": {
+            "$ref": "#/components/schemas/Actions",
+            "description": "What may be done with the record of `edit` and `view` beside sending the form: only\n`comment`, and only in a form that opens in a window (`window`)."
           }
         },
         "additionalProperties": false
@@ -16761,6 +19461,191 @@
         },
         "additionalProperties": false
       },
+      "History": {
+        "type": "object",
+        "description": "A page of the history of a record, newest first.",
+        "required": [
+          "entries",
+          "horizon"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryEntry"
+            },
+            "description": "The changes, newest first; the creation of the record comes last, on the last page."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Give it as `before` for the next, older page; absent on the last one."
+          },
+          "horizon": {
+            "type": "string",
+            "description": "The oldest moment the history keeps, RFC 3339: older changes are not kept."
+          }
+        }
+      },
+      "HistoryActor": {
+        "type": "object",
+        "description": "Who made a change and from where.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HistorySource",
+            "description": "Where it came from."
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/HistoryPerson",
+                "description": "The person, when a person made it — also through the API, a form of the application or\nan import."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "automation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the automation, for those who may see the automations of the base."
+          },
+          "form": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the form that sent the record, where the reader may see it."
+          }
+        }
+      },
+      "HistoryChange": {
+        "type": "string",
+        "description": "What happened to a record.",
+        "enum": [
+          "created",
+          "updated",
+          "deleted"
+        ]
+      },
+      "HistoryEntry": {
+        "type": "object",
+        "description": "One change of a record.",
+        "required": [
+          "at",
+          "by",
+          "change",
+          "fields"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "When, RFC 3339."
+          },
+          "by": {
+            "$ref": "#/components/schemas/HistoryActor",
+            "description": "Who and from where."
+          },
+          "change": {
+            "$ref": "#/components/schemas/HistoryChange",
+            "description": "What happened to the record."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryField"
+            },
+            "description": "The fields changed that the reader sees, in the order of the table; computed and system\nfields are not told. Empty for a record created with no value the reader sees, and for\na change saved by an earlier version whose values are not available."
+          }
+        }
+      },
+      "HistoryField": {
+        "type": "object",
+        "description": "A field of a change.\n\nA field of one value has `old` and `new`, `null` for empty; a field of several values has\n`added` and `removed` instead — the values it gained and lost.",
+        "required": [
+          "field"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "`fld_…`."
+          },
+          "old": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The value before, as a record carries it; `null` — empty."
+          },
+          "new": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The value after."
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Values a field of several values gained: linked records, people, choices, files by name."
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Values it lost."
+          },
+          "cut": {
+            "type": "boolean",
+            "description": "`true` — a text was cut to its first 1000 characters."
+          }
+        }
+      },
+      "HistoryPerson": {
+        "type": "object",
+        "description": "A person, as a value of a field of people names one.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "`false` — no longer active in the organization."
+          }
+        }
+      },
+      "HistorySource": {
+        "type": "string",
+        "description": "Where a change came from.",
+        "enum": [
+          "user",
+          "api",
+          "automation",
+          "form",
+          "import",
+          "system"
+        ]
+      },
       "IdentityProvider": {
         "type": "object",
         "description": "An identity provider of the organization.",
@@ -16785,7 +19670,7 @@
           },
           "name": {
             "type": "string",
-            "description": "The name on the button of the login page."
+            "description": "The name on the button of the sign-in page."
           },
           "issuer": {
             "type": "string",
@@ -16816,11 +19701,11 @@
           },
           "auto_create": {
             "type": "boolean",
-            "description": "A person unknown to the organization gets an account at the first login."
+            "description": "A person unknown to the organization gets an account at the first sign-in."
           },
           "enabled": {
             "type": "boolean",
-            "description": "The provider is on the login page."
+            "description": "The provider is on the sign-in page."
           },
           "redirect_uri": {
             "type": "string",
@@ -16828,14 +19713,14 @@
           },
           "second_factor": {
             "type": "boolean",
-            "description": "The provider confirms a second factor: a login through it counts as one for\nadministrators when its token says so by `amr` or by [`IdentityProvider::factor_acr`]."
+            "description": "The provider confirms a second factor: a sign-in through it counts as one for\nadministrators when its token says so by `amr` or by [`IdentityProvider::factor_acr`]."
           },
           "factor_acr": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The `acr` of a login with a second factor; none — the `amr` of the token decides."
+            "description": "The `acr` of a sign-in with a second factor; none — the `amr` of the token decides."
           },
           "backchannel_logout_uri": {
             "type": "string",
@@ -16902,14 +19787,14 @@
               "boolean",
               "null"
             ],
-            "description": "Accounts are made at the first login."
+            "description": "Accounts are made at the first sign-in."
           },
           "enabled": {
             "type": [
               "boolean",
               "null"
             ],
-            "description": "The provider is on the login page."
+            "description": "The provider is on the sign-in page."
           },
           "second_factor": {
             "type": [
@@ -16923,7 +19808,7 @@
               "string",
               "null"
             ],
-            "description": "The `acr` of a login with a second factor; an empty text — none."
+            "description": "The `acr` of a sign-in with a second factor; an empty text — none."
           }
         },
         "additionalProperties": false
@@ -17186,7 +20071,7 @@
           },
           "code": {
             "type": "string",
-            "description": "What it is: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`,\n`license-ending`, `backup-none`, `backup-old`, `backup-failed`, `wal-stale`,\n`restore-check-due`, `jobs-dead` or `security-alerts`."
+            "description": "What it is: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`,\n`license-ending`, `backup-none`, `backup-old`, `backup-failed`, `backup-foreign`,\n`files-missing`, `wal-stale`, `restore-check-due`, `jobs-dead` or `security-alerts`."
           },
           "count": {
             "type": [
@@ -17802,7 +20687,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "E-mail of the person."
+            "description": "Email address of the person."
           },
           "name": {
             "type": "string",
@@ -17859,7 +20744,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Domains of e-mail, `example.com`; empty — any. Letters of automations may go to\nthese domains too."
+            "description": "Domains of email addresses, `example.com`; empty — any. Emails of automations may go to\nthese domains too."
           },
           "admins_only": {
             "type": "boolean",
@@ -17981,7 +20866,7 @@
               "string",
               "null"
             ],
-            "description": "A text the primary field of a candidate holds, up to 1000 characters."
+            "description": "A text a candidate holds, up to 1000 characters: in a base — in any field but a\ncheckbox, as the cell shows it; through an element of an interface — in its primary\nfield."
           },
           "limit": {
             "type": [
@@ -18018,16 +20903,37 @@
         },
         "additionalProperties": false
       },
+      "LinkedToSpec": {
+        "type": "object",
+        "description": "The element an element of records follows, and the link field it follows it by.",
+        "required": [
+          "element",
+          "field"
+        ],
+        "properties": {
+          "element": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of a grid, a list or a kanban of the same page, not the element itself; up\nto three levels, without a circle.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…`: a link field of the table of the element into the table of that element — an\ninverse one or a link of the table to itself too."
+          }
+        },
+        "additionalProperties": false
+      },
       "ListGroupSpec": {
         "type": "object",
-        "description": "How a list groups its records.",
+        "description": "How a list or a grid groups its records.",
         "required": [
           "field"
         ],
         "properties": {
           "field": {
             "type": "string",
-            "description": "`fld_…`: one of the fields the list shows, not a long or formatted text."
+            "description": "`fld_…`: one of the fields the list or the grid shows, not a long or formatted text."
           },
           "order": {
             "$ref": "#/components/schemas/Direction",
@@ -18042,7 +20948,7 @@
       },
       "LoginBody": {
         "type": "object",
-        "description": "Login with e-mail and password.",
+        "description": "Sign-in with an email address and a password.",
         "required": [
           "email",
           "password"
@@ -18050,7 +20956,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "E-mail of the account."
+            "description": "Email address of the account."
           },
           "password": {
             "type": "string",
@@ -18062,7 +20968,7 @@
       },
       "LoginChallenge": {
         "type": "object",
-        "description": "The answer of a login whose account has a second factor (`202` of `POST /auth/login`):\nno session yet — the code follows by `POST /auth/login/second-factor` within five minutes.",
+        "description": "The answer of a sign-in whose account has a second factor (`202` of `POST /auth/login`):\nno session yet — the code follows by `POST /auth/login/second-factor` within five minutes.",
         "required": [
           "second_factor",
           "pending"
@@ -18074,13 +20980,13 @@
           },
           "pending": {
             "type": "string",
-            "description": "The token of the waiting login."
+            "description": "The token of the waiting sign-in."
           }
         }
       },
       "LoginProviders": {
         "type": "object",
-        "description": "The providers of the login page.",
+        "description": "The providers of the sign-in page.",
         "required": [
           "providers"
         ],
@@ -18131,7 +21037,7 @@
           },
           "email": {
             "type": "string",
-            "description": "E-mail."
+            "description": "Email address."
           },
           "is_org_admin": {
             "type": "boolean",
@@ -18217,10 +21123,49 @@
               "boolean",
               "null"
             ],
-            "description": "Letters about a login from a new device: on or off."
+            "description": "Emails about a sign-in from a new device: on or off."
           }
         },
         "additionalProperties": false
+      },
+      "MentionCandidate": {
+        "type": "object",
+        "description": "A person who may be mentioned in a comment of the record.",
+        "required": [
+          "id",
+          "name",
+          "email"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address, to tell people of the same name apart."
+          }
+        }
+      },
+      "MentionCandidates": {
+        "type": "object",
+        "description": "People who may be mentioned in a comment of the record.",
+        "required": [
+          "people"
+        ],
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MentionCandidate"
+            },
+            "description": "Up to 20, by name."
+          }
+        }
       },
       "Method": {
         "type": "string",
@@ -18761,6 +21706,10 @@
               }
             ]
           },
+          "formula_broken": {
+            "type": "boolean",
+            "description": "The saved formula of a formula field no longer passes the check: a field it reads was\ndeleted or changed its kind, and its values are errors. Saved again — even with the\nsame text — it reads the fields by their current names."
+          },
           "link_field": {
             "type": [
               "string",
@@ -18787,11 +21736,11 @@
               "object",
               "null"
             ],
-            "description": "The records of the linked table a link offers to choose, as it is set; a part naming a\nfield or a table that is gone is left out."
+            "description": "The records of the linked table a link offers to choose, as it is set — a part naming a\nfield or a table that is gone too, for the editor to show it."
           },
           "choose_broken": {
             "type": "boolean",
-            "description": "A part of `choose` named a field or a table that is gone and was left out: the choice\nis wider than it was set."
+            "description": "A part of `choose` names a field or a table that is gone and does not apply: the\nchoice is wider than it was set."
           },
           "default": {
             "oneOf": [
@@ -18909,7 +21858,7 @@
       },
       "OutgoingPolicyBody": {
         "type": "object",
-        "description": "Where HTTP actions, webhooks and letters of automations may go. By default nowhere\noutside: no host, letters to members only.",
+        "description": "Where HTTP actions, webhooks and emails of automations may go. By default nowhere\noutside: no host, emails to members only.",
         "properties": {
           "any_host": {
             "type": "boolean",
@@ -18927,7 +21876,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Addresses of letters besides the members and the domains of invitations; up to 200."
+            "description": "Addresses of emails besides the members and the domains of invitations; up to 200."
           }
         },
         "additionalProperties": false
@@ -18951,7 +21900,7 @@
           },
           "linked": {
             "type": "boolean",
-            "description": "The account logs in through it."
+            "description": "The account signs in through it."
           }
         }
       },
@@ -18974,7 +21923,7 @@
               "string",
               "null"
             ],
-            "description": "The browser, by the `User-Agent` of the login: `Chrome`, `Edge`, `Firefox`, `Safari`,\n`Opera`, `Yandex Browser`; absent — unknown."
+            "description": "The browser, by the `User-Agent` of the sign-in: `Chrome`, `Edge`, `Firefox`, `Safari`,\n`Opera`, `Yandex Browser`; absent — unknown."
           },
           "os": {
             "type": [
@@ -18988,7 +21937,7 @@
               "string",
               "null"
             ],
-            "description": "The address of the login."
+            "description": "The address of the sign-in."
           },
           "created_at": {
             "type": "string",
@@ -19112,13 +22061,13 @@
               "string",
               "null"
             ],
-            "description": "When it last logged in, RFC 3339; absent — never."
+            "description": "When it last signed in, RFC 3339; absent — never."
           }
         }
       },
       "PasskeyLogin": {
         "type": "object",
-        "description": "The answer of the browser to a ceremony of a passkey: a login (`POST /auth/passkeys/login`)\nor a confirmation of the person (`POST /auth/step-up/passkey`).",
+        "description": "The answer of the browser to a ceremony of a passkey: a sign-in (`POST /auth/passkeys/login`)\nor a confirmation of the person (`POST /auth/step-up/passkey`).",
         "required": [
           "ceremony",
           "credential"
@@ -19176,7 +22125,7 @@
       },
       "PasswordPolicyBody": {
         "type": "object",
-        "description": "Passwords and the lockout after failed logins. By default the NIST rules: length only,\nno expiry, no history, no lockout.",
+        "description": "Passwords and the lockout after failed sign-ins. By default the NIST rules: length only,\nno expiry, no history, no lockout.",
         "required": [
           "min_chars",
           "classes",
@@ -19201,7 +22150,7 @@
           "max_age_days": {
             "type": "integer",
             "format": "int32",
-            "description": "Days a password works before it must be changed at the next login; 0 — no limit;\nup to 3650.",
+            "description": "Days a password works before it must be changed at the next sign-in; 0 — no limit;\nup to 3650.",
             "minimum": 0
           },
           "history": {
@@ -19213,7 +22162,7 @@
           "lockout_attempts": {
             "type": "integer",
             "format": "int32",
-            "description": "Failed logins by the password after which the account locks; 0 — no lockout; 3 to\n100. A login by a passkey is not locked.",
+            "description": "Failed sign-ins by the password after which the account locks; 0 — no lockout; 3 to\n100. A sign-in by a passkey is not locked.",
             "minimum": 0
           },
           "lockout_minutes": {
@@ -19225,7 +22174,7 @@
           "max_sessions": {
             "type": "integer",
             "format": "int32",
-            "description": "Sessions of an account at once: a new login ends the oldest; 0 — no limit; up to 100;\n10 when absent.",
+            "description": "Sessions of an account at once: a new sign-in ends the oldest; 0 — no limit; up to 100;\n10 when absent.",
             "minimum": 0
           }
         },
@@ -19443,6 +22392,13 @@
               "$ref": "#/components/schemas/FieldError"
             },
             "description": "Problems of individual fields."
+          },
+          "defaults": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With `policy-unreadable`: the values the form of the policy shows in place of the stored\nones that do not read, where only the server knows them (passwords, audit, SSO)."
           }
         }
       },
@@ -19481,7 +22437,7 @@
       },
       "ProviderRef": {
         "type": "object",
-        "description": "A provider on the login page.",
+        "description": "A provider on the sign-in page.",
         "required": [
           "id",
           "name"
@@ -19747,14 +22703,14 @@
       },
       "RecipientsInput": {
         "type": "object",
-        "description": "Recipients of a letter.",
+        "description": "Recipients of an email.",
         "properties": {
           "fields": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Fields of the record that started the run, `fld_…` or names: e-mail, a user, users."
+            "description": "Fields of the record that started the run, `fld_…` or names: email, a user, users."
           },
           "addresses": {
             "type": [
@@ -19815,7 +22771,7 @@
           },
           "more": {
             "type": "object",
-            "description": "Links beyond those a cell of a link field carries, by the key of the field: how many\nmore there are; absent — the cells carry them all.",
+            "description": "Values beyond those a cell carries — links of a link field, values of a lookup past its\nfirst 100 — by the key of the field: how many more there are; absent — the cells carry\nthem all.",
             "additionalProperties": {
               "type": "integer",
               "format": "int64"
@@ -19853,7 +22809,40 @@
               "string",
               "null"
             ],
-            "description": "A search: records whose shown text, long text, choice or primary field holds it,\nregardless of case and of `ё`; up to 200 characters."
+            "description": "A search: records one of whose shown fields but a checkbox holds it as the cell shows\nthe value — numbers, amounts and dates in the format of the field, a link by the names\nof its records — regardless of case and of `ё`; up to 200 characters."
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordFieldSpec": {
+        "type": "object",
+        "description": "The element «field»: one field of the record chosen in another element of the page.",
+        "required": [
+          "record_of",
+          "field"
+        ],
+        "properties": {
+          "record_of": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The number of that element: a grid, a list or a kanban.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` of a field of its table."
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "Whether the field may be changed through the element: written as soon as it changes,\nat the level «work»; never a computed field."
+          },
+          "hide_label": {
+            "type": "boolean",
+            "description": "The name of the field is not shown over its value."
+          },
+          "files": {
+            "$ref": "#/components/schemas/FilesLook",
+            "description": "A field of attachments only: how its files show; `list` by default."
           }
         },
         "additionalProperties": false
@@ -19905,7 +22894,52 @@
               "string",
               "null"
             ],
-            "description": "A search: records whose shown text, long text, choice or primary field holds it,\nregardless of case and of `ё`; up to 200 characters."
+            "description": "A search: records one of whose shown fields but a checkbox holds it as the cell shows\nthe value — numbers, amounts and dates in the format of the field, a link by the names\nof its records — regardless of case and of `ё`; up to 200 characters."
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordHistoryPolicy": {
+        "type": "object",
+        "description": "The depth of the history of records of the organization, with the bounds the installation\nsets.",
+        "required": [
+          "days",
+          "min_days",
+          "max_days"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Days the history of a record reaches back (365 by default); older changes are forgotten\nat the next hourly cleaning.",
+            "minimum": 0
+          },
+          "min_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The shortest depth: 30 days.",
+            "minimum": 0
+          },
+          "max_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The longest depth the installation keeps.",
+            "minimum": 0
+          }
+        }
+      },
+      "RecordHistoryPolicyBody": {
+        "type": "object",
+        "description": "The depth of the history of records the organization wants.",
+        "required": [
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Days the history of a record reaches back, from `min_days` to `max_days` of the policy;\nolder changes are forgotten.",
+            "minimum": 0
           }
         },
         "additionalProperties": false
@@ -20011,7 +23045,7 @@
               "string",
               "null"
             ],
-            "description": "A search: records whose shown text, long text, choice or primary field holds it,\nregardless of case and of `ё`; up to 200 characters."
+            "description": "A search: records one of whose shown fields but a checkbox holds it as the cell shows\nthe value — numbers, amounts and dates in the format of the field, a link by the names\nof its records — regardless of case and of `ё`; up to 200 characters."
           }
         },
         "additionalProperties": false
@@ -20073,6 +23107,10 @@
             "description": "The number of the form of the page a record opens in: one that changes or reads the\nrecord chosen here; none — the record opens as before.",
             "minimum": 0
           },
+          "record_window": {
+            "type": "boolean",
+            "description": "A grid only, without `open_in`: its records open in the window of a record with the\nfields it shows, its history and — where `actions` let comment — its comments; off — a\nrecord of the grid opens only in the form of `open_in`. A grid lets comment only with it."
+          },
           "create_in": {
             "type": [
               "integer",
@@ -20100,7 +23138,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ListGroupSpec",
-                "description": "A list only: the field its records are grouped by, one of `fields`."
+                "description": "A list or a grid only: the field its records are grouped by, one of `fields`."
               },
               {
                 "type": "null"
@@ -20120,6 +23158,28 @@
               "$ref": "#/components/schemas/SortInput"
             },
             "description": "A grid or a list only: the order of its records by default, up to 3 keys of fields of\n`fields`, each once, `asc` or `desc`; empty — the sort of its view, otherwise the manual\norder of the table. A sort in a request for its records goes before it."
+          },
+          "linked_to": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LinkedToSpec",
+                "description": "A grid, a list or a kanban only: the element of the same page it follows — it shows\nonly its records whose link field holds the record chosen there, and a new record made\nthrough it is linked to that record; none — it shows its records as before."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bar": {
+            "$ref": "#/components/schemas/ElementBar",
+            "description": "A grid or a list only: what of the line over its records is hidden; nothing — all of it\nshows."
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TabSpec"
+            },
+            "description": "A grid or a list only: its tabs, in order, up to 10 — the same records under a filter of\neach; none — no tabs."
           }
         },
         "additionalProperties": false
@@ -20148,7 +23208,7 @@
       },
       "RecoveryCodes": {
         "type": "object",
-        "description": "Recovery codes, shown once: each lets one login in without the app.",
+        "description": "Recovery codes, shown once: each lets sign in once without the app.",
         "required": [
           "codes"
         ],
@@ -20220,7 +23280,7 @@
         "properties": {
           "email": {
             "type": "string",
-            "description": "E-mail of the account."
+            "description": "Email address of the account."
           }
         },
         "additionalProperties": false
@@ -20511,14 +23571,14 @@
       },
       "SecondFactorBody": {
         "type": "object",
-        "description": "The second factor of a waiting login (`POST /auth/login/second-factor`): a code of the\nauthenticator app or a recovery code.",
+        "description": "The second factor of a waiting sign-in (`POST /auth/login/second-factor`): a code of the\nauthenticator app or a recovery code.",
         "required": [
           "pending"
         ],
         "properties": {
           "pending": {
             "type": "string",
-            "description": "The token of the waiting login."
+            "description": "The token of the waiting sign-in."
           },
           "code": {
             "type": [
@@ -20597,7 +23657,7 @@
           },
           "new_device_letters": {
             "type": "boolean",
-            "description": "A letter comes after a login from a device not seen for 90 days."
+            "description": "An email comes after a sign-in from a device not seen for 90 days."
           }
         }
       },
@@ -20659,7 +23719,7 @@
       },
       "SelfGrant": {
         "type": "object",
-        "description": "A role an administrator gives themselves in a workspace or a base (`POST /org/access/self`),\nto see its data; the password is confirmed a moment before and the owners get a letter.",
+        "description": "A role an administrator gives themselves in a workspace or a base (`POST /org/access/self`),\nto see its data; the password is confirmed a moment before and the owners get an email.",
         "required": [
           "place",
           "role"
@@ -20809,7 +23869,7 @@
               "object",
               "null"
             ],
-            "description": "`opt_…` or the name of a choice, `true` or `false` for a checkbox, a text; none for\n`is_empty` and `is_not_empty`."
+            "description": "`opt_…` or the name of a choice, `true` or `false` for a checkbox, a day `YYYY-MM-DD`\nfor a date, a decimal for a number, an amount, a percent (as a share: `0.125` is\n12.5 %), a rating or a duration (its seconds), a text otherwise; none for `is_empty`\nand `is_not_empty`. A date with a time takes only `is_empty` and `is_not_empty`;\n`has` — only a text or a choice."
           }
         },
         "additionalProperties": false
@@ -21041,7 +24101,7 @@
           "session_hours": {
             "type": "integer",
             "format": "int32",
-            "description": "Hours, 1 to 24; then the browser logs in again through the provider, silently while\nthe person is logged in there.",
+            "description": "Hours, 1 to 24; then the browser signs in again through the provider, silently while\nthe person is signed in there.",
             "minimum": 0
           }
         },
@@ -21102,7 +24162,7 @@
           },
           {
             "type": "object",
-            "description": "Send a letter of plain text. It goes to members of the organization, to the domains\nof invitations and to the addresses the policy «Outgoing addresses» lists; at most 50\nrecipients.",
+            "description": "Send an email of plain text. It goes to members of the organization, to the domains\nof invitations and to the addresses the policy «Outgoing addresses» lists; at most 50\nrecipients.",
             "required": [
               "to",
               "subject",
@@ -21232,6 +24292,38 @@
           "function": {
             "type": "string",
             "description": "`empty`, `filled`, `unique`, `percent_empty`, `percent_filled`; for numbers also\n`sum`, `average`, `min`, `max`; for dates `earliest`, `latest`, `range`; for a flag\nonly `checked` and `unchecked`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "TabSpec": {
+        "type": "object",
+        "description": "A tab of a grid or a list: the same records under a filter of its own. A request for the\nrecords of the element names the tab by `tab`; the server joins its filter to the filter of\nthe source by «and». A tab narrows the list of records, their count and their groups — not\nthe reading of one record nor a change.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its number, unique among the tabs of the element.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name, up to 60 characters, not empty."
+          },
+          "filter": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FilterInput",
+                "description": "The conditions its records meet, as those of the filter of the source; none — every\nrecord of the element."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -21403,7 +24495,7 @@
       },
       "TestLetter": {
         "type": "object",
-        "description": "A letter a trial would send.",
+        "description": "An email a trial would send.",
         "required": [
           "to",
           "cc",
@@ -22064,11 +25156,11 @@
           },
           "email": {
             "type": "string",
-            "description": "E-mail."
+            "description": "Email address."
           },
           "status": {
             "type": "string",
-            "description": "`invited`, `active`, `blocked`, `deactivated` or `anonymized` (deleted on request: no\ne-mail, named by the number among the deleted)."
+            "description": "`invited`, `active`, `blocked`, `deactivated` or `anonymized` (deleted on request: no\nemail address, named by the number among the deleted)."
           },
           "is_org_admin": {
             "type": "boolean",
@@ -22086,7 +25178,7 @@
               "boolean",
               "null"
             ],
-            "description": "The login by the password is locked by failed logins. Only for an administrator who\nasked for the details."
+            "description": "The sign-in by the password is locked by failed sign-ins. Only for an administrator who\nasked for the details."
           },
           "last_seen_at": {
             "type": [
@@ -22110,7 +25202,7 @@
               "string",
               "null"
             ],
-            "description": "`active` or `blocked`. A blocked person cannot log in; their sessions end and their\ntokens stop."
+            "description": "`active` or `blocked`. A blocked person cannot sign in; their sessions end and their\ntokens stop."
           },
           "is_org_admin": {
             "type": [
@@ -22200,6 +25292,10 @@
           "config": {
             "$ref": "#/components/schemas/ViewConfig",
             "description": "Its settings."
+          },
+          "filter_broken": {
+            "type": "boolean",
+            "description": "A part of the filter or of a rule of the colour names a field or a table that is gone,\nor a field of another type now: it does not apply, the view shows more than it was\nset to. The settings give it back as it was set."
           }
         }
       },
@@ -22443,7 +25539,7 @@
     },
     {
       "name": "auth",
-      "description": "Login and session"
+      "description": "Sign-in and session"
     },
     {
       "name": "automations",
@@ -22475,7 +25571,7 @@
     },
     {
       "name": "sso",
-      "description": "Login through the identity providers of the organization (OpenID Connect)"
+      "description": "Sign-in through the identity providers of the organization (OpenID Connect)"
     },
     {
       "name": "structure",

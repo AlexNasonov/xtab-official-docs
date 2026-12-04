@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Xtab API",
+    "title": "xtab API",
     "description": "REST API xtab: рабочие пространства, базы, таблицы, поля, представления, записи, импорт и экспорт, участники и их роли.",
     "license": {
       "name": "LicenseRef-Proprietary",
       "identifier": "LicenseRef-Proprietary"
     },
-    "version": "0.9.0"
+    "version": "0.9.1"
   },
   "servers": [
     {
@@ -196,8 +196,28 @@
               }
             }
           },
+          "401": {
+            "description": "unauthenticated: учётная запись заблокирована или удалена во время входа",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "422": {
             "description": "validation-failed: token-invalid или правило пароля",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded или transaction-conflict, с Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -272,6 +292,16 @@
           },
           "422": {
             "description": "validation-failed: token-invalid или правило пароля",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded или transaction-conflict, с Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -448,6 +478,16 @@
               }
             }
           },
+          "401": {
+            "description": "unauthenticated: учётная запись заблокирована или удалена во время входа",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "403": {
             "description": "second-factor-locked: слишком много неверных кодов подряд; второй фактор сбрасывает администратор организации",
             "content": {
@@ -470,6 +510,16 @@
           },
           "429": {
             "description": "rate-limited, с Retry-After",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "overloaded или transaction-conflict, с Retry-After",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1278,6 +1328,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PasswordPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново. `defaults` несёт политику для показа в той же форме, что ответ 200",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -2323,6 +2383,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново. `defaults` несёт политику для показа в той же форме, что ответ 200",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -3241,6 +3311,16 @@
           },
           "403": {
             "description": "forbidden: не администратор",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново. `defaults` несёт политику для показа в той же форме, что ответ 200",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7604,6 +7684,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -7611,7 +7701,7 @@
         "tags": [
           "members"
         ],
-        "summary": "Изменить политику организации по токенам (администратор). Ранее выпущенные токены сохраняют свои условия.",
+        "summary": "Изменить политику организации по токенам (администратор). Ранее выпущенные токены сохраняют свои условия. Ослабление — срок больше не обязателен, чувствительные разрешения или токены служебных учётных записей снова без списка адресов, больший срок, больше выпускающих — требует пароля, подтверждённого незадолго до этого.",
         "operationId": "set_token_policy",
         "requestBody": {
           "content": {
@@ -7635,7 +7725,7 @@
             }
           },
           "403": {
-            "description": "forbidden: не администратор",
+            "description": "forbidden: не администратор; step-up-required: для ослабления подтвердите пароль",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7754,6 +7844,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -7821,6 +7921,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/InvitationPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -7894,6 +8004,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -7961,6 +8081,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BrowserMetricsPolicyBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -8044,6 +8174,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -8104,6 +8244,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
           }
         }
       },
@@ -8136,6 +8286,86 @@
           },
           "403": {
             "description": "forbidden: не администратор",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: out-of-range",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/org/record-history-policy": {
+      "get": {
+        "tags": [
+          "members"
+        ],
+        "summary": "Глубина истории записей (каждый участник): сколько дней хранит история записи, с границами, которые задаёт установка.",
+        "operationId": "get_record_history",
+        "responses": {
+          "200": {
+            "description": "Политика",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordHistoryPolicy"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "policy-unreadable: сохранённая политика не читается; администратор сохраняет её заново",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "members"
+        ],
+        "summary": "Изменить глубину истории записей (администратор): от 30 дней до наибольшей глубины установки; более старые изменения удаляются при следующей ежечасной очистке, поэтому глубина меньше сохранённой требует пароля, подтверждённого незадолго до этого.",
+        "operationId": "set_record_history",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordHistoryPolicyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Изменено",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordHistoryPolicy"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: не администратор; step-up-required: подтвердите пароль, чтобы сократить историю",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9215,6 +9445,496 @@
         }
       }
     },
+    "/tables/{table}/records/{record}/history": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "История записи (читатель базы): её создание, изменения и удаление, новые сначала — кто, когда и откуда сделал каждое и каким было и стало каждое поле. Вычисляемые и системные поля не показываются; поле с несколькими значениями показывает, что добавилось и что убрано.",
+        "operationId": "record_history",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` предыдущей страницы: более старые изменения после неё.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Изменений на странице, от 1 до 50; по умолчанию 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница истории, новые сначала",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` вне 1–50",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` — не курсор этой истории",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/comments": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Комментарии к записи (читатель базы): страница с самых новых, старые на ней первыми, с числом комментариев записи и признаком, может ли читающий написать комментарий. Комментарий — простой текст с упоминаниями людей.",
+        "operationId": "list_record_comments",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` предыдущей страницы: более старые комментарии.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Комментариев на странице, от 1 до 50; по умолчанию 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница комментариев, самый новый — последним",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` вне 1–50",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` — не курсор этих комментариев",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Написать комментарий к записи (комментатор базы и выше): простой текст с переводами строк и упоминаниями людей базы. Автор — человек, сделавший запрос.",
+        "operationId": "add_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Комментарий написан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: роль ниже «Комментатора»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `parts` — `empty`, `too-long`, `too-many`; `parts[i].mention` — `mention-unknown`: этого человека здесь упомянуть нельзя",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/comments/{comment}": {
+      "delete": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Удалить комментарий к записи безвозвратно: свой (комментатор базы и выше) или любой (владелец базы).",
+        "operationId": "delete_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено"
+          },
+          "403": {
+            "description": "forbidden: чужой комментарий, а запрос не от владельца базы, или роль ниже «Комментатора»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: запись или комментарий",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Изменить свой комментарий к записи (его автор, комментатор базы и выше): чужой комментарий не меняется никогда.",
+        "operationId": "change_record_comment",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Комментарий изменён",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: чужой комментарий или роль ниже «Комментатора»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: запись или комментарий",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: как у нового комментария",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tables/{table}/records/{record}/mentions": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Люди, которых можно упомянуть в комментарии к записи (комментатор базы и выше): активные, с ролью в базе, до 20, по имени.",
+        "operationId": "record_mention_candidates",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "description": "`tbl_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Текст, который содержат имя или e-mail, до 100 символов; без него — любой.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Люди, по имени",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentionCandidates"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `q` длиннее 100 символов",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: роль ниже «Комментатора»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tables/{table}/formula-preview": {
       "post": {
         "tags": [
@@ -9994,8 +10714,28 @@
               }
             }
           },
+          "400": {
+            "description": "malformed-request: тело запроса оборвалось",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "404": {
             "description": "not-found: такой ссылки или загрузки нет",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "request-timeout: байты перестали приходить или шли слишком медленно",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10014,8 +10754,18 @@
               }
             }
           },
-          "413": {
-            "description": "too-large",
+          "422": {
+            "description": "validation-failed: empty — байтов нет, или too-large — больше предела вопроса",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "too-many-uploads: узел сейчас не принимает новых загрузок; dependency-unavailable: нет хранилища файлов; request-timeout: истёк срок передачи",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10032,7 +10782,7 @@
         "tags": [
           "records"
         ],
-        "summary": "Поиск по записям базы (читатель базы): по словоформам и началу последнего слова, иначе по фрагменту; до 20 записей одной таблицы и 50 всего, сначала лучшие.",
+        "summary": "Поиск по записям базы (читатель базы): по словоформам и началу последнего слова, иначе по фрагменту; до 20 записей одной таблицы и 50 всего. Первой идёт запись, название которой совпадает с текстом, за ней — записи, названия которых с него начинаются, затем лучшие по рангу. Записи, найденные только по названиям связанных записей, идут последними, без фрагмента.",
         "operationId": "search_base",
         "parameters": [
           {
@@ -10326,7 +11076,7 @@
             }
           },
           "403": {
-            "description": "forbidden: нет права изменять записи таблицы",
+            "description": "forbidden: нет права изменять записи таблицы или нет роли в её базе — тот, кому выдан только интерфейс, загружает файлы через его элемент",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10336,7 +11086,7 @@
             }
           },
           "404": {
-            "description": "not-found: такого поля или записи нет",
+            "description": "not-found: такой записи таблицы нет",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10422,6 +11172,16 @@
               }
             }
           },
+          "400": {
+            "description": "malformed-request: тело запроса оборвалось",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "404": {
             "description": "not-found: такой загрузки этой учётной записи нет или она завершена",
             "content": {
@@ -10453,7 +11213,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: unsupported-file или too-large",
+            "description": "validation-failed: unsupported-file, empty или too-large",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10463,7 +11223,7 @@
             }
           },
           "503": {
-            "description": "too-many-uploads: узел сейчас не принимает новых загрузок; dependency-unavailable: нет хранилища файлов",
+            "description": "too-many-uploads: узел сейчас не принимает новых загрузок; dependency-unavailable: нет хранилища файлов; request-timeout: истёк срок передачи",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11662,7 +12422,7 @@
             }
           },
           "422": {
-            "description": "validation-failed: черновик больше не соответствует таблицам базы",
+            "description": "validation-failed: черновик больше не подходит к таблицам базы или в условии обязательного фильтра или фильтра вкладки нет значения",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11929,6 +12689,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -11948,6 +12728,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент, или у элемента нет вкладки `tab`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12039,6 +12829,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12058,6 +12868,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Count"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент, или у элемента нет вкладки `tab`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12149,6 +12969,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12168,6 +13008,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Groups"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент, или у элемента нет вкладки `tab`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12268,6 +13118,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "responses": {
@@ -12277,6 +13147,770 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или запись",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/history": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "История записи элемента (его пользователь): только поля, которые показывает элемент, — изменение, не затронувшее ни одного из них, не показывается; вне обязательного фильтра запись не найдена.",
+        "operationId": "element_record_history",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` предыдущей страницы: более старые изменения после неё.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Изменений на странице, от 1 до 50; по умолчанию 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница истории, новые сначала",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` вне 1–50, или `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или запись",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` — не курсор этой истории",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/comments": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Комментарии к записи элемента (его пользователь): страница с самых новых, старые на ней первыми; вне обязательного фильтра запись не найдена.",
+        "operationId": "element_record_comments",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "`next` предыдущей страницы: более старые комментарии.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Комментариев на странице, от 1 до 50; по умолчанию 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Страница комментариев, самый новый — последним",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comments"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `limit` вне 1–50, или `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или запись",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `before` — не курсор этих комментариев",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Написать комментарий к записи элемента (его пользователь с доступом «Работа», если элемент разрешает комментировать): простой текст с переводами строк и упоминаниями.",
+        "operationId": "element_add_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Комментарий написан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: элемент не разрешает комментировать или доступ ниже «Работы»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или запись",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: `parts` — `empty`, `too-long`, `too-many`; `parts[i].mention` — `mention-unknown`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/comments/{comment}": {
+      "delete": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Удалить комментарий к записи элемента безвозвратно: свой — там, где можно комментировать, любой — владельцу базы.",
+        "operationId": "element_delete_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Удалено"
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: чужой комментарий, а запрос не от владельца базы, или здесь нельзя комментировать",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент, запись или комментарий",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Изменить свой комментарий к записи элемента (его автор, там, где можно комментировать).",
+        "operationId": "element_change_record_comment",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "comment",
+            "in": "path",
+            "description": "`cmt_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Комментарий изменён",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: чужой комментарий или здесь нельзя комментировать",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент, запись или комментарий",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: как у нового комментария",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/records/{record}/mentions": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Люди, которых можно упомянуть в комментарии к записи элемента (его пользователь, там, где можно комментировать): с ролью в базе и те, кому выдан интерфейс, до 20, по имени.",
+        "operationId": "element_record_mention_candidates",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "record",
+            "in": "path",
+            "description": "`rec_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: записи, выбранные вверх по его цепочке, как в остальных его запросах.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Текст, который содержат имя или e-mail, до 100 символов; без него — любой.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Люди, по имени",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentionCandidates"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `q` длиннее 100 символов, или `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: здесь нельзя комментировать",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12370,6 +14004,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12389,6 +14043,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12488,6 +14152,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12507,6 +14191,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12618,6 +14312,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12637,6 +14351,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12738,6 +14462,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12757,6 +14501,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Records"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12858,6 +14612,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12877,6 +14651,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ElementSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент, или у элемента нет вкладки `tab`",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -12980,6 +14764,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -12999,6 +14803,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Pressed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13122,6 +14936,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -13151,6 +14985,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FormSubmitted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13271,6 +15115,26 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
           }
         ],
         "requestBody": {
@@ -13290,6 +15154,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Choices"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -13316,6 +15190,499 @@
           },
           "422": {
             "description": "validation-failed: `values`, `search`, `limit`, `offset` или `check` вне лимитов, `via` — wrong-element: элемент не создаёт записи в этой форме; choices-too-heavy: не найдены вовремя",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/files/{file}": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Файл записи, которую показывает элемент (его пользователь): изображение, видео и звук браузер показывает, остальное скачивается; сценарий из файла никогда не выполняется. Можно запросить один диапазон байтов (`Range: bytes=…`); `If-None-Match` с меткой байтов отвечает `304`.",
+        "operationId": "element_file",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "description": "`fil_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` или `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` записывает числа строками.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Файл",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "206": {
+            "description": "Запрошенный диапазон байтов",
+            "content": {
+              "application/octet-stream": {}
+            }
+          },
+          "304": {
+            "description": "Файл совпадает с тем, что уже есть у браузера"
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или файл не из поля, которое элемент показывает, записи, которую он показывает",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "range-not-satisfiable: диапазон за пределами файла",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-downloads: уже идут восемь скачиваний или узел занят",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: хранилище файлов не отвечает",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/files/{file}/thumbs/{size}": {
+      "get": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Миниатюра изображения записи, которую показывает элемент (его пользователь): 64, 256 или 1024 пикселя по большей стороне, JPEG или, для изображения с прозрачностью, PNG. Делается в фоне после загрузки: до этого и для файлов, которые не изображения, — `404`.",
+        "operationId": "element_file_thumbnail",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "description": "`fil_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "path",
+            "description": "64, 256 или 1024",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` или `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` записывает числа строками.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Миниатюра",
+            "content": {
+              "image/jpeg": {}
+            }
+          },
+          "304": {
+            "description": "Файл совпадает с тем, что уже есть у браузера"
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент, файл не из поля, которое элемент показывает, записи, которую он показывает, нет такого размера или миниатюра ещё не сделана",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-downloads: уже идут восемь скачиваний или узел занят",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: хранилище файлов не отвечает",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interfaces/{interface}/elements/{element}/uploads": {
+      "post": {
+        "tags": [
+          "interfaces"
+        ],
+        "summary": "Начать загрузку файла через элемент (его пользователь с уровнем «работа»): для поля вложений, которое элемент разрешает менять, до предела установки (по умолчанию 100 МБ) — для записи, которую он показывает, если он разрешает менять записи, для новой записи — если разрешает их создавать. Байты передаются `PUT /uploads/{upload}`; файл попадает в запись записью через тот же элемент.",
+        "operationId": "element_upload",
+        "parameters": [
+          {
+            "name": "interface",
+            "in": "path",
+            "description": "`ifc_…`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "element",
+            "in": "path",
+            "description": "Номер элемента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "field_key",
+            "in": "query",
+            "description": "`id` или `name`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numbers",
+            "in": "query",
+            "description": "`string` записывает числа строками.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "description": "`true` — черновик: создатель базы пробует его до публикации.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "of",
+            "in": "query",
+            "description": "Элемент, который следует за другим: `rec_…`, выбранная в элементе, за которым он следует, затем — в том, за которым следует тот, через запятую, до 64 символов. Без него элемент не показывает записей и ничего не меняет.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "Сетка или список с вкладками: номер вкладки, записи которой перечисляются, — записи, их число и группы — с её фильтром; без него — все записи элемента. Одну запись и изменения он не сужает.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementUpload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Загрузка и её файл",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed-request: `of` не подходит к элементам, за которыми следует элемент",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: элемент не разрешает менять это поле, записи или создавать их; форма; уровень «просмотр»",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not-found: интерфейс, элемент или запись среди тех, что он показывает",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "element-outdated: элемент больше не подходит своей таблице",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation-failed: имя, размер или поле, которое не поле вложений таблицы элемента",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too-many-uploads: уже идут четыре",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "dependency-unavailable: нет хранилища файлов",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13524,6 +15891,10 @@
           "reorder": {
             "type": "boolean",
             "description": "Перемещать записи в ручном порядке таблицы, общем для всех представлений и элементов, — только у сетки и списка и только пока их не упорядочивает сортировка."
+          },
+          "comment": {
+            "type": "boolean",
+            "description": "Писать комментарии к записям, которые он показывает, — у списка, канбана, карточки, таблицы с окном записи и формы, которая меняет или показывает свою запись; читают комментарии все, кто видит запись."
           }
         },
         "additionalProperties": false
@@ -13635,7 +16006,7 @@
           },
           "value": {
             "type": "string",
-            "description": "Выражение; его значение должно подходить полю."
+            "description": "Выражение; его значение должно подходить полю: вариант списка — текст в кавычках, `\"Согласовано\"`, один из вариантов поля."
           }
         },
         "additionalProperties": false
@@ -14102,7 +16473,7 @@
               "string",
               "null"
             ],
-            "description": "Почему проверка не смогла выполниться."
+            "description": "Почему проверка не смогла выполниться: фраза на языке запроса, а не код."
           },
           "condition_met": {
             "type": [
@@ -14390,7 +16761,7 @@
       },
       "BaseFound": {
         "type": "object",
-        "description": "Найденные в базе записи, сначала лучшие.",
+        "description": "Найденные в базе записи: первой — запись, название которой совпадает с текстом, за ней — записи, названия которых с него начинаются, затем лучшие.",
         "required": [
           "records"
         ],
@@ -14690,7 +17061,7 @@
               "object",
               "null"
             ],
-            "description": "Применить, только если в этих полях всё ещё эти значения; `null` — пусто."
+            "description": "Применить, только если в этих полях всё ещё эти значения, в том числе в полях, которые изменение не меняет; `null` — пусто. Значение поля, которое вычисляет сервер, — формулы, lookup, count, rollup — отклоняется, `422` `read-only`, кроме `null`."
           }
         },
         "additionalProperties": false
@@ -14953,6 +17324,208 @@
         },
         "additionalProperties": false
       },
+      "Comment": {
+        "type": "object",
+        "description": "Комментарий к записи.",
+        "required": [
+          "id",
+          "author",
+          "parts",
+          "created_at",
+          "mine",
+          "deletable"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`cmt_…`."
+          },
+          "author": {
+            "$ref": "#/components/schemas/CommentPerson",
+            "description": "Кто его написал."
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentPart"
+            },
+            "description": "Его части по порядку."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Когда он написан, RFC 3339."
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Когда он изменён последний раз, RFC 3339; нет — не менялся."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "Написан читающим: он может его менять, пока может комментировать."
+          },
+          "deletable": {
+            "type": "boolean",
+            "description": "Читающий может его удалить: свой — пока может комментировать, любой — владелец базы."
+          }
+        }
+      },
+      "CommentInput": {
+        "type": "object",
+        "description": "Комментарий, как его написали.",
+        "required": [
+          "parts"
+        ],
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentPartInput"
+            },
+            "description": "Его части по порядку, до 200: до 5000 символов текста и 20 упоминаний. Управляющие символы, кроме перевода строки, удаляются, пробелы в начале и в конце обрезаются."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommentPart": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Текст с переводами строк; показывается как есть, никогда не как разметка.",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Текст с переводами строк; показывается как есть, никогда не как разметка."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Упомянутый человек — под его нынешним именем.",
+            "required": [
+              "mention"
+            ],
+            "properties": {
+              "mention": {
+                "$ref": "#/components/schemas/CommentPerson",
+                "description": "Упомянутый человек — под его нынешним именем."
+              }
+            }
+          }
+        ],
+        "description": "Часть комментария: текст или упомянутый человек."
+      },
+      "CommentPartInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "description": "Текст с переводами строк.",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Текст с переводами строк."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "`usr_…` человека, которого здесь можно упомянуть.",
+            "required": [
+              "mention"
+            ],
+            "properties": {
+              "mention": {
+                "type": "string",
+                "description": "`usr_…` человека, которого здесь можно упомянуть."
+              }
+            }
+          }
+        ],
+        "description": "Часть комментария, как её написали: текст или человек, упомянутый по `usr_…`."
+      },
+      "CommentPerson": {
+        "type": "object",
+        "description": "Человек, которого называет комментарий: автор или упомянутый.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "`false` — больше не активен в организации."
+          }
+        }
+      },
+      "CommentRefusal": {
+        "type": "string",
+        "description": "Почему читающий не может комментировать запись.",
+        "enum": [
+          "role",
+          "element"
+        ]
+      },
+      "Comments": {
+        "type": "object",
+        "description": "Страница комментариев к записи.",
+        "required": [
+          "comments",
+          "count",
+          "can_comment"
+        ],
+        "properties": {
+          "comments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "description": "Комментарии, самые старые на странице первыми: самый новый — последним."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Передайте как `before` для страницы более старых комментариев; на самой старой странице отсутствует."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Сколько комментариев у записи, счёт до 1000: 1000 — больше 999."
+          },
+          "can_comment": {
+            "type": "boolean",
+            "description": "Может ли читающий написать здесь комментарий."
+          },
+          "can_comment_reason": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommentRefusal",
+                "description": "Почему нет, если не может."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
       "ConditionFailed": {
         "type": "object",
         "description": "Запись, у которой не выполнилось условие.",
@@ -14978,12 +17551,19 @@
       },
       "ConditionInput": {
         "type": "object",
-        "description": "`{\"field\", \"op\", \"value\"}`.",
+        "description": "`{\"via\"?, \"field\", \"op\", \"value\"}`.",
         "required": [
           "field",
           "op"
         ],
         "properties": {
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`fld_…` или названия полей «Связь» от таблицы к таблице поля `field` по порядку, до трёх связей вместе со сравниваемой связью; если их нет, `field` — поле самой таблицы."
+          },
           "field": {
             "type": "string",
             "description": "`fld_…` или название поля."
@@ -14997,7 +17577,7 @@
               "object",
               "null"
             ],
-            "description": "Значение: по типу поля и оператору; если его нет или `null`, условие ещё заполняется и пока не фильтрует."
+            "description": "Значение: по типу поля и оператору или другое поле той же записи, `{\"field\": \"fld_…\"}`, — без `via`; если его нет или `null`, условие ещё заполняется и пока не фильтрует."
           }
         },
         "additionalProperties": false
@@ -15273,6 +17853,25 @@
         },
         "additionalProperties": false
       },
+      "ElementBar": {
+        "type": "object",
+        "description": "Что создатель сетки или списка скрыл в строке над записями — поиск, собственную сортировку пользователя и, у списка, число записей; по умолчанию ничего.",
+        "properties": {
+          "hidden": {
+            "type": "boolean",
+            "description": "Скрыта вся строка: нет поиска, собственной сортировки пользователя и, у списка, числа записей; её сообщения появляются над записями, только пока они есть."
+          },
+          "no_search": {
+            "type": "boolean",
+            "description": "Поиск скрыт."
+          },
+          "no_sort": {
+            "type": "boolean",
+            "description": "Собственная сортировка пользователя скрыта и не применяется: записи идут в порядке элемента."
+          }
+        },
+        "additionalProperties": false
+      },
       "ElementColumnSpec": {
         "type": "object",
         "description": "Ширина колонки сетки.",
@@ -15419,6 +18018,10 @@
                 },
                 "description": "Показываемые поля и какие из них можно менять."
               },
+              "actions": {
+                "$ref": "#/components/schemas/Actions",
+                "description": "Что можно делать с записью, кроме её полей: только `comment`."
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -15426,6 +18029,29 @@
                 ]
               }
             }
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecordFieldSpec",
+                "description": "Одно поле записи, выбранной в другом элементе страницы; сохраняется сразу при изменении."
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "record_field"
+                    ]
+                  }
+                }
+              }
+            ],
+            "description": "Одно поле записи, выбранной в другом элементе страницы; сохраняется сразу при изменении."
           },
           {
             "allOf": [
@@ -15593,6 +18219,13 @@
                 },
                 "description": "Предлагаемые `fld_…`."
               },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FilterPathSpec"
+                },
+                "description": "Пути через связи, предложенные рядом с полями: человек фильтрует только по ним, каждому целиком, и не выбирает значением записи таблицы пути."
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -15653,6 +18286,39 @@
           "exact": {
             "type": "boolean",
             "description": "Точно ли оно: иначе число записей — оценка планировщика, а значение поля — `null`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ElementUpload": {
+        "type": "object",
+        "description": "Файл, который загружается через элемент интерфейса: байты передаются `PUT /uploads/{upload}`.",
+        "required": [
+          "name",
+          "size",
+          "field"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Его имя."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Его размер в байтах.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` поля вложений, которое элемент разрешает менять."
+          },
+          "record": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`rec_…` записи, в ячейку которой предназначен файл, — одной из тех, что показывает элемент; нет — для новой записи."
           }
         },
         "additionalProperties": false
@@ -16022,7 +18688,7 @@
       },
       "FieldValidation": {
         "type": "object",
-        "description": "Какие значения поле принимает сверх своего типа; пустое значение проходит всегда. `min` и `max` — границы включительно для числа, суммы, процента (его доли, как в записях), длительности (секунды), даты или момента; `min_length` и `max_length` — для текста, в символах; `pattern` — регулярное выражение, которому должен соответствовать весь текст: символы, `.`, классы `[…]`, `\\d`, `\\s`, `\\w` и их противоположности, кванторы до `{255}`, группы, `|`, `^`, `$` и `(?i)` в начале, без обратных ссылок и просмотра, не длиннее 1 000 символов (для текста, e-mail, URL или телефона); `message` — показывается вместо стандартного сообщения, когда значение не проходит проверку, до 200 символов. Уже сохранённые значения повторно не проверяются.",
+        "description": "Какие значения поле принимает сверх своего типа; пустое значение проходит всегда. `min` и `max` — границы включительно для числа, суммы, процента (его доли, как в записях), длительности (секунды), даты или момента; `min_length` и `max_length` — для текста, в символах; `pattern` — регулярное выражение, которому должен соответствовать весь текст: символы, `.`, классы `[…]`, `\\d`, `\\s`, `\\w` и их противоположности, кванторы до `{255}`, группы, `|`, `^`, `$` и `(?i)` в начале, без обратных ссылок и просмотра, не длиннее 1 000 символов (для текста, e-mail, URL или телефона), новый шаблон — ещё и в пределах размера с раскрытыми повторами; `message` — показывается вместо стандартного сообщения, когда значение не проходит проверку, до 200 символов. Уже сохранённые значения повторно не проверяются.",
         "properties": {
           "min": {
             "type": [
@@ -16073,6 +18739,14 @@
         },
         "additionalProperties": false
       },
+      "FilesLook": {
+        "type": "string",
+        "description": "Как показываются файлы поля вложений: друг под другом или по одному.",
+        "enum": [
+          "list",
+          "carousel"
+        ]
+      },
       "FilterInput": {
         "oneOf": [
           {
@@ -16089,6 +18763,28 @@
           }
         ],
         "description": "Узел фильтра в API."
+      },
+      "FilterPathSpec": {
+        "type": "object",
+        "description": "Путь через связи, который предлагает элемент «Фильтр».",
+        "required": [
+          "via",
+          "field"
+        ],
+        "properties": {
+          "via": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "`fld_…` полей-связей по порядку от таблицы фильтра, каждое — в таблице, куда ведёт предыдущее; до трёх связей, считая поле в конце, если оно — связь."
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` поля последней таблицы, на которое человек ставит условие."
+          }
+        },
+        "additionalProperties": false
       },
       "FormAnswers": {
         "type": "object",
@@ -16363,6 +19059,10 @@
           "window": {
             "type": "boolean",
             "description": "Только в окне: форма не стоит в ячейке страницы и открывается кнопкой или из записи."
+          },
+          "actions": {
+            "$ref": "#/components/schemas/Actions",
+            "description": "Что можно делать с записью форм `edit` и `view`, кроме отправки формы: только `comment`, и только у формы, которая открывается в окне (`window`)."
           }
         },
         "additionalProperties": false
@@ -16760,6 +19460,191 @@
           }
         },
         "additionalProperties": false
+      },
+      "History": {
+        "type": "object",
+        "description": "Страница истории записи, новые сначала.",
+        "required": [
+          "entries",
+          "horizon"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryEntry"
+            },
+            "description": "Изменения, новые сначала; создание записи — последним, на последней странице."
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Передайте как `before` для следующей, более старой страницы; на последней отсутствует."
+          },
+          "horizon": {
+            "type": "string",
+            "description": "Самый ранний момент, который хранит история, RFC 3339: более ранние изменения не хранятся."
+          }
+        }
+      },
+      "HistoryActor": {
+        "type": "object",
+        "description": "Кто сделал изменение и откуда.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HistorySource",
+            "description": "Откуда пришло."
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/HistoryPerson",
+                "description": "Человек, если изменение сделал человек, — в том числе через API, форму приложения или импорт."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "automation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Название автоматизации — для тех, кто видит автоматизации базы."
+          },
+          "form": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Название формы, которая отправила запись, — где читающему оно доступно."
+          }
+        }
+      },
+      "HistoryChange": {
+        "type": "string",
+        "description": "Что произошло с записью.",
+        "enum": [
+          "created",
+          "updated",
+          "deleted"
+        ]
+      },
+      "HistoryEntry": {
+        "type": "object",
+        "description": "Одно изменение записи.",
+        "required": [
+          "at",
+          "by",
+          "change",
+          "fields"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "description": "Когда, RFC 3339."
+          },
+          "by": {
+            "$ref": "#/components/schemas/HistoryActor",
+            "description": "Кто и откуда."
+          },
+          "change": {
+            "$ref": "#/components/schemas/HistoryChange",
+            "description": "Что произошло с записью."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HistoryField"
+            },
+            "description": "Изменённые поля, которые видит читающий, в порядке таблицы; изменения вычисляемых и системных полей не показываются. Пусто у записи, созданной без значений, которые видит читающий, и у изменения, сохранённого прежней версией, значения которого недоступны."
+          }
+        }
+      },
+      "HistoryField": {
+        "type": "object",
+        "description": "Поле изменения.\n\nУ поля с одним значением — `old` и `new`, `null` — пусто; у поля с несколькими значениями вместо них — `added` и `removed`: значения, которые оно получило и потеряло.",
+        "required": [
+          "field"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "`fld_…`."
+          },
+          "old": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Значение до, в виде, в котором его несёт запись; `null` — пусто."
+          },
+          "new": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Значение после."
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Значения, которые получило поле с несколькими значениями: связанные записи, люди, варианты, файлы — по имени."
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Значения, которые оно потеряло."
+          },
+          "cut": {
+            "type": "boolean",
+            "description": "`true` — текст сокращён до первых 1000 символов."
+          }
+        }
+      },
+      "HistoryPerson": {
+        "type": "object",
+        "description": "Человек — так, как его называет значение поля людей.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "`false` — больше не активен в организации."
+          }
+        }
+      },
+      "HistorySource": {
+        "type": "string",
+        "description": "Откуда пришло изменение.",
+        "enum": [
+          "user",
+          "api",
+          "automation",
+          "form",
+          "import",
+          "system"
+        ]
       },
       "IdentityProvider": {
         "type": "object",
@@ -17186,7 +20071,7 @@
           },
           "code": {
             "type": "string",
-            "description": "Что случилось: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`, `license-ending`, `backup-none`, `backup-old`, `backup-failed`, `wal-stale`, `restore-check-due`, `jobs-dead` или `security-alerts`."
+            "description": "Что случилось: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`, `license-ending`, `backup-none`, `backup-old`, `backup-failed`, `backup-foreign`, `files-missing`, `wal-stale`, `restore-check-due`, `jobs-dead` или `security-alerts`."
           },
           "count": {
             "type": [
@@ -17981,7 +20866,7 @@
               "string",
               "null"
             ],
-            "description": "Текст, который содержит первичное поле кандидата, до 1000 символов."
+            "description": "Текст, который содержит кандидат, до 1000 символов: в базе — в любом поле, кроме флажка, в том виде, как его показывает ячейка; через элемент интерфейса — в первичном поле."
           },
           "limit": {
             "type": [
@@ -18018,16 +20903,37 @@
         },
         "additionalProperties": false
       },
+      "LinkedToSpec": {
+        "type": "object",
+        "description": "Элемент, за которым следует элемент с записями, и поле-связь, по которому он следует.",
+        "required": [
+          "element",
+          "field"
+        ],
+        "properties": {
+          "element": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Номер сетки, списка или канбана той же страницы, не самого элемента; до трёх уровней, без круга.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…`: поле-связь таблицы элемента с таблицей того элемента — в том числе встречное или связь таблицы с собой."
+          }
+        },
+        "additionalProperties": false
+      },
       "ListGroupSpec": {
         "type": "object",
-        "description": "Как список группирует свои записи.",
+        "description": "Как список или сетка группирует свои записи.",
         "required": [
           "field"
         ],
         "properties": {
           "field": {
             "type": "string",
-            "description": "`fld_…`: одно из полей, которые показывает список, не длинный и не форматированный текст."
+            "description": "`fld_…`: одно из полей, которые показывает список или сетка, не длинный и не форматированный текст."
           },
           "order": {
             "$ref": "#/components/schemas/Direction",
@@ -18221,6 +21127,45 @@
           }
         },
         "additionalProperties": false
+      },
+      "MentionCandidate": {
+        "type": "object",
+        "description": "Человек, которого можно упомянуть в комментарии к записи.",
+        "required": [
+          "id",
+          "name",
+          "email"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`usr_…`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail — чтобы различать однофамильцев."
+          }
+        }
+      },
+      "MentionCandidates": {
+        "type": "object",
+        "description": "Люди, которых можно упомянуть в комментарии к записи.",
+        "required": [
+          "people"
+        ],
+        "properties": {
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MentionCandidate"
+            },
+            "description": "До 20, по имени."
+          }
+        }
       },
       "Method": {
         "type": "string",
@@ -18634,7 +21579,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/FieldDefault",
-                "description": "What a new record gets in the field when it is not given; `null` removes it."
+                "description": "Что новая запись получает в поле, если оно не передано; `null` убирает его."
               },
               {
                 "type": "null"
@@ -18761,6 +21706,10 @@
               }
             ]
           },
+          "formula_broken": {
+            "type": "boolean",
+            "description": "Сохранённая формула поля «Формула» больше не проходит проверку: поле, которое она читает, удалено или сменило вид, и её значения — ошибки. Сохранённая заново — даже с тем же текстом — она читает поля по их текущим именам."
+          },
           "link_field": {
             "type": [
               "string",
@@ -18787,17 +21736,17 @@
               "object",
               "null"
             ],
-            "description": "Какие записи связанной таблицы предлагает выбрать поле «Связь», как задано; часть условия, называющая удалённое поле или таблицу, не показывается."
+            "description": "Какие записи связанной таблицы предлагает выбрать поле «Связь», как задано, — вместе с частью, которая называет удалённое поле или таблицу, чтобы редактор её показал."
           },
           "choose_broken": {
             "type": "boolean",
-            "description": "Часть `choose` называла удалённое поле или таблицу и не показывается: выбор шире, чем задан."
+            "description": "Часть `choose` называет удалённое поле или таблицу и не действует: выбор шире, чем задан."
           },
           "default": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/FieldDefault",
-                "description": "What a new record gets in the field when it is not given."
+                "description": "Что новая запись получает в поле, если оно не передано."
               },
               {
                 "type": "null"
@@ -19443,6 +22392,13 @@
               "$ref": "#/components/schemas/FieldError"
             },
             "description": "Ошибки отдельных полей."
+          },
+          "defaults": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "При `policy-unreadable`: значения, которые форма политики показывает вместо нечитаемых сохранённых, там, где их знает только сервер (пароли, аудит, SSO)."
           }
         }
       },
@@ -19815,7 +22771,7 @@
           },
           "more": {
             "type": "object",
-            "description": "Связи сверх тех, что несёт ячейка поля связи, по ключу поля: сколько их ещё; если нет — ячейки несут все связи.",
+            "description": "Значения сверх тех, что несёт ячейка, — связи поля связи, значения подстановки после первых 100, — по ключу поля: сколько их ещё; если нет — ячейки несут все значения.",
             "additionalProperties": {
               "type": "integer",
               "format": "int64"
@@ -19853,7 +22809,40 @@
               "string",
               "null"
             ],
-            "description": "Поиск: записи, в показанном тексте, длинном тексте, варианте или главном поле которых он встречается, без учёта регистра и `ё`; до 200 символов."
+            "description": "Поиск: записи, в одном из показанных полей которых, кроме флажка, он встречается в том виде, как значение показано в ячейке, — числа, суммы и даты в формате поля, связь по названиям её записей, — без учёта регистра и `ё`; до 200 символов."
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordFieldSpec": {
+        "type": "object",
+        "description": "Элемент «Поле»: одно поле записи, выбранной в другом элементе страницы.",
+        "required": [
+          "record_of",
+          "field"
+        ],
+        "properties": {
+          "record_of": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Номер этого элемента: сетки, списка или канбана.",
+            "minimum": 0
+          },
+          "field": {
+            "type": "string",
+            "description": "`fld_…` поля его таблицы."
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "Можно ли менять поле через элемент: сохраняется сразу при изменении, при уровне «работа»; вычисляемое поле — никогда."
+          },
+          "hide_label": {
+            "type": "boolean",
+            "description": "Название поля над значением не показывается."
+          },
+          "files": {
+            "$ref": "#/components/schemas/FilesLook",
+            "description": "Только у поля вложений: как показываются его файлы; по умолчанию `list`."
           }
         },
         "additionalProperties": false
@@ -19905,7 +22894,52 @@
               "string",
               "null"
             ],
-            "description": "Поиск: записи, в показанном тексте, длинном тексте, варианте или главном поле которых он встречается, без учёта регистра и `ё`; до 200 символов."
+            "description": "Поиск: записи, в одном из показанных полей которых, кроме флажка, он встречается в том виде, как значение показано в ячейке, — числа, суммы и даты в формате поля, связь по названиям её записей, — без учёта регистра и `ё`; до 200 символов."
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordHistoryPolicy": {
+        "type": "object",
+        "description": "Глубина истории записей организации с границами, которые задаёт установка.",
+        "required": [
+          "days",
+          "min_days",
+          "max_days"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Сколько дней хранит история записи (по умолчанию 365); более старые изменения удаляются при следующей ежечасной очистке.",
+            "minimum": 0
+          },
+          "min_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Наименьшая глубина: 30 дней.",
+            "minimum": 0
+          },
+          "max_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Наибольшая глубина, которую хранит установка.",
+            "minimum": 0
+          }
+        }
+      },
+      "RecordHistoryPolicyBody": {
+        "type": "object",
+        "description": "Глубина истории записей, которую задаёт организация.",
+        "required": [
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Сколько дней хранит история записи, от `min_days` до `max_days` политики; более старые изменения удаляются.",
+            "minimum": 0
           }
         },
         "additionalProperties": false
@@ -20011,7 +23045,7 @@
               "string",
               "null"
             ],
-            "description": "Поиск: записи, в показанном тексте, длинном тексте, варианте или главном поле которых он встречается, без учёта регистра и `ё`; до 200 символов."
+            "description": "Поиск: записи, в одном из показанных полей которых, кроме флажка, он встречается в том виде, как значение показано в ячейке, — числа, суммы и даты в формате поля, связь по названиям её записей, — без учёта регистра и `ё`; до 200 символов."
           }
         },
         "additionalProperties": false
@@ -20073,6 +23107,10 @@
             "description": "Номер формы страницы, в которой открывается запись: формы изменения или просмотра записи, выбранной здесь; нет — запись открывается как раньше.",
             "minimum": 0
           },
+          "record_window": {
+            "type": "boolean",
+            "description": "Только у сетки и без `open_in`: её записи открываются в окне записи с её видимыми полями, историей и — если `actions` разрешают комментировать — комментариями; выключено — запись сетки открывается только в форме из `open_in`. Комментировать сетка позволяет только с окном."
+          },
           "create_in": {
             "type": [
               "integer",
@@ -20100,7 +23138,7 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ListGroupSpec",
-                "description": "Только у списка: поле, по которому группируются его записи, одно из `fields`."
+                "description": "Только у списка и сетки: поле, по которому группируются их записи, одно из `fields`."
               },
               {
                 "type": "null"
@@ -20120,6 +23158,28 @@
               "$ref": "#/components/schemas/SortInput"
             },
             "description": "Только у сетки и списка: порядок записей по умолчанию — до 3 ключей по полям из `fields`, каждое поле один раз, `asc` или `desc`; пусто — сортировка её представления, иначе ручной порядок таблицы. Сортировка в запросе записей важнее него."
+          },
+          "linked_to": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LinkedToSpec",
+                "description": "Только у сетки, списка и канбана: элемент той же страницы, за которым он следует, — показывает только свои записи, у которых поле-связь содержит запись, выбранную там, а новая запись, созданная через него, связывается с этой записью; нет — показывает записи, как прежде."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bar": {
+            "$ref": "#/components/schemas/ElementBar",
+            "description": "Только у сетки и списка: что скрыто в строке над записями; ничего — видна вся строка."
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TabSpec"
+            },
+            "description": "Только у сетки и списка: вкладки по порядку, до 10, — те же записи, у каждой со своим фильтром; нет — вкладок нет."
           }
         },
         "additionalProperties": false
@@ -20809,7 +23869,7 @@
               "object",
               "null"
             ],
-            "description": "`opt_…` или название варианта выбора, `true` или `false` для флажка, текст; без значения — для `is_empty` и `is_not_empty`."
+            "description": "`opt_…` или название варианта выбора, `true` или `false` для флажка, день `ГГГГ-ММ-ДД` для даты, десятичное число для числа, суммы, процента (долей: `0.125` — это 12,5 %), рейтинга или длительности (в секундах), иначе текст; без значения — для `is_empty` и `is_not_empty`. Дата со временем допускает только `is_empty` и `is_not_empty`; `has` — только текст или вариант выбора."
           }
         },
         "additionalProperties": false
@@ -21232,6 +24292,38 @@
           "function": {
             "type": "string",
             "description": "`empty`, `filled`, `unique`, `percent_empty`, `percent_filled`; для чисел ещё `sum`, `average`, `min`, `max`; для дат — `earliest`, `latest`, `range`; для флажка — только `checked` и `unchecked`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "TabSpec": {
+        "type": "object",
+        "description": "Вкладка сетки или списка: те же записи со своим фильтром. Запрос записей элемента называет вкладку параметром `tab`; сервер соединяет её фильтр с фильтром источника через «и». Вкладка сужает список записей, их число и группы — но не чтение одной записи и не изменения.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Её номер, свой среди вкладок элемента.",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Её название, до 60 символов, не пустое."
+          },
+          "filter": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FilterInput",
+                "description": "Условия, которым отвечают её записи, — как у фильтра источника; нет — все записи элемента."
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -21946,7 +25038,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Up to 10 values that would become empty, as the field shows them now."
+            "description": "До 10 значений, которые станут пустыми, в том виде, как поле показывает их сейчас."
           }
         }
       },
@@ -22200,6 +25292,10 @@
           "config": {
             "$ref": "#/components/schemas/ViewConfig",
             "description": "Его настройки."
+          },
+          "filter_broken": {
+            "type": "boolean",
+            "description": "Часть фильтра или правила цвета называет удалённое поле или таблицу либо поле, тип которого сменился: она не действует, и представление показывает больше, чем задано. Настройки отдают её такой, как она была задана."
           }
         }
       },

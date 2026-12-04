@@ -1,7 +1,7 @@
 ---
 title: "Formula function reference"
 description: "Function names are in English, arguments are separated by commas, fields go in braces and texts in double quotes. Square brackets mark the arguments you may leave out."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 10
 ---
@@ -189,9 +189,12 @@ When a formula cannot be computed for a record, the cell shows an error code. IS
 | `#NUM` | a number out of range, or an argument the function does not take |
 | `#TOO_LONG` | a text longer than a long text may be |
 | `#FIELD_DELETED` | a field the formula reads was deleted or changed its type |
+| `#TOO_DEEP` | the formula is in too long a chain of formulas |
 | `#USER` | the error the function ERROR gave |
 | `#NOT_FOUND` | only in automations: the answer of the step has no such path |
 
+
+If a formula shows `#FIELD_DELETED`, replace the reference to the deleted field. If a field of the same name has already taken its place, open **Edit field** and press **Save** — the window warns of such a formula.
 
 ## Excel functions that are missing, and what to use instead
 

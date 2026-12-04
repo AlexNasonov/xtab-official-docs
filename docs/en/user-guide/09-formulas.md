@@ -1,7 +1,7 @@
 ---
 title: "Formulas"
 description: "A Formula field computes a value from other fields of the record, for example {Price} * {Quantity}."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 9
 ---
@@ -9,13 +9,15 @@ order: 9
 A **Formula** field computes a value from other fields of the record, for example `{Price} * {Quantity}`.
 
 1. Add a field of type **Formula** and type the formula. Field names go in braces.
-2. After `{` xtab offers the fields, and as you start typing a function name it offers the functions. Choose one with the arrow keys and press Enter.
+2. After `{` xtab offers the fields — all but the field of the formula itself, in the order of the columns, then the hidden ones; a field that itself reads this formula is shown dimmed: a reference to it would make a cycle. As you start typing a function name it offers the functions. Choose one with the arrow keys and press Enter.
 
    ![Field suggestions while typing a formula](img/formula-offers.png)
 
 3. A mistake is underlined at once, and the text below the formula says what is wrong.
 
    ![A mistake in a formula](img/formula-mistake.png)
+
+   A formula cannot make the chain of formulas that depend on it longer than 32: those formulas are named under the formula, and it cannot be saved.
 
 4. While you type a function, the text below the formula shows its arguments and what it does.
 

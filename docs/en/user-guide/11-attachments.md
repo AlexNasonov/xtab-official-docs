@@ -1,7 +1,7 @@
 ---
 title: "Attachments"
 description: "An Attachments field holds files: contracts, scans, photos."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 11
 ---
@@ -15,6 +15,7 @@ An **Attachments** field holds files: contracts, scans, photos.
   - Other files are downloaded.
 - **Remove a file:** click the cross to the right of its name. If you removed a file by mistake, undo (Ctrl+Z) and it comes back.
 - **How many files:** the right edge of the cell shows the number of all its files.
+- **When a colleague changes the files:** while your files upload, a colleague may add one of theirs to the same cell — it stays, and yours go after it. If the files were changed at the very moment of writing, xtab writes nothing and says “Another person changed the files — make the change again”: check the list and add or remove the file again.
 
 ![Files in a cell](img/attachments.png)
 

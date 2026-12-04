@@ -1,7 +1,7 @@
 ---
 title: "Пользователи и права администратора"
 description: "bash   docker compose run --rm migrate user instance-admin --email admin2@example.com   docker compose run --rm migrate user instance-admin --email admin2@example.com --revoke   "
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "ru"
 order: 6
 ---

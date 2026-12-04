@@ -1,7 +1,7 @@
 ---
 title: "Доступность"
 description: ""
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "ru"
 order: 35
 ---

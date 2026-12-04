@@ -1,7 +1,7 @@
 ---
 title: "Import from CSV and Excel"
 description: "CSV and XLSX files up to 50 MB fit; xtab detects the encoding and separator of CSV itself."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 23
 ---

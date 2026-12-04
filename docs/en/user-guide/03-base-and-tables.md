@@ -1,7 +1,7 @@
 ---
 title: "Base and tables"
 description: "The tables of a base are the tabs under the top bar. The table you opened last in this base opens, or, if it is gone, the first table whose tab you did not hide."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 3
 ---

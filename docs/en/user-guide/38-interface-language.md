@@ -1,7 +1,7 @@
 ---
 title: "Interface language"
 description: "xtab speaks Russian and English. By default the language is that of the browser."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "en"
 order: 38
 ---

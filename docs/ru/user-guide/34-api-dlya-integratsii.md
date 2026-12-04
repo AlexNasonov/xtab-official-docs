@@ -1,7 +1,7 @@
 ---
 title: "API для интеграций"
 description: "Программы — обмен с 1С, отчёты в BI, свои скрипты — работают с xtab через REST API."
-version: "v0.9.0"
+version: "v0.9.1"
 lang: "ru"
 order: 34
 ---
