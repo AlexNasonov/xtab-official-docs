@@ -1,7 +1,7 @@
 ---
 title: "API for integrations"
 description: "Programs — a 1C exchange, BI reports, your own scripts — work with xtab through its REST API."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 34
 ---

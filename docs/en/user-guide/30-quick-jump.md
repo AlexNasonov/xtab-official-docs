@@ -1,7 +1,7 @@
 ---
 title: "Quick jump"
 description: "Press Ctrl+K (⌘K on a Mac) or click Find a record, table or base… at the top. Start typing the name of a base or a table or the text of a record, choose a result with the arrows and press Enter."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 30
 ---

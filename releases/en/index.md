@@ -1,11 +1,11 @@
 ---
 title: "Overview of the current version"
-description: "xtab 0.9.1 — tables for working together in the browser, on your own server and without access to the internet."
-version: "v0.9.1"
+description: "xtab 0.10.0 — tables for working together in the browser, on your own server and without access to the internet."
+version: "v0.10.0"
 lang: "en"
 ---
 
-**xtab 0.9.1** — tables for working together in the browser, on your own server and without access to the internet. Version 0.9.1 — fixes after the pilot of version 0.9.0; functionally complete: running it on your own server — a license, backups with a restore to any moment, the administration panel of the installation, observability; accepted for 500 concurrent users.
+**xtab 0.10.0** — tables for working together in the browser, on your own server and without access to the internet. Version 0.10 — stabilization and acceptance; functionally complete: running it on your own server — a license, backups with a restore to any moment, the administration panel of the installation, observability; accepted for 500 concurrent users.
 
 - Sign-in by invitation, password and password reset link; a second factor — an authenticator app and recovery codes, passkeys; sign-in through the provider of the organization (OpenID Connect, Active Directory through Keycloak of the delivery).
 - Profile: photo, name, time zone, a new password and e-mail, one's own sessions, an export of one's own data.
@@ -13,7 +13,7 @@ lang: "en"
 - An audit log with filters and export, sealed into a signed chain, archived and delivered to SIEM; built-in security alerts.
 - Workspaces, bases and tables; one order of the tabs of tables and of the views for everyone; a table opens in the view last chosen in it, a base — in the table last opened; an «All tables» menu and tabs hidden for oneself; jump to a base, table or record with Ctrl+K.
 - Access to workspaces and bases right in the interface: members, roles, invitations, roles of groups.
-- A grid of hundreds of thousands of records: fast scrolling, the primary field pinned on the left, editing right in the cell, a manual order of records by dragging; linked records, people and choices are picked from a drop-down list with a search; the menus of a cell and of a field from the keyboard too.
+- A grid of hundreds of thousands of records: fast scrolling, the primary field pinned on the left, editing right in the cell, long texts wrapped in medium and tall rows, a manual order of records by dragging; linked records, people and choices are picked from a drop-down list with a search; the menus of a cell and of a field from the keyboard too.
 - 29 types of fields: text (rich text too), email, URL, phone number, numbers, currency, percent, duration, rating, checkbox, selects, users, dates, attachments and system fields; a number, currency or percent format for formulas, lookups and rollups too; dates with or without the time, typed from the keyboard the usual way or picked in a calendar.
 - Links between tables with an inverse field, a condition of choosing records, lookups, counts and rollups over the linked records.
 - Formulas in the style of Excel and Airtable: suggestions as you type, mistakes shown in place, a recount on every change.
@@ -30,6 +30,6 @@ lang: "en"
 - Changes by other people show up at once, without reloading the page, — after a break of the connection or a restart of the server too.
 - Russian and English interface, light and dark themes.
 - REST API with an OpenAPI specification: access by API tokens with permissions and rate limits, service accounts for integrations.
-- Delivered as a single executable and Docker Compose; works in a closed network; installation, update, rollback, restore of the database and a move to a new server from the backups with one command of the installer; Debian 12 and Debian 13.
+- Delivered as a single executable and Docker Compose with PostgreSQL 19 built in; works in a closed network; installation, update, rollback, restore of the database and a move to a new server from the backups with one command of the installer; Debian 12 and Debian 13.
 - Operations: a license with a trial, backups with a restore to any moment and a weekly drill, the administration panel of the installation, moving and upkeep, dashboards and alerts.
 - Accessibility: screen readers and a zoom of the interface up to 200 %.

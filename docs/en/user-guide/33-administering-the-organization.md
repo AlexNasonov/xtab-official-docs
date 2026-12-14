@@ -1,7 +1,7 @@
 ---
 title: "Administering the organization"
 description: "The administrator of the organization manages it in Administration of the account menu. The data of bases stays closed to the administrator until they have a role (see Access below)."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 33
 ---
@@ -88,9 +88,9 @@ Without a separate monitoring system xtab itself tells about suspicious events: 
 
 The **Instance** tab of Administration is shown to the administrator of the whole xtab installation (the administrator of the server makes one) and opens only with a second factor connected.
 
-- **Alerts** — what needs attention: the term of the license, a full backup not taken for long, a storage of backups of another installation, files missing from the storage, a restore not checked, background jobs that failed.
+- **Alerts** — what needs attention: the term of the license, a full backup not taken for long, the database log not sent to the backups or not saved by the database, a stopped node of background jobs and backups, a storage of backups of another installation, files missing from the storage, a restore not checked, background jobs that failed.
 - **License** — its state (trial, valid, grace period, read-only), term and quotas. Choose the license file from the supplier with **Choose a file** and install it with **Install**; the nodes apply it within 5 minutes.
-- **Backups** — the last full backups and segments of the database log, when a restore was last checked and how long it took.
+- **Backups** — the last full backups; up to when the database saved its log for the backups (the backups receive it within 5 minutes; the administrator of the server sees the latest moment of a restore by a command on the server); when segments of the database log wait to be sent longer than 15 minutes — since when and the oldest of them; when a restore was last checked and how long it took.
 - **Background migrations and jobs** — changes of field types and the queue of background jobs.
 
 ![Instance](img/admin-instance.png)

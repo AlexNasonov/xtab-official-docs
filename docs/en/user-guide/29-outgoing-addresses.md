@@ -1,7 +1,7 @@
 ---
 title: "Outgoing addresses"
 description: "A part of the page of the administrator of the organization Administration → Policies: where automations may send requests and emails."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 29
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Automations"
 description: "An automation does work by itself: on one trigger or several — a record is created, updated, matches a condition, comes from a form or an interface button is clicked — it does its steps: updates the…"
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 27
 ---

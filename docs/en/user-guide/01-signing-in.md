@@ -1,7 +1,7 @@
 ---
 title: "Signing in"
 description: "Your first email from xtab is an invitation with a link."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 1
 ---

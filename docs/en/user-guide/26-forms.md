@@ -1,7 +1,7 @@
 ---
 title: "Forms"
 description: "A form collects records into a table: the members of the base fill it in inside xtab, and anyone can fill it in by a public link without signing in."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 26
 ---
@@ -9,8 +9,8 @@ order: 26
 A form collects records into a table: the members of the base fill it in inside xtab, and anyone can fill it in by a public link without signing in.
 
 - **Create:** click **+ New form** in the list of views on the left, type a name and press Enter; the builder opens.
-- In the builder set the title, the description and the message after submitting. **Add question…** picks a field of the table. A question can have its own wording (without it the name of the field is shown), a hint, the mark **Required** and a condition **Show when**, so it appears only after a certain answer to an earlier question. The value of a condition is typed as the answer is: a date as `MM/DD/YYYY` or in the calendar, a number with a point, an amount and a percent without their sign (it stands in the field already), a duration as, for example, `1:30`; a rating is chosen in a list. If the value does not fit the field (too many decimal places, for example), what to correct is written under it. Dates and numbers have only **is**, **is not**, **is empty** and **is not empty**, a date with a time and a link only **is empty** and **is not empty**; another comparison of a link saved before is marked «The comparison … does not fit this field» — choose **is empty** or **is not empty**. **Up**, **Down** and **Remove the question** change the order and the set. Click **Save the form** — «Saved» appears beside the button.
-- A form asks fields that are filled in by hand: texts, numbers, selects, checkbox, dates, files, users and links. A link is chosen among the records of the linked table with the condition of choosing of the field and the answers given so far. Formulas and system fields are not asked.
+- In the builder set the title, the description and the message after submitting. **Add question…** picks a field of the table. A question can have its own wording (without it the name of the field is shown), a hint, the mark **Required** and a condition **Show when**, so it appears only after a certain answer to an earlier question. The value of a condition is typed as the answer is: a date as `MM/DD/YYYY` or in the calendar, a number with a point, an amount and a percent without their sign (it stands in the field already), a duration as, for example, `1:30`; a rating is chosen in a list. If the value does not fit the field (too many decimal places, for example), what to correct is written under it. Dates and numbers have only **is**, **is not**, **is empty** and **is not empty**, a date with a time, a link and rich text only **is empty** and **is not empty**; another comparison of a link or of rich text saved before is marked «The comparison … does not fit this field» — choose **is empty** or **is not empty**. **Up**, **Down** and **Remove the question** change the order and the set. Click **Save the form** — «Saved» appears beside the button.
+- A form asks fields that are filled in by hand: texts, numbers, selects, checkbox, dates, files, users and links. A link is chosen among the records of the linked table with the condition of choosing of the field and the answers given so far. Formulas and system fields are not asked. Rich text is typed in the editor with the formatting buttons — headings, bold, lists, links — as in the window of a record. Users and links of several values stand under their total — for example, "3 in total" — and a long list of them scrolls inside the field.
 
 ![The form builder](img/form-builder.png)
 

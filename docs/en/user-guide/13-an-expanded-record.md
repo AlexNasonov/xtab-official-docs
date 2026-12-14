@@ -1,7 +1,7 @@
 ---
 title: "An expanded record"
 description: "To see every field of one record at once, select one of its cells and press Space, or click the number of its row on the left."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 13
 ---

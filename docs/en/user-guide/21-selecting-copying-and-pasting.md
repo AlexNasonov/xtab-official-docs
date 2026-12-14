@@ -1,7 +1,7 @@
 ---
 title: "Selecting, copying and pasting"
 description: ""
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 21
 ---

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-14",
   "files": [
     {
       "bytes": 120,
@@ -22,204 +22,204 @@
       "sha256": "ca5e8e380518524c1818f3d4043d6d3c9fd4d7120afef9d3e14eaa8bcf780d9f"
     },
     {
-      "bytes": 779090,
+      "bytes": 782450,
       "path": "docs/en/api/openapi.json",
-      "sha256": "944df5fd5dce7139c442769f8922b8a4f6c4f583cb8ba2ffe2b1cd02f9f678ec"
+      "sha256": "7988bb4161ab79e08b2d64cc5c5fa9167d72b7b3ed41f70112ad8e240c38d37c"
     },
     {
-      "bytes": 2924,
+      "bytes": 2925,
       "path": "docs/en/permissions.md",
-      "sha256": "e2e3fa559bf8686854b044df2abf74ebbd8335e1809d9673cd192a9126fca3ca"
+      "sha256": "60694b3431642f4d47bab45a76c02448d661170b69fd7d616936051f94b10e2b"
     },
     {
-      "bytes": 1121,
+      "bytes": 1122,
       "path": "docs/en/user-guide/01-signing-in.md",
-      "sha256": "7ac8688e259c99ff134f259a56c774b27b7462b9e2d5b2601221cd320560e4fc"
+      "sha256": "40f3f4caaa2c00f03ca0b3cb903c0c5132f05a4128a17e2d729270edf4c0001c"
     },
     {
-      "bytes": 1642,
+      "bytes": 1643,
       "path": "docs/en/user-guide/02-home-workspaces-and-bases.md",
-      "sha256": "978137ba6581d3f86402fc9c742bcc8470465b31752d4dbff1af393df068aaa4"
+      "sha256": "ad5c2b79d8502d13ad78b84febad524659fa616ab4ef035885b7a2c002d9a8dd"
     },
     {
-      "bytes": 4143,
+      "bytes": 4144,
       "path": "docs/en/user-guide/03-base-and-tables.md",
-      "sha256": "00b1f60d2184850c0a257f86d13ed2513f121b3fe88ed7d4255cc86bcc1973c1"
+      "sha256": "e1eafa126e1fdc59129708ee926ff4755e8e315492e8721eadc3af887191b59c"
     },
     {
-      "bytes": 3160,
+      "bytes": 3161,
       "path": "docs/en/user-guide/04-records-in-a-table.md",
-      "sha256": "14a879d16b6fbb01b44ae8bf6465dd39b8f49b08de407388f5869e44750563a3"
+      "sha256": "e0c73bb54f4d14429fbe83021d6e923e6200e83e5ab35f1471dc97e29d1bb251"
     },
     {
-      "bytes": 5603,
+      "bytes": 5604,
       "path": "docs/en/user-guide/05-fields.md",
-      "sha256": "de3c6cb5ca6b8c44397ad6ff05de44c8103a59cb41694fe62328cbeb7130ed5a"
+      "sha256": "ee94eb2006001ab812a32aff591795b2a0c022cbaf479b16627ab8b7a01c447d"
     },
     {
-      "bytes": 3058,
+      "bytes": 3059,
       "path": "docs/en/user-guide/06-values-of-different-field-types.md",
-      "sha256": "e9de223696e5a2557c287788acde901c8c479830108d354798e2bff4c46a4b5b"
+      "sha256": "8e7aa312e0d1df65dfa3fef54c272508f4f80cbcac23dfe132acbcfcaf8e8c95"
     },
     {
-      "bytes": 7772,
+      "bytes": 7773,
       "path": "docs/en/user-guide/07-links-between-tables.md",
-      "sha256": "2c9f872f8211435ec48321f85437c2172023ad72dd2583ce51d4cf441b28556b"
+      "sha256": "6e123b945159c8ff2fd87305ad70f896f9621e9d80c75483f474e2d2c21ef46d"
     },
     {
-      "bytes": 4350,
+      "bytes": 4351,
       "path": "docs/en/user-guide/08-lookup-count-and-rollup.md",
-      "sha256": "c7000beb09207b25cbe5b66ded3e37b944eace8741a78e92cb9e38fc2d2b8bc9"
+      "sha256": "66e72b651310555703900642ccfd584612fcd4a40896623af1eaec435c7c865c"
     },
     {
-      "bytes": 2650,
+      "bytes": 2651,
       "path": "docs/en/user-guide/09-formulas.md",
-      "sha256": "e22d170e2015915b508ef336185138956ff470171ce3b9fc282ca03e5d267397"
+      "sha256": "9950d45bdee7a4e0dda312a9bf940e6b9a3e8cb8ef96ea04b47e844667de179b"
     },
     {
-      "bytes": 16809,
+      "bytes": 16810,
       "path": "docs/en/user-guide/10-formula-function-reference.md",
-      "sha256": "40e8e05190974be821c88e5ee2d4f626e998630b13393543cd57768342cf3527"
+      "sha256": "7805475787c9959a70b5738e9d94d978add06152870f21e2b42df16dda347ec4"
     },
     {
-      "bytes": 1539,
+      "bytes": 1540,
       "path": "docs/en/user-guide/11-attachments.md",
-      "sha256": "9a44b65018d218ae4abe411227d8ddc4a4bf02e66d3c95af6dd5e92b254cd0e0"
+      "sha256": "e47ba4dae41ff3e08c48b890c97e07ad5821b9ea98a5a950109e658a41eb1a5e"
     },
     {
-      "bytes": 1405,
+      "bytes": 1406,
       "path": "docs/en/user-guide/12-rich-text.md",
-      "sha256": "f096a136363be9b0155588fa9461b7d3f7a43205e06a59a9cf7771338b023039"
+      "sha256": "00c1d5b874457d4eb4993ae26ec5eb50e164ccaa073ac0bfd1e721a033a54868"
     },
     {
-      "bytes": 4571,
+      "bytes": 4572,
       "path": "docs/en/user-guide/13-an-expanded-record.md",
-      "sha256": "a847c4d262e395e7e756907c2a7439eb4e6c8b02ccc23ed3820abc22c871055e"
+      "sha256": "dc0c0bb35364a5da9fdf24d5b3ae044f16e839edbb571b2040d5925ee36ccf46"
     },
     {
-      "bytes": 2278,
+      "bytes": 3460,
       "path": "docs/en/user-guide/14-views.md",
-      "sha256": "bd35363cb2035edb995132725e2b11f66cd34a2cbe0ddca3f0772a5e10f85805"
+      "sha256": "86a2a370d8268227bb4770d292dc21de44be3a99cc154020c9a82ac9ec24ce8e"
     },
     {
-      "bytes": 4022,
+      "bytes": 4023,
       "path": "docs/en/user-guide/15-filter.md",
-      "sha256": "e254a839aff38588261890d8a8a4e74499d5c5a7f1980ab740e69e9b2fceeba5"
+      "sha256": "2f1553f4603775e9b4bcccdbf8bb6025f3a2b389fb3af3395fe29d1a91de1fb0"
     },
     {
-      "bytes": 3826,
+      "bytes": 3827,
       "path": "docs/en/user-guide/16-sort.md",
-      "sha256": "f0875223983fa85a2a82a014176b232b6dcb5fa130e9be1141c494b0ff88fbdc"
+      "sha256": "2f796ef6d327d8ef04101dcd925bb943577935d04482bcbe8815e9a33780ce9c"
     },
     {
-      "bytes": 2208,
+      "bytes": 2209,
       "path": "docs/en/user-guide/17-grouping.md",
-      "sha256": "59d398de1e5e4ed324223892898211315e59623ea047390406e9e079ac077025"
+      "sha256": "ec1ca1c4206de4e6e6abeb0f25006d163dcf98aafc613ed0b8715c56b296d62c"
     },
     {
-      "bytes": 784,
+      "bytes": 785,
       "path": "docs/en/user-guide/18-record-colours.md",
-      "sha256": "22015dc3b4bd6bb9f2bc9a640ea490e05d9a0221199cd31b9619e9716fa9f884"
+      "sha256": "4b525cec966ed9209aa56ab81cbac4699a96698ce92ce3ffcbd6ab0e076fc033"
     },
     {
-      "bytes": 771,
+      "bytes": 772,
       "path": "docs/en/user-guide/19-summaries-under-columns.md",
-      "sha256": "9841337c5ae578bd6393a307109345267c4e10c9838d44dd22ffc3f6802921c4"
+      "sha256": "0d876eca678edc737409b476da31926c0e937cd9aaf06efba1dda59cae4f990a"
     },
     {
-      "bytes": 705,
+      "bytes": 998,
       "path": "docs/en/user-guide/20-searching-a-view.md",
-      "sha256": "60cd9257bab91fa83449d6d3d96acb3c6c61fe80878952ecfebdb488017c6e0a"
+      "sha256": "2c6dd9298a75df55d13cdcf517dbd7b8364b9c12ab2bf3d08b4374de6628d83c"
     },
     {
-      "bytes": 2381,
+      "bytes": 2382,
       "path": "docs/en/user-guide/21-selecting-copying-and-pasting.md",
-      "sha256": "59c749c48207065ceb2c88d9902fe0b1f71fd2f6392cb5035a2686c828d1fbb7"
+      "sha256": "511bf4d5d4d0f05ae70557d749b0f653066e53cd78afafd7ece889ec0e01924e"
     },
     {
-      "bytes": 636,
+      "bytes": 637,
       "path": "docs/en/user-guide/22-undo.md",
-      "sha256": "bf07701e618b8d70d0af2334af718de5b91c8afdb07b6d9af84777e0ba898c09"
+      "sha256": "e4f58e191740a8d1a2fbda125fc0c9a8251887b4b0436e4ae5526b3a6d7a769b"
     },
     {
-      "bytes": 1311,
+      "bytes": 1469,
       "path": "docs/en/user-guide/23-import-from-csv-and-excel.md",
-      "sha256": "9aa06ebea8722c7d139f53f866df3790409c7cd0dd5252645996976a12767834"
+      "sha256": "708eeb1bf80ac11d2db3c09dbe97786045318ef16830e51937da6421bb652468"
     },
     {
-      "bytes": 659,
+      "bytes": 660,
       "path": "docs/en/user-guide/24-export-to-csv-and-excel.md",
-      "sha256": "fc8282b7330afb28ce11a6bdc36b6a1a10cc19e4e47fe5218eb2438db86ce663"
+      "sha256": "501646a1f87b58a183b3fd8d00064abc18fbf3b871ea142497c02624cf1c079f"
     },
     {
-      "bytes": 1914,
+      "bytes": 1915,
       "path": "docs/en/user-guide/25-kanban.md",
-      "sha256": "e0a075f5dad74e2476fb90f67382e77d195f01e364123c552c461acde60ec4d8"
+      "sha256": "16551af9e15dec8de2264c6ce9ed0dee7457a7c79c811fdfffbe67eb1d71bb9d"
     },
     {
-      "bytes": 4189,
+      "bytes": 4487,
       "path": "docs/en/user-guide/26-forms.md",
-      "sha256": "0ce731daeb9aefd2cc907b4e50f02d7134f58e090858b098b5db834e564e2b8c"
+      "sha256": "1ba01a0cd7b88fd059938ad0bef0bf777ac7fa789501abcfa834a70c7524cca5"
     },
     {
-      "bytes": 13956,
+      "bytes": 13957,
       "path": "docs/en/user-guide/27-automations.md",
-      "sha256": "5678f9927d066e3e3afb0553c7041a40255eb9b2647a62cdb5fc07b132115d7e"
+      "sha256": "8eb9c3b3e3edba534e95fa1eab04375138c4c0ed2cca48ed2a2887952ef333d2"
     },
     {
-      "bytes": 46509,
+      "bytes": 49140,
       "path": "docs/en/user-guide/28-interfaces.md",
-      "sha256": "9886fab7827b17977197bac550b89ffcd073d543811c00c985b1b954150694cb"
+      "sha256": "2d71206d43fad564cc4fc91ba3910196a3412edf77fa6ced1931620327792a85"
     },
     {
-      "bytes": 923,
+      "bytes": 924,
       "path": "docs/en/user-guide/29-outgoing-addresses.md",
-      "sha256": "1c2942ad5ca92c8b1745f7f40baa17e47c76818bb845377dde6a22d9603e8419"
+      "sha256": "ccf09a8258f76a90e359c4c700dc2b1268d7d38b0a2ede07984b1a04b1d90b9e"
     },
     {
-      "bytes": 928,
+      "bytes": 929,
       "path": "docs/en/user-guide/30-quick-jump.md",
-      "sha256": "9e14589e3111f2db8ca626b99d0421ed07ab6b8c0ab5a24fd09970c59d820119"
+      "sha256": "9151053e842d862c0c05cd492822b064a0b56d2bce18ea0161287e8e711923b4"
     },
     {
-      "bytes": 4166,
+      "bytes": 4167,
       "path": "docs/en/user-guide/31-working-together.md",
-      "sha256": "a5f19db13b020462410936af4bb1aa839401b1fc195f869faed9c70783f36bbd"
+      "sha256": "865f455a9694d2a029102e3877d46b06a62e9fd30007868f97473223b32ce877"
     },
     {
-      "bytes": 3851,
+      "bytes": 3852,
       "path": "docs/en/user-guide/32-account-security.md",
-      "sha256": "a6db1ab6db77773c4ddeacf07152bac52616d8e84c14f4b44d48c326c3de6666"
+      "sha256": "5891e75aa89aafcbef8b1a9bdbef36d50116996872aff6ea5cd7202e68bf56f2"
     },
     {
-      "bytes": 10274,
+      "bytes": 10665,
       "path": "docs/en/user-guide/33-administering-the-organization.md",
-      "sha256": "e04888347b3ebc055a4ea6072c6f891c621177839b453520af3854113f35184d"
+      "sha256": "a5a889030928a9174d8a24601aa243bc2fdb22a4e320865d5adcb5221672b5ac"
     },
     {
-      "bytes": 1195,
+      "bytes": 1196,
       "path": "docs/en/user-guide/34-api-for-integrations.md",
-      "sha256": "12ee40aa243d62718f6476e008a58570bdd7f28771bf005457007895f5d53727"
+      "sha256": "e4a3e4f4250753046db0e74d6354f1f88353a3352d3754b499af53a44f4f9ba8"
     },
     {
-      "bytes": 592,
+      "bytes": 593,
       "path": "docs/en/user-guide/35-accessibility.md",
-      "sha256": "6be05c5c1578487fd3e0a97ff2bb8fbe7bcadfbd03f1969bea4866b28530a8ad"
+      "sha256": "72fd7c3694e279b83891ff50227f2a21d6d6942c6026e997868f55d5dfae9920"
     },
     {
-      "bytes": 534,
+      "bytes": 535,
       "path": "docs/en/user-guide/36-about.md",
-      "sha256": "3c7386230c9dc70a5d486489ad6b975f5ff0ebf10b2f29c3995f3b1cfeceef28"
+      "sha256": "af3ac83416d3a96da1a2a3e19ed1c07e230289dfe4a185c8f561dd50ead8151f"
     },
     {
-      "bytes": 414,
+      "bytes": 415,
       "path": "docs/en/user-guide/37-theme.md",
-      "sha256": "8bf14be9a475887d4d08c8d1fbd0ae7086ed233909fc2c39f0c7867c52bc78f7"
+      "sha256": "1c46512eda506d88758aaf8460e28cef6009d8b76b436e225a58c01c19072b70"
     },
     {
-      "bytes": 576,
+      "bytes": 577,
       "path": "docs/en/user-guide/38-interface-language.md",
-      "sha256": "207770aed7883c04ecdcdfaae5e109c1ddfb112c7e965051d38d9002a67b5878"
+      "sha256": "e194e6c838833de9073c8c2b0dd364a5a19d05f75934d86cdeb4f6b81c5c7083"
     },
     {
       "bytes": 70449,
@@ -227,14 +227,14 @@
       "sha256": "1c9cbb07465e128504008dd8e0f71b2b167ea8382d91a8fc244636e9b10c00a5"
     },
     {
-      "bytes": 64415,
+      "bytes": 64272,
       "path": "docs/en/user-guide/img/about.png",
-      "sha256": "461c833e16dcdf87a6041d977c12dbe3ca049869362fdbab758de64afd358928"
+      "sha256": "d33e45506318e603f5ee863184928b5abfc5fae087e1cc69742a51672bd7bf21"
     },
     {
-      "bytes": 90231,
+      "bytes": 89487,
       "path": "docs/en/user-guide/img/access.png",
-      "sha256": "5d7eae033fc36abaf48233854a41cfe70108d92279194b5b829370d3624ed33d"
+      "sha256": "a96a9e5a834c3c7b9a21174e50b185412304687c8283b8a68b79cc0abe445ada"
     },
     {
       "bytes": 42959,
@@ -242,19 +242,19 @@
       "sha256": "b4d30e6519e12f72eb29ec7245d9d42c771c94b90efea4cda75aad3e1e854d8d"
     },
     {
-      "bytes": 132381,
+      "bytes": 135376,
       "path": "docs/en/user-guide/img/admin-audit.png",
-      "sha256": "b442f40addeaa04646ea099c351cc11c64841f2aab6ee58185e2e4a5e173620a"
+      "sha256": "273c99b7f74aa1d390820c461a2cee43bc9bb928a3be10e011ace60fa9299e05"
     },
     {
-      "bytes": 118810,
+      "bytes": 117920,
       "path": "docs/en/user-guide/img/admin-delete.png",
-      "sha256": "f77b09d15be96e82206fb28b629526271a837153038c0f4334c84905b4d98697"
+      "sha256": "746b2465f2ed676dabe5e44268f436ad5d3682bd88809ec8e9b5c6eb6ad43b06"
     },
     {
-      "bytes": 85561,
+      "bytes": 85575,
       "path": "docs/en/user-guide/img/admin-exports.png",
-      "sha256": "06fb1a4f3975241ce838e8fe5d3ead73bf3e7bc73912d157154ebaaec3ff623c"
+      "sha256": "23b7044b994d18fb9611179976425b93146a767cca706ecfe4ad9c52cd78bc7c"
     },
     {
       "bytes": 116615,
@@ -262,14 +262,14 @@
       "sha256": "c09469e48994aabc7d67811eac32a74b2ad335536ea59a64e638f13a15f8a014"
     },
     {
-      "bytes": 85603,
+      "bytes": 85632,
       "path": "docs/en/user-guide/img/admin-instance.png",
-      "sha256": "f8cf1679440bf11a47d2a51c4abdef981ee2f89e7ebf39021d2af76b22eea012"
+      "sha256": "3a107ed570707f025d178876679fc27c41add75a83c8c133eef77fecb9354a14"
     },
     {
-      "bytes": 80947,
+      "bytes": 80431,
       "path": "docs/en/user-guide/img/admin-users.png",
-      "sha256": "71ee1ef4121f0daea1caf730ffef924e2490035cfb421f8f67690e1af2adfa1a"
+      "sha256": "071a41b2146ce2c27fcc5b03263fb36b578f65a34105b9364b4c840dfd6dc221"
     },
     {
       "bytes": 113266,
@@ -277,39 +277,39 @@
       "sha256": "22665304beb7e48cdd6cfc48c96dcd0ffd6b6b8888704a3e8aa93aa3d84c8cde"
     },
     {
-      "bytes": 62293,
+      "bytes": 62798,
       "path": "docs/en/user-guide/img/attachments.png",
-      "sha256": "4e010bcbb87f898018d4ea4f4f16d4ef64ce25e2b11fff5cdea267c74c083259"
+      "sha256": "6c51f00764c28b08b5978f8439683d1d9af19e54eb2e71662370317d70ba08bd"
     },
     {
-      "bytes": 76312,
+      "bytes": 76324,
       "path": "docs/en/user-guide/img/automation-editor.png",
-      "sha256": "bc4b9ee4383c7b45b9a30e20ee8c7a3394ff73d79027e4391a17b6a863544828"
+      "sha256": "e3bd1257393342b56d0310d89303c232a5707a3ac5a4ce8dbe6011853b04fc8c"
     },
     {
-      "bytes": 58390,
+      "bytes": 58285,
       "path": "docs/en/user-guide/img/automation-log.png",
-      "sha256": "4130d2bd7caed6a256dac82251177ad6735b449413a792e13bf8d491f3da2e8d"
+      "sha256": "31b5475801d5b82f3fee7757bbe5c0a3d59594d45e235837afe68d4ffad2e2c9"
     },
     {
-      "bytes": 78857,
+      "bytes": 77972,
       "path": "docs/en/user-guide/img/color-field.png",
-      "sha256": "7d8a79fa77861104ed117c0b544cb6fa1438f0577e4d4a0b349474323ff4b472"
+      "sha256": "e8b8cfb51a97a663b2460587408b99ca3cf3cfb7a887a4121151c60786c3e6a0"
     },
     {
-      "bytes": 72299,
+      "bytes": 71804,
       "path": "docs/en/user-guide/img/colors.png",
-      "sha256": "502aa4d18c12e8da8eb622e311fc092a5c3da9a831d0a0983f4252a593ef6801"
+      "sha256": "c16796207227eacf3036c3c29657d9a7b651371a27682990dae1ef9501fad97c"
     },
     {
-      "bytes": 54866,
+      "bytes": 55282,
       "path": "docs/en/user-guide/img/count.png",
-      "sha256": "a524ff28b4f41a82777058ca5df28ba015867e7991c24392f0927e49272d576f"
+      "sha256": "960dfa06edc1f0e1a2b7e329fed2b877e6a23d7e18ac4981c4a92b12287dbc58"
     },
     {
-      "bytes": 71321,
+      "bytes": 71719,
       "path": "docs/en/user-guide/img/data-export.png",
-      "sha256": "8b21038a585f01fdd42f91e628a2d57cbcf782057acba9287aa5847e05cd85c0"
+      "sha256": "d17e608f27957082b401bc28ce8511a6f7a65d86442a405aea8adc7bc9f2761a"
     },
     {
       "bytes": 60351,
@@ -322,24 +322,24 @@
       "sha256": "9a433795f1ca820e8b5bef90e1c4d4ee0b51d899fbeddf6248d04407a49e75a6"
     },
     {
-      "bytes": 74528,
+      "bytes": 74216,
       "path": "docs/en/user-guide/img/field-rules.png",
-      "sha256": "1f83ac6ad0f96c6a2504d0ebaf1517d09400fc6957607ff9ef7d90ac98fbc869"
+      "sha256": "c545611aec1c12b35387ed2ed38fb9764a147155c9a061ef8675c234d1ba3ac5"
     },
     {
-      "bytes": 91090,
+      "bytes": 90775,
       "path": "docs/en/user-guide/img/field-type.png",
-      "sha256": "ce111301437bc956f0653472475bf5480e43e686f43d5e2389c07b184c145163"
+      "sha256": "9bf9bc930a5cbf6f74592b538adaeadaf7b8eebaff8f03dba139a3fe33491a16"
     },
     {
-      "bytes": 55251,
+      "bytes": 55599,
       "path": "docs/en/user-guide/img/field-types.png",
-      "sha256": "251df0e786c29553c7f58d6efe0aa3a028399b291eadf14d8aa6973a7917c948"
+      "sha256": "7bfaa43e4eee1156f2f03457fb9647d3c2921c1df61796a874dd51c1d2a23cbe"
     },
     {
-      "bytes": 67765,
+      "bytes": 68634,
       "path": "docs/en/user-guide/img/filter-path.png",
-      "sha256": "40eb260a920af328899643739af8ba056839a30227266a814742ff87ebf67c29"
+      "sha256": "971ea52b23cc7d7fcadd10b304177f456d2e975e99d45ce82e84c639287dab70"
     },
     {
       "bytes": 60452,
@@ -347,44 +347,44 @@
       "sha256": "b28aca1b898d49dbe8edfb1913941fd5abe68bc342f113cf0880e5a52be9da52"
     },
     {
-      "bytes": 74127,
+      "bytes": 70972,
       "path": "docs/en/user-guide/img/form-builder.png",
-      "sha256": "8ae9f15777ae2d087ca6dc0279d5f66254eb63d7d691bfd6e82a2b2d3dff522b"
+      "sha256": "3549c86d2e2f9088a6a006ad9a610f6c3799830b36f849ea7c5dcc8b05852431"
     },
     {
-      "bytes": 32528,
+      "bytes": 32536,
       "path": "docs/en/user-guide/img/form-public.png",
-      "sha256": "8cbb367162d209805cef5e91a7d2510173b1f781832f98f633f461c70c945a60"
+      "sha256": "8c5d6442e1b1ec613400d8b2e158ca813331004ae71c7c1f310edd69a699e816"
     },
     {
-      "bytes": 58471,
+      "bytes": 58942,
       "path": "docs/en/user-guide/img/form.png",
-      "sha256": "ff8bc2c09063be4acca7b99b7e35d60e1575b7cf46af192a42c31815f94a26ea"
+      "sha256": "2990408930549557e938cdc5e9c25d95533089d850a5b4d076de97210b10c5c5"
     },
     {
-      "bytes": 86521,
+      "bytes": 86973,
       "path": "docs/en/user-guide/img/formula-hint.png",
-      "sha256": "148aba848aa1bdb78390896c81c9d053eebadad6f0bfd5cb96e53773b9b3becc"
+      "sha256": "d288e39013f9b8857b2b6f4e78b6d14ead6ba3f09c0109a225f31b37110b0af4"
     },
     {
-      "bytes": 89655,
+      "bytes": 90111,
       "path": "docs/en/user-guide/img/formula-mistake.png",
-      "sha256": "cb9b73e7a60e80e677b643e77c2d1b150caf19b8cc574578917626068df2ea71"
+      "sha256": "83b9b432de1ae33657c89ca906c46e64bdb18cfe8bcc32b793187275051f68d7"
     },
     {
-      "bytes": 90175,
+      "bytes": 90644,
       "path": "docs/en/user-guide/img/formula-offers.png",
-      "sha256": "1b9c9bafd9492d7af10142060a040859b968ec63c46f7dfa006abdcf7bc76904"
+      "sha256": "1087687971c1af047eb2ede5781c71142fc5b77d89c3943c2f90e4900694d574"
     },
     {
-      "bytes": 54932,
+      "bytes": 55344,
       "path": "docs/en/user-guide/img/formula-primary.png",
-      "sha256": "914bedc2d98777f26c39a6405656d9284371a266868b5a24510087f9ecc26aa5"
+      "sha256": "48ca4f1b378d30688be95dff471ed95e1081e99c2af4a30cfc713aeb1fbb31a7"
     },
     {
-      "bytes": 55812,
+      "bytes": 56226,
       "path": "docs/en/user-guide/img/formula.png",
-      "sha256": "6936cf54957b6d13b78e3e2ac0bea2342a252f4fec22afeb880678b5e5c3ccf2"
+      "sha256": "f9350842d43cf9fa2c4b0467cdd545def3e8c79cbc15c5d63dc289f19a19d869"
     },
     {
       "bytes": 49925,
@@ -402,9 +402,9 @@
       "sha256": "5c2980be1f0d830e76b42a355d541e3cb0116286147e2a5b36c93bd29ad8ddc8"
     },
     {
-      "bytes": 31494,
+      "bytes": 31482,
       "path": "docs/en/user-guide/img/home.png",
-      "sha256": "4572fe86fae5b72b99ff47f6222897857960b4d5ff18c1ba484a46eb2c2d2fe2"
+      "sha256": "facdc6ba359aff83898c1533d5e686f194c420ceab5cfc8eec310d184aadf0e4"
     },
     {
       "bytes": 69397,
@@ -412,14 +412,14 @@
       "sha256": "6ee1ac8e0757aa3b689ebd4494f4d0b63eca733650eded9f0f37d392b9e2fce3"
     },
     {
-      "bytes": 114630,
+      "bytes": 114635,
       "path": "docs/en/user-guide/img/interface-builder.png",
-      "sha256": "7ceb03b0e7ae4edf3a8198da80c3b69eb29eb1b8b58fad7d6e62a82f1a9c09a9"
+      "sha256": "3fd805fd818bc220901e01ae13e7daaff6150f1fe5f13c2b47f7cdc13dd30eed"
     },
     {
-      "bytes": 120017,
+      "bytes": 120300,
       "path": "docs/en/user-guide/img/interface-current-user.png",
-      "sha256": "6314c15a33d1357d6afd5979aebe3690be4b05e58db72746739da35bba1b051c"
+      "sha256": "d5402e770f50cf6a1637ded13343f3e8fefda8d42c9ccfd4d904cd1efd114c63"
     },
     {
       "bytes": 37332,
@@ -427,9 +427,9 @@
       "sha256": "09fda5a7c9e292579b2c1f4a0d508cb89aa439d45257ee85433c2a790b22bc74"
     },
     {
-      "bytes": 56515,
+      "bytes": 56527,
       "path": "docs/en/user-guide/img/interface-grid-window.png",
-      "sha256": "6f80a0b4fc6bb6bf9969e8453b735d9cc312297b21ddcdaf6ed0f9f9b4b04f93"
+      "sha256": "8e2f2271fb977b9ebb86cd0249c364111ee93978e88d44fb90352c9773e1f460"
     },
     {
       "bytes": 43590,
@@ -437,29 +437,29 @@
       "sha256": "82607ed7ef01be9460f18aee40c07ba33e5082f2511dbfa192172805a15a315a"
     },
     {
-      "bytes": 45220,
+      "bytes": 45235,
       "path": "docs/en/user-guide/img/interface-viewer.png",
-      "sha256": "3a96d6293e2a9c706da29b3bec214db906483261ffbf030bf3d7b598c67a059c"
+      "sha256": "04d102b9c8e77569ee8b64f17d9b315ecbf053007e86c6afeabb85e17923f87f"
     },
     {
-      "bytes": 56792,
+      "bytes": 57299,
       "path": "docs/en/user-guide/img/kanban.png",
-      "sha256": "b99d4f1aaf296d79cf1fc786c609addc345ea6cc8640f2749c3ac7c51ebbe3e1"
+      "sha256": "9c2a598c232ac9f59b0f90de1f87bbf2f21a4e8de0235558cf17112f85b0418e"
     },
     {
-      "bytes": 71623,
+      "bytes": 72086,
       "path": "docs/en/user-guide/img/language-ru.png",
-      "sha256": "c01cb8eebd5df8bfc67ca8d10e8c35cea54989d3fb3df58a1e42665e38b50e3a"
+      "sha256": "65a07ab15f86970508e0f444c1cf9ac2d72302c6341506b31c075fec934b7355"
     },
     {
-      "bytes": 101482,
+      "bytes": 101627,
       "path": "docs/en/user-guide/img/link-choose-chain.png",
-      "sha256": "263b4ad14ec03e4c6d0238f5b9b0cce546fad5008854be55aefc2dc9c8538ca1"
+      "sha256": "6a7924f4730d75013e5836e7ac0d7b88dc94fe95182e5bbba53bd1b4ec6d2d7d"
     },
     {
-      "bytes": 56949,
+      "bytes": 57287,
       "path": "docs/en/user-guide/img/link.png",
-      "sha256": "a406a599c5232e78e8d3b47d974faf6ef4120d2017af83b0036d402abc751dc4"
+      "sha256": "5f18cac949f2218f0762bae69fb8abb8ab3b742854db2c7266d938913c703e49"
     },
     {
       "bytes": 21551,
@@ -467,14 +467,14 @@
       "sha256": "c67caf33859cef519887117a7dd059bdeeddd0edf4c5379164839cacfa0f5a98"
     },
     {
-      "bytes": 56184,
+      "bytes": 56601,
       "path": "docs/en/user-guide/img/lookup.png",
-      "sha256": "5a5b4a8e95dcdd48aed3f9b7d63976a5aea033f4a3fffc2a0ce02be18e5a72a8"
+      "sha256": "af84473ffabc94eb47cca57686ec6cdee2d7c41366870bdff7a0188ec1631517"
     },
     {
-      "bytes": 58578,
+      "bytes": 58905,
       "path": "docs/en/user-guide/img/multiple-select.png",
-      "sha256": "39fc5567cd008896d4dc6df3790174f1affefaaebeaa47045c6ffc389b79ab17"
+      "sha256": "852e7dd590496932ab5b907405bd488fe9eddaf99e625f0174d5e1ee11797f8b"
     },
     {
       "bytes": 66066,
@@ -482,9 +482,9 @@
       "sha256": "4c6b0a3bee373b6bc38fad927442a7a3f2e5e2058efd5653d62a98a3b18cf394"
     },
     {
-      "bytes": 25792,
+      "bytes": 25800,
       "path": "docs/en/user-guide/img/pdf.png",
-      "sha256": "ad26fe2e6ac7906e0ab7a3cd5997be44e23db1feb30158369c4436d6b2dc5816"
+      "sha256": "93517f6f61ae2590beb4195b7efdeb085179b049730a5c2444af8741525317e1"
     },
     {
       "bytes": 52388,
@@ -497,19 +497,19 @@
       "sha256": "1add602fa7c6e74a77d79471b96b8a0b77992516cf36185b508ad76621da05c3"
     },
     {
-      "bytes": 58123,
+      "bytes": 58632,
       "path": "docs/en/user-guide/img/rich-text.png",
-      "sha256": "077867be29a45fda90a83932426dc64bf642ca59d1740b83d3114cb65c4d3963"
+      "sha256": "538e888750c941029ada0c3f57bb07f544b95c266c5fe402a2a71ea66ed17ef4"
     },
     {
-      "bytes": 108473,
+      "bytes": 108832,
       "path": "docs/en/user-guide/img/rollup-form.png",
-      "sha256": "420ae6fdc29f24ad4ca299bd050c76c1ac001f9ce3f793f4a742513ce1d5fbfd"
+      "sha256": "08bcf7c8db4d372249248cdb20815f59af6d01afb6b0501c5ea644de14db3834"
     },
     {
-      "bytes": 55437,
+      "bytes": 55856,
       "path": "docs/en/user-guide/img/rollup.png",
-      "sha256": "3b8a33c6a059175c25c75d4d80a1b906f4620dddc6fd2fe7caf5eadc1d9833da"
+      "sha256": "dc412b49af29245550433c522001ab3da0a4d69fe859e4adc610e9033681d164"
     },
     {
       "bytes": 59996,
@@ -522,14 +522,14 @@
       "sha256": "2143bfd8760e3382b51ab0af0832ad7d9e9461bb350c259d99990dfba518befb"
     },
     {
-      "bytes": 89829,
+      "bytes": 89441,
       "path": "docs/en/user-guide/img/second-factor-setup.png",
-      "sha256": "3d5a61f02d9ff7c88d4770b22ddbe2149fbb39da70c00fd4a72ee2edbb936f75"
+      "sha256": "3fea5b8983e815277bcfa574f1c4292db0353d4794a9330281e679888b71d116"
     },
     {
-      "bytes": 66915,
+      "bytes": 67310,
       "path": "docs/en/user-guide/img/sessions.png",
-      "sha256": "08b624a703e1fc486880b90abc66afa17470b568eda59d50dc7e5177a431c081"
+      "sha256": "5678c797cb8c8be6cede16f9c22a92690e75a2008d5b912e3602c892a3ae8b5c"
     },
     {
       "bytes": 56028,
@@ -547,19 +547,19 @@
       "sha256": "978cb489bdd2fb0cbbbff067abbb1df7e6151b0731b3cfb47be6b8031124336d"
     },
     {
-      "bytes": 71498,
+      "bytes": 71080,
       "path": "docs/en/user-guide/img/table-copy.png",
-      "sha256": "78d555cec85653679e92ba6ab167a6e056f46c6f7c241029c893e790ebff7288"
+      "sha256": "9785a2190142742dc95f86a5a4ba209852ffe7b7c64ee6b1a43077ab09cb4a54"
     },
     {
-      "bytes": 98579,
+      "bytes": 98043,
       "path": "docs/en/user-guide/img/tokens.png",
-      "sha256": "b1d5613ee4837559cc7b717f5077ee6a0ea196150f953e0d3d360e0ca463493e"
+      "sha256": "670cf73f05d79c1debf37ffafc92227ce54e98692f91d397cb8e97070b05234d"
     },
     {
-      "bytes": 49959,
+      "bytes": 49659,
       "path": "docs/en/user-guide/img/user-groups.png",
-      "sha256": "0a4247b4e2c076f8c1e9964029b182069a805cf462845af32f9c71186640851d"
+      "sha256": "d084eabde051b1903490895cb33f265fa91a88b6edb285053953a3f643e108c8"
     },
     {
       "bytes": 51478,
@@ -567,289 +567,289 @@
       "sha256": "d86877165f66fd1b3944ccabfb439901d2106c3ba8a9a3cc520488bb77119016"
     },
     {
-      "bytes": 2102,
+      "bytes": 2104,
       "path": "docs/en/user-guide/index.md",
-      "sha256": "f15791795cf4bbdf7ffc396ef859a62620567073f5a9f32d578d295cea36b448"
+      "sha256": "2901e74a0f707abbcf026b2525190cd5dce797baccc183331e62bfec88b36488"
     },
     {
-      "bytes": 5843998,
+      "bytes": 5863808,
       "path": "docs/en/user-guide/user-guide.pdf",
-      "sha256": "19ce8f68d1e3f229768d641167296294e824cdf683db30b61ed8a53f6b4a5aea"
+      "sha256": "84aa6112ab314918936c463ab2944aa72fbaae0d99ead5e8155922197010e759"
     },
     {
-      "bytes": 2521,
+      "bytes": 3429,
       "path": "docs/ru/admin-guide/01-sostav-ustanovki.md",
-      "sha256": "73160daff162a73cce627cc4748dd7a7b95da3839ad950463420170926743a29"
+      "sha256": "bd0cf43912fea3f6d2fd6dee7998459c3ee0179a7e23cd00d831f9fdefda0f3f"
     },
     {
-      "bytes": 1689,
+      "bytes": 11001,
       "path": "docs/ru/admin-guide/02-trebovaniya-k-mashine.md",
-      "sha256": "bb32670c0bf38526817671dba726ba01505392d8d366b2c562b1c1556c3f6abe"
+      "sha256": "678c98522df621868fcc0f431ec05f7559e51358bfd01bdbdc600741b6cae7e7"
     },
     {
-      "bytes": 6801,
+      "bytes": 13837,
       "path": "docs/ru/admin-guide/03-ustanovka.md",
-      "sha256": "2e9cc1b2429afbb2e878eca67437c5b92bee0273db712a5f5405276903a7b34e"
+      "sha256": "f9270902471098de0fc313c7b3bab926ea2f9fb3beb82d0c317582d53850b53a"
     },
     {
-      "bytes": 2505,
+      "bytes": 9056,
       "path": "docs/ru/admin-guide/04-zakrytyi-kontur.md",
-      "sha256": "9ad3e6fcb94603f06f4338dc291d6e8f5f41bb0d3b2ddb05347669796a697116"
+      "sha256": "12d4145ac8719e93c4785f73584f987c9be6ecf7e2540ae1ed3283ed217d0f76"
     },
     {
-      "bytes": 16234,
+      "bytes": 16253,
       "path": "docs/ru/admin-guide/05-nastroika.md",
-      "sha256": "657f8899446a8d5befe8417aead4359a604773c40d94bf1625d994f742713c97"
+      "sha256": "95a45b4b9defb4df06387fe5d09fac868b363ff3c7e9db696af2b1efbb0a8cba"
     },
     {
-      "bytes": 2323,
+      "bytes": 2324,
       "path": "docs/ru/admin-guide/06-polzovateli-i-prava-administratora.md",
-      "sha256": "caeae3a58202cc2d842ba5752e65b5d5b9bc003bfc0b0d757ee8ccc6087fc731"
+      "sha256": "6b55e7120c7914bf457d8a1b6083b150f82e6e8b8db1d04c464d74b0064df995"
     },
     {
-      "bytes": 14607,
+      "bytes": 24618,
       "path": "docs/ru/admin-guide/07-rezervnye-kopii-i-vosstanovlenie.md",
-      "sha256": "83b554ade669cea76f815292f65b0ae85347a119d504f8fc55295a164e080a2d"
+      "sha256": "be69492781142e5202e283abd4b8e2a60552612834929e08c2bc586c2eaf0145"
+    },
+    {
+      "bytes": 12003,
+      "path": "docs/ru/admin-guide/08-obnovlenie-i-otkat.md",
+      "sha256": "52c49fdbba2e3ab666762b06e188cb9c9e3bb198cf4243223911a8764a869d45"
+    },
+    {
+      "bytes": 3301,
+      "path": "docs/ru/admin-guide/09-litsenziya.md",
+      "sha256": "ac5b9712a05d048814652c1f0c764eec207c0974d668d95249faeabda6acfa6c"
+    },
+    {
+      "bytes": 8414,
+      "path": "docs/ru/admin-guide/10-monitoring.md",
+      "sha256": "ad9d2163ee7a9d4a264f3019893d9ab2e76451eebafac2c2a5cf5c361d5cb67d"
+    },
+    {
+      "bytes": 12819,
+      "path": "docs/ru/admin-guide/11-bezopasnost.md",
+      "sha256": "5571cb02cd691a8e3ae234fff443a6b71ef9229a052ed51c2b096987f7d620f7"
+    },
+    {
+      "bytes": 13942,
+      "path": "docs/ru/admin-guide/12-perenos-vneshnyaya-subd-i-udalenie.md",
+      "sha256": "975a95ceb07fe5a54cc0abb31729927ef4c718d39b6c15265aa0c9b5f53d930c"
+    },
+    {
+      "bytes": 9934,
+      "path": "docs/ru/admin-guide/13-diagnostika.md",
+      "sha256": "c9be37553505858b6e99fae01fd16d690cabed2b219ea3195012db884e4cae24"
+    },
+    {
+      "bytes": 4536,
+      "path": "docs/ru/admin-guide/14-spravochnik-komand.md",
+      "sha256": "3e9f580359ce17785261a84c6859dbbf9aeeefd92cbd30e953d49c145e00d00b"
+    },
+    {
+      "bytes": 1796,
+      "path": "docs/ru/admin-guide/index.md",
+      "sha256": "7541833932d07a9da8d6319f340d25e6224f1d2d24d56632e98da18f8d0eb96f"
+    },
+    {
+      "bytes": 896804,
+      "path": "docs/ru/api/openapi.json",
+      "sha256": "4d0c2c9b4cc947762cd518402d6ad81b29c4a2df2981666cb08d94010afb9774"
+    },
+    {
+      "bytes": 4442,
+      "path": "docs/ru/permissions.md",
+      "sha256": "dc6485902b04f72ea45240e9b0b19c41b935935d7c095c747dafd6e523670a7c"
+    },
+    {
+      "bytes": 1725,
+      "path": "docs/ru/user-guide/01-vkhod.md",
+      "sha256": "e8cd72ffc16b44709b98810776f66cab30d55c8b420b54ef91eef702c6735a68"
+    },
+    {
+      "bytes": 2907,
+      "path": "docs/ru/user-guide/02-glavnaya-prostranstva-i-bazy.md",
+      "sha256": "b6557fcabcbc62cdadb90b6a6d5096d28913fe38e36ce60453a6a7dc1a2086b2"
+    },
+    {
+      "bytes": 7441,
+      "path": "docs/ru/user-guide/03-baza-i-tablitsy.md",
+      "sha256": "fc6923b23520797803c7625b1893bb46c90067a43641cf63610752d061946548"
+    },
+    {
+      "bytes": 5046,
+      "path": "docs/ru/user-guide/04-zapisi-v-tablitse.md",
+      "sha256": "1ad2e01e596da41939509736a51066c14ca50391d92f26cece4c67a9aeca6307"
+    },
+    {
+      "bytes": 9474,
+      "path": "docs/ru/user-guide/05-polya.md",
+      "sha256": "01caa2d24c2c9344061fb576569cfc32907267e4c5fdf9724e69336981b75a18"
+    },
+    {
+      "bytes": 5160,
+      "path": "docs/ru/user-guide/06-znacheniya-polei-raznykh-tipov.md",
+      "sha256": "7543b3c067227798cb4df98f8651fe175636744fcd2901bee55a8d533a43cda3"
+    },
+    {
+      "bytes": 12724,
+      "path": "docs/ru/user-guide/07-svyazi-mezhdu-tablitsami.md",
+      "sha256": "dc864d05b3f725606cbf701b5a57fd111ae0c7ee4e3613dd7e19efa5c2b750ef"
+    },
+    {
+      "bytes": 7470,
+      "path": "docs/ru/user-guide/08-podstanovka-kolichestvo-i-svodka.md",
+      "sha256": "920406c10c63c9d8f9bd44464ae296b80930ce9eb42f46eb97ac4854d47e71aa"
+    },
+    {
+      "bytes": 4172,
+      "path": "docs/ru/user-guide/09-formuly.md",
+      "sha256": "21294f9485427a68c86c95099f80b596f86cdaa1e373f4921d3a3428f696b3f7"
+    },
+    {
+      "bytes": 24409,
+      "path": "docs/ru/user-guide/10-spravochnik-funktsii-formul.md",
+      "sha256": "2227d4591b68b623607367b2cef5de4d432ea343074bbbfac0efc044b071f79b"
+    },
+    {
+      "bytes": 2501,
+      "path": "docs/ru/user-guide/11-vlozheniya.md",
+      "sha256": "9c9380c94c8b015f6b2621e05a060a820b508f4723c5a83c747bd2490abed817"
+    },
+    {
+      "bytes": 2440,
+      "path": "docs/ru/user-guide/12-tekst-s-formatirovaniem.md",
+      "sha256": "f21b472346f01ef7e4b7072620d840dea98e409d29468cc1e41f627b2d3f5f1c"
+    },
+    {
+      "bytes": 7508,
+      "path": "docs/ru/user-guide/13-zapis-tselikom.md",
+      "sha256": "83f86104f238e1d9e74ab98e03e437cc0c4fa55faf2be75a371631e169c8aacb"
+    },
+    {
+      "bytes": 6286,
+      "path": "docs/ru/user-guide/14-predstavleniya.md",
+      "sha256": "f0e300376952e297d70e450a332b7dc4792577611d59de67291e9c3170ea02de"
+    },
+    {
+      "bytes": 6756,
+      "path": "docs/ru/user-guide/15-filtr.md",
+      "sha256": "0f5d369737ee69d089b21ede65ba303f92c565b57d9b95d7490a716509a4a0a7"
+    },
+    {
+      "bytes": 7055,
+      "path": "docs/ru/user-guide/16-sortirovka.md",
+      "sha256": "fb6fa7d49a5b6e36695976ff8a0bda30725d896da79b3f633e00215349216558"
+    },
+    {
+      "bytes": 3868,
+      "path": "docs/ru/user-guide/17-gruppirovka.md",
+      "sha256": "aa89acc53b6d70f4fdf84845e0defc961a595bc946f75647aa6cfa87b44d2d3a"
+    },
+    {
+      "bytes": 1233,
+      "path": "docs/ru/user-guide/18-tsvet-zapisei.md",
+      "sha256": "13118f4c36ab3bc9afdf5de890c75e764a7bb39c4b964ab408c26843b4a14965"
+    },
+    {
+      "bytes": 1231,
+      "path": "docs/ru/user-guide/19-itogi-pod-kolonkami.md",
+      "sha256": "13644251fb7f3377a70c2e69f943afceb1e96d25e197de525da2e9cd822a0213"
+    },
+    {
+      "bytes": 1857,
+      "path": "docs/ru/user-guide/20-poisk-v-predstavlenii.md",
+      "sha256": "6a991b5959af6d8d1c983ffbd1234d10e921ca6e6a984aec21c6d5d1c0fdce27"
+    },
+    {
+      "bytes": 4093,
+      "path": "docs/ru/user-guide/21-vydelenie-kopirovanie-i-vstavka.md",
+      "sha256": "1aaa24bf6d4187d9ab513e87c7cb9f11d2987595f1e5c8b4f21607e3fb1c79f5"
+    },
+    {
+      "bytes": 1015,
+      "path": "docs/ru/user-guide/22-otmena-deistvii.md",
+      "sha256": "bb0343f4ba01a538ab223c23ad67de13e927ed4b83e2c059412eb619523f48fd"
+    },
+    {
+      "bytes": 2388,
+      "path": "docs/ru/user-guide/23-import-iz-csv-i-excel.md",
+      "sha256": "4959d080e6bb81cf257688cf2a3d90fd42c2187d52ed631bd9eee251f807ddce"
+    },
+    {
+      "bytes": 1028,
+      "path": "docs/ru/user-guide/24-eksport-v-csv-i-excel.md",
+      "sha256": "378d7c9e519a2c88c94459c9ecc65bba333bac5c82ccf82cc6608ee06cfe7c59"
+    },
+    {
+      "bytes": 3130,
+      "path": "docs/ru/user-guide/25-kanban.md",
+      "sha256": "268417860b5b0e397b8a72f9382ab498ee9aeb2f6b50dd99da0f032b9924fca3"
+    },
+    {
+      "bytes": 7505,
+      "path": "docs/ru/user-guide/26-formy.md",
+      "sha256": "9dd2d9100aa3dcae523c1f59c44ca6186d0ada65c2a725a8ddd66db76f358e39"
+    },
+    {
+      "bytes": 22663,
+      "path": "docs/ru/user-guide/27-avtomatizatsii.md",
+      "sha256": "b3ab517eece7151b9aef1b1e6b772cdca6dba6bae5bc5653dc45f63bcba214c6"
+    },
+    {
+      "bytes": 83137,
+      "path": "docs/ru/user-guide/28-interfeisy.md",
+      "sha256": "15b8d8e66e6cf51fa566f9f9120bccbd74bfcedac4515b6e4ade35031517f9a7"
+    },
+    {
+      "bytes": 1621,
+      "path": "docs/ru/user-guide/29-iskhodyashchie-adresa.md",
+      "sha256": "a612ec0e791ee4bbbf3eae224aad01ca29fca73cf8336cb593ffd078e21ad79d"
+    },
+    {
+      "bytes": 1599,
+      "path": "docs/ru/user-guide/30-bystryi-perekhod.md",
+      "sha256": "a2fc1119cf6893a7863fc38cb2ad5dd44c0ef52f73440f72e113f1d76bd0382d"
+    },
+    {
+      "bytes": 7147,
+      "path": "docs/ru/user-guide/31-sovmestnaya-rabota.md",
+      "sha256": "ed7de0b3a426cb7f562846aa1691b1e1936a6be4df77cbdbce1688ad531c1da8"
     },
     {
       "bytes": 6456,
-      "path": "docs/ru/admin-guide/08-obnovlenie-i-otkat.md",
-      "sha256": "59680b743c302b3f275b3eedf30ea6f435b850104a8ac6658573920501d96b80"
-    },
-    {
-      "bytes": 3063,
-      "path": "docs/ru/admin-guide/09-litsenziya.md",
-      "sha256": "af7e349eca998a686bb5bab3966f8d8a44ccb1dbcf67eb80b705690055fb8350"
-    },
-    {
-      "bytes": 5627,
-      "path": "docs/ru/admin-guide/10-monitoring.md",
-      "sha256": "7d6bdfb0597cf465703b4313180daf8727b47f56e196410a8ffbd9ac3d20725a"
-    },
-    {
-      "bytes": 9205,
-      "path": "docs/ru/admin-guide/11-bezopasnost.md",
-      "sha256": "cf2e66cb0bf859e3d2ec2ef4e191a6b501f3f2bb929912dabe987efb44bee600"
-    },
-    {
-      "bytes": 11598,
-      "path": "docs/ru/admin-guide/12-perenos-vneshnyaya-subd-i-udalenie.md",
-      "sha256": "9235782988e9274b234052a91e96208d0cff11b3cc172a400906f0998bcebecb"
-    },
-    {
-      "bytes": 6664,
-      "path": "docs/ru/admin-guide/13-diagnostika.md",
-      "sha256": "d678d585a2e432218336c10bea44200bd77ff2a958b3d6aefeede55c86c22dae"
-    },
-    {
-      "bytes": 3992,
-      "path": "docs/ru/admin-guide/14-spravochnik-komand.md",
-      "sha256": "3b0c227349f200a0814b8fb33b422ab77a742cfec35d358fd0b33d9b7c86f07f"
-    },
-    {
-      "bytes": 1795,
-      "path": "docs/ru/admin-guide/index.md",
-      "sha256": "2015bf8c97b7a14ae7ffff386052d73be5eb764dd39aa7be08aac8ed2cc36723"
-    },
-    {
-      "bytes": 891220,
-      "path": "docs/ru/api/openapi.json",
-      "sha256": "97e4373275cc6ed5b0ea288f494bf4fbea9df4720d45c6e2a1fd9aef8adac42b"
-    },
-    {
-      "bytes": 4441,
-      "path": "docs/ru/permissions.md",
-      "sha256": "c50c7012f7ae4cb392aef2eee748bd0e1cb63bbb6004b71bfc2197856c57d4a9"
-    },
-    {
-      "bytes": 1724,
-      "path": "docs/ru/user-guide/01-vkhod.md",
-      "sha256": "a24c7ec1e58ed5c1673e014bc6935b2651e79c0c1c07dd8de0273c040aa4a14e"
-    },
-    {
-      "bytes": 2906,
-      "path": "docs/ru/user-guide/02-glavnaya-prostranstva-i-bazy.md",
-      "sha256": "2af9b8c1cd66e260c59d2994b2b643807ec14bbc2d55c8f6192d35b1eae7ac69"
-    },
-    {
-      "bytes": 7440,
-      "path": "docs/ru/user-guide/03-baza-i-tablitsy.md",
-      "sha256": "693337a90052bde62dbd89bf8846d009e64373c5b064c8c4bce32795f8a5226e"
-    },
-    {
-      "bytes": 5045,
-      "path": "docs/ru/user-guide/04-zapisi-v-tablitse.md",
-      "sha256": "cef4b1b14875f9eb378971ff960a7680ce9d789cb29f5a756964b0217f465a49"
-    },
-    {
-      "bytes": 9473,
-      "path": "docs/ru/user-guide/05-polya.md",
-      "sha256": "38ce357bf4151ea816ad0b1e07e9656a12aebee77a030143ffe270fcacbc97e6"
-    },
-    {
-      "bytes": 5159,
-      "path": "docs/ru/user-guide/06-znacheniya-polei-raznykh-tipov.md",
-      "sha256": "88eb214110c5a066058ad5fbb33e3b6febc4ab3b1035ac9fac379ec99b89ac23"
-    },
-    {
-      "bytes": 12723,
-      "path": "docs/ru/user-guide/07-svyazi-mezhdu-tablitsami.md",
-      "sha256": "5ff9817de29a5fc154b37f51578c0b4ce67f246930ca04c4451f15f0a98cc2b0"
-    },
-    {
-      "bytes": 7469,
-      "path": "docs/ru/user-guide/08-podstanovka-kolichestvo-i-svodka.md",
-      "sha256": "e14cad73bac31bbfa18b895e18018e50f042318c51ccfc3da1825efa9f329d5c"
-    },
-    {
-      "bytes": 4171,
-      "path": "docs/ru/user-guide/09-formuly.md",
-      "sha256": "6b23afea3cb348cf16f9e04932a7e00be57b2d6a64d12a958086eabd7e06aca5"
-    },
-    {
-      "bytes": 24408,
-      "path": "docs/ru/user-guide/10-spravochnik-funktsii-formul.md",
-      "sha256": "c5ae844154df4028be00bec9fe2f482dff775196e8e0650a1da62ad116841325"
-    },
-    {
-      "bytes": 2500,
-      "path": "docs/ru/user-guide/11-vlozheniya.md",
-      "sha256": "969c77190505a64c84589fd0f83a14e8a534db7ebc156d65bd63e6d99f0c8c10"
-    },
-    {
-      "bytes": 2439,
-      "path": "docs/ru/user-guide/12-tekst-s-formatirovaniem.md",
-      "sha256": "3a7a3d396e4805360b11b8b604040268c582b9b25bb04a91e9335edef5ffe1c9"
-    },
-    {
-      "bytes": 7507,
-      "path": "docs/ru/user-guide/13-zapis-tselikom.md",
-      "sha256": "9603f12b6ad9988350fe39375c01343d2106aa694ebe74bc203c3911fa7f5e5a"
-    },
-    {
-      "bytes": 4137,
-      "path": "docs/ru/user-guide/14-predstavleniya.md",
-      "sha256": "82d86d24a3791e5bcfbf73ce879289a9c7d6098b3728781156551a7c8ade7fc0"
-    },
-    {
-      "bytes": 6755,
-      "path": "docs/ru/user-guide/15-filtr.md",
-      "sha256": "1e258c4b08d24479209941cf596dcce77faa2cad92bf4b2d09e7006c3bbeba2e"
-    },
-    {
-      "bytes": 7054,
-      "path": "docs/ru/user-guide/16-sortirovka.md",
-      "sha256": "117314edd0b7672648161b46c8fcf312197741157ea22396efab1ded0a2fd20c"
-    },
-    {
-      "bytes": 3867,
-      "path": "docs/ru/user-guide/17-gruppirovka.md",
-      "sha256": "6d9731790241ccb1376605a731ca2921be094e1b8382bd7247c06b8e94bc3236"
-    },
-    {
-      "bytes": 1232,
-      "path": "docs/ru/user-guide/18-tsvet-zapisei.md",
-      "sha256": "5b479f57eeae306877224c15d1d43eaf3b31b89c310d6453ba4cccfe51cf48f0"
-    },
-    {
-      "bytes": 1230,
-      "path": "docs/ru/user-guide/19-itogi-pod-kolonkami.md",
-      "sha256": "276e5c026220573ca5951bf9febacf49b40f084740a12e0aa1a2d23e9ed88dc5"
-    },
-    {
-      "bytes": 1325,
-      "path": "docs/ru/user-guide/20-poisk-v-predstavlenii.md",
-      "sha256": "c6a2f14450a4e403679f86b25f32a76d3f182ef69a50e78981eef4e871250793"
-    },
-    {
-      "bytes": 4092,
-      "path": "docs/ru/user-guide/21-vydelenie-kopirovanie-i-vstavka.md",
-      "sha256": "8ac9df1e348c6d2b4d76c068f4e299d6e318b529a6d6cf9deb13ed33c5a3292d"
-    },
-    {
-      "bytes": 1014,
-      "path": "docs/ru/user-guide/22-otmena-deistvii.md",
-      "sha256": "5d09cc7720e66b8ac9e7e9c0f28caeaba64cb367c770e75bd7b507cb8c9c5092"
-    },
-    {
-      "bytes": 2156,
-      "path": "docs/ru/user-guide/23-import-iz-csv-i-excel.md",
-      "sha256": "2fc201a7ca485ee695e462196d7e7fc171448edeabd17c66b80f6a302831c83b"
-    },
-    {
-      "bytes": 1027,
-      "path": "docs/ru/user-guide/24-eksport-v-csv-i-excel.md",
-      "sha256": "11bdcac620b72f9eaeb7deb59c749cd3945fd0191642345d93dbbf40aa82c694"
-    },
-    {
-      "bytes": 3129,
-      "path": "docs/ru/user-guide/25-kanban.md",
-      "sha256": "6660bd457e42cff467c83a8560a08ce113b4d956a2b20ab3e36a88f555cda121"
-    },
-    {
-      "bytes": 6888,
-      "path": "docs/ru/user-guide/26-formy.md",
-      "sha256": "b9ac669c1c467bb39a83aec1e2a55a8527eebbcb782092645570a8a24de89d5a"
-    },
-    {
-      "bytes": 22662,
-      "path": "docs/ru/user-guide/27-avtomatizatsii.md",
-      "sha256": "627cd59a80376420d640e6d69ec51bb27e2dc2727b0e0a8220f5e303c3e03aa9"
-    },
-    {
-      "bytes": 78653,
-      "path": "docs/ru/user-guide/28-interfeisy.md",
-      "sha256": "a4b1bad2f0501aba5c782af5927d30f014f78f81368b5d6e4d45f62293357b46"
-    },
-    {
-      "bytes": 1620,
-      "path": "docs/ru/user-guide/29-iskhodyashchie-adresa.md",
-      "sha256": "ee87502f3ef847fa65fb0bbbba5d613681b76ffb9f8d9f9e186f6264c5172c5f"
-    },
-    {
-      "bytes": 1598,
-      "path": "docs/ru/user-guide/30-bystryi-perekhod.md",
-      "sha256": "85d0b34554336829e670ad3aba0288443d71d4cfc3ecb16f65a526ad65563f83"
-    },
-    {
-      "bytes": 7146,
-      "path": "docs/ru/user-guide/31-sovmestnaya-rabota.md",
-      "sha256": "dc7c3f1962eb13194f5e25e46e6f27afa3835e971e44ad1907e039bad0c0456a"
-    },
-    {
-      "bytes": 6455,
       "path": "docs/ru/user-guide/32-bezopasnost-uchetnoi-zapisi.md",
-      "sha256": "8b543d928a91971f289a449c4faf677a992c2ff4c109eadc3f7d8d46ea243f4e"
+      "sha256": "c593e4633a688505e45670db4b115f6b67de81bf31738852d54b6064f5b1014b"
     },
     {
-      "bytes": 17861,
+      "bytes": 18585,
       "path": "docs/ru/user-guide/33-administrirovanie-organizatsii.md",
-      "sha256": "c7e0ca85439befa2287eb7fa1bed8c1bf0d6497c637609542a57fb66d98f3633"
+      "sha256": "f5d3c4dd1dcc85b3cfcfbe869faea7bc919f452d6db3217c12a62cd8bfa9e81c"
     },
     {
-      "bytes": 1810,
+      "bytes": 1811,
       "path": "docs/ru/user-guide/34-api-dlya-integratsii.md",
-      "sha256": "87b6db6f33300216b17b5e37b1b0860e90d617047c1488a3adf1c59106e48b3e"
+      "sha256": "207dfd264e7457dbde5aba1b5aaf2852b7a32434d580d478162a2be1b49610ef"
     },
     {
-      "bytes": 896,
+      "bytes": 897,
       "path": "docs/ru/user-guide/35-dostupnost.md",
-      "sha256": "7a3b3ca769450d0dc444dd8d288de6d05d3883a5a426466c752ce0dd6c2b4abf"
+      "sha256": "250cb803d8136866ca8910e396dade9852db215c347d7d3f2801738aa35fb746"
     },
     {
-      "bytes": 765,
+      "bytes": 766,
       "path": "docs/ru/user-guide/36-o-programme.md",
-      "sha256": "372251fd4d2765d127df5fd4a14572c1a8a374057e21920601546babd5a39ede"
+      "sha256": "ce0ba3397f8ce496f2a3ea6c8b97026be0068bce0a29bb142317a900cacc40bf"
     },
     {
-      "bytes": 589,
+      "bytes": 590,
       "path": "docs/ru/user-guide/37-tema-oformleniya.md",
-      "sha256": "c191fedb65ef6d4570c2dab048bf06ab7769fc9f74c99aa4955a837cd519acf0"
+      "sha256": "de72adc3a244521fafafa1eb6ae0a7c18070897b136116f069667249fc3d6867"
     },
     {
-      "bytes": 1067,
+      "bytes": 1068,
       "path": "docs/ru/user-guide/38-yazyk-interfeisa.md",
-      "sha256": "f10af98a937762fe83c20358f6e2a3ee2c79ec5105e3c60c347707265141f88e"
+      "sha256": "667a8dafc288f6a47bea7bf8dedeff124f2fbe877270bb2f37cacae5f0e3a5cf"
     },
     {
       "bytes": 71041,
@@ -857,14 +857,14 @@
       "sha256": "725bf2c572e9448dd2050180a70474817ba5758bbaf9396524813bafa4975c2c"
     },
     {
-      "bytes": 67707,
+      "bytes": 67587,
       "path": "docs/ru/user-guide/img/about.png",
-      "sha256": "fa64c327774b393c9c9271d9f1c0f6b80e7005a0d369afd36c283267b4de734d"
+      "sha256": "f192028b15c6d8403cb2e252fb16440b72a80555b66aa96dbbf7c71de0a22fd1"
     },
     {
-      "bytes": 97420,
+      "bytes": 97687,
       "path": "docs/ru/user-guide/img/access.png",
-      "sha256": "60aa02171ab5bbe7dcb6435a805d6d2ad17e05a76efd30979807a33bfc29d65b"
+      "sha256": "cb31a8c4e54c75ae0ee142622ac167b47ab78bb522615a26423c5580e415f6ea"
     },
     {
       "bytes": 47611,
@@ -872,19 +872,19 @@
       "sha256": "67a8b64ca7eeb93a408f29a17973fc8a59eda852dba63cbb78955f0f9ce5bd56"
     },
     {
-      "bytes": 133632,
+      "bytes": 135948,
       "path": "docs/ru/user-guide/img/admin-audit.png",
-      "sha256": "70df762a93749c2479893fa4b1254d470b408028e3e70ae7e3167237bf8fcd7f"
+      "sha256": "ed6aecdb35010b720ca8f57eb8f59c716f4fcb4da5ccd8b30ac48b8728b486a9"
     },
     {
-      "bytes": 127015,
+      "bytes": 127891,
       "path": "docs/ru/user-guide/img/admin-delete.png",
-      "sha256": "ffd240d8dde8c6534643a3ca45069f47bb7feff69ef5ba1369cd464096209c74"
+      "sha256": "7d2c0886dac94c1e1164c38bf2f798fede9b0d096b5817f3193f4e05f96d5df5"
     },
     {
-      "bytes": 90847,
+      "bytes": 91200,
       "path": "docs/ru/user-guide/img/admin-exports.png",
-      "sha256": "618e60fda7641cec4ed473d0aa04bd51c2adc2c8b16449fb03629d70f7947efd"
+      "sha256": "2caaf1282a563a3a9cbaea96e5266b2ed8182ca6d2218fe15ed213c09238f392"
     },
     {
       "bytes": 132700,
@@ -892,14 +892,14 @@
       "sha256": "d1c540ab34f66ebaef5ef5e48fc38dcdc1ba8de17cc5628bfe9d2d9a30c71c89"
     },
     {
-      "bytes": 91614,
+      "bytes": 91454,
       "path": "docs/ru/user-guide/img/admin-instance.png",
-      "sha256": "0857e4cd78709c192b033672af5bafbbe3ffb91e240736a4fa91891deb83048d"
+      "sha256": "05f9808a846c4b48a0bbd209208c34301c06f5159a9605ec427212f30247c93e"
     },
     {
-      "bytes": 85733,
+      "bytes": 86299,
       "path": "docs/ru/user-guide/img/admin-users.png",
-      "sha256": "7fc02dd9f27351fd290f2da5f270f3b61fbbea7d85a814ab1b2c1299576838b0"
+      "sha256": "a28dbafc63ab946d32a9281d40bc658834508f84061840e468902d0edbff1418"
     },
     {
       "bytes": 128407,
@@ -907,149 +907,149 @@
       "sha256": "7c66ebea554fd33d9d5fedee3eeaceb3972ce30455081ea9d311967cacaf324e"
     },
     {
-      "bytes": 65502,
+      "bytes": 65879,
       "path": "docs/ru/user-guide/img/attachments.png",
-      "sha256": "5cfc523452aef89f99adb2c0afc88f1749706dfe70d563a5d4c3e956c8581657"
+      "sha256": "2ea9e80f3861248e84844584732baada4226b4a2c88c233546f69a6ef9e4d698"
     },
     {
-      "bytes": 76001,
+      "bytes": 76205,
       "path": "docs/ru/user-guide/img/automation-editor.png",
-      "sha256": "93bc0c8ba0d7e06b02fe20e35b9b194d43e239c7432b5329f7eb875e96053141"
+      "sha256": "ae1a5442c1461a3bb26877388f920fd1eaeccadfe4ab353af3271a26588e6770"
     },
     {
-      "bytes": 59862,
+      "bytes": 59687,
       "path": "docs/ru/user-guide/img/automation-log.png",
-      "sha256": "cec5d6e5c9ae1601c6f83be718540142766a7becbb44f09c355c0a9e6a919d24"
+      "sha256": "18b38eaab2d93871f066fb91fe0754931ce2837328363a0f2d04e8e7aa374e2e"
     },
     {
-      "bytes": 80118,
+      "bytes": 79739,
       "path": "docs/ru/user-guide/img/color-field.png",
-      "sha256": "3a72077430f971ca7300ff99d08043c29c99964ac5799bf84a134c5a2e1f00d4"
+      "sha256": "7a9156a97904226fdc0ec82cd7beb5b11b6f7abd2163aea246d92a1a04dc6b2b"
     },
     {
-      "bytes": 78030,
+      "bytes": 77695,
       "path": "docs/ru/user-guide/img/colors.png",
-      "sha256": "cb8bd5480ff61d7c7a59b59f87e2967f4d4eca59d055e5c8e3bace1c5eea4efc"
+      "sha256": "ae5c7470c893e630f6a0e23aa978813f2941a7a01182b1c3fa91b0fab4418aa8"
     },
     {
-      "bytes": 56303,
+      "bytes": 56588,
       "path": "docs/ru/user-guide/img/count.png",
-      "sha256": "30e50652196756354236f5d2890fc32fa2dba9d22c619c9c158f0a6566660f20"
+      "sha256": "5be15e5e3b5c058d0c732e379ec31d98954ee680a05ff856df65d8748e9dc4aa"
     },
     {
-      "bytes": 75724,
+      "bytes": 75632,
       "path": "docs/ru/user-guide/img/data-export.png",
-      "sha256": "1447ff1270d761919c0c148b1f8f743751ae8759b00d41c5b7b6c7db55bc4440"
+      "sha256": "57e3d6a6d8675157f30d333aba1e7095b2209e30c83933a589daa959c6ee425b"
     },
     {
-      "bytes": 63014,
+      "bytes": 63012,
       "path": "docs/ru/user-guide/img/export.png",
-      "sha256": "b4b1f2787b0a4376d09c73c324aa9a5b40631b949b7a6203a1b45f3d9e992c58"
+      "sha256": "edf668d2f809229b26abc733cc3416fd49fd37a1916fdc0bae4517c57e927657"
     },
     {
-      "bytes": 77756,
+      "bytes": 77757,
       "path": "docs/ru/user-guide/img/field-menu.png",
-      "sha256": "93c56b158536a05bd131df6c21a27928ff17af32fb65130d7e036dcd614d9a0b"
+      "sha256": "33976ad9d34f5acd868bb85987620a2e19fb940205a61d0d6445376aa6ae4c34"
     },
     {
-      "bytes": 82394,
+      "bytes": 82737,
       "path": "docs/ru/user-guide/img/field-rules.png",
-      "sha256": "7c6502da18b645bce87fc60939bc787a9f7e42bfc80dfacd2af9cf1a03b4358e"
+      "sha256": "0751e8b52285c9d8b1ef1650cc4ad33f45b0b5b90be864deb8d94e8c134d036e"
     },
     {
-      "bytes": 94564,
+      "bytes": 94737,
       "path": "docs/ru/user-guide/img/field-type.png",
-      "sha256": "3f9fcee4a5eeee5d3dbc8b9a1c6e7509918a72d80b86f157107281b5f80d50d8"
+      "sha256": "59594c3a9d97f9d125957ccd0e3e623d3012d062e5748a225dcfa56ed120a674"
     },
     {
-      "bytes": 57456,
+      "bytes": 57497,
       "path": "docs/ru/user-guide/img/field-types.png",
-      "sha256": "1eeef5d78511f1084cb4d3942d61fa48b6424ab2e3ece9623e04046d6b8e42c2"
+      "sha256": "acdf9926ffe59a54b86b7af6d396750a5b1a56e71a9031031fe8430a0ea08f95"
     },
     {
-      "bytes": 71041,
+      "bytes": 71863,
       "path": "docs/ru/user-guide/img/filter-path.png",
-      "sha256": "3da1f13bd2f4d4dba2e809656bd3a7ce2329ae5646e2e489aecfb9b81480c2e2"
+      "sha256": "bfd9edf4c8b5e10b61a5bcc8bb2ffa12b27341062c88604731e7f8c14df388cb"
     },
     {
-      "bytes": 66629,
+      "bytes": 66630,
       "path": "docs/ru/user-guide/img/filter.png",
-      "sha256": "5dc39b2df2ef68d4757fb3a6e0f9f135880df6c3bb2ab5c05d9cde868ba3830e"
+      "sha256": "b48d3fd5b921386d459cecdecfedf1ca70e8325e404ce25ca96c64db550d7c57"
     },
     {
-      "bytes": 84499,
+      "bytes": 80562,
       "path": "docs/ru/user-guide/img/form-builder.png",
-      "sha256": "947b72019b93b7ffa3d5f4071eeb6360478f192aeeab0147e24b910dd9dad16b"
+      "sha256": "8ce15eb1cfb36a190e31900268f6d57fda9227e51aab8805078100030d9b2311"
     },
     {
-      "bytes": 34549,
+      "bytes": 34548,
       "path": "docs/ru/user-guide/img/form-public.png",
-      "sha256": "ee6fb67d9190841a3af7eb7fc84dd6bb8d64899163d217bf085e03e648a26067"
+      "sha256": "d5e1383de8e15e4ea02c175d7ab2e47301c9319f3b4af3fadba0a69d05e6bff1"
     },
     {
-      "bytes": 63878,
+      "bytes": 64230,
       "path": "docs/ru/user-guide/img/form.png",
-      "sha256": "9cff330d45e5f2a6a5ce6ba802969cd1eba815755ba8855f90c26641723297d9"
+      "sha256": "275f44be602ca078ddcf1ee8244a4905e4ab33550dec6a7b9ee44c12fcca489e"
     },
     {
-      "bytes": 91452,
+      "bytes": 91795,
       "path": "docs/ru/user-guide/img/formula-hint.png",
-      "sha256": "7fc745e980c238465ec43e2e7a460575edf15265cc355a06b373a6d314ad23d4"
+      "sha256": "46a330e01a5dad2b000e439e69541ebedc93a71687486ee07a1fcca7c961d4e8"
     },
     {
-      "bytes": 93288,
+      "bytes": 93584,
       "path": "docs/ru/user-guide/img/formula-mistake.png",
-      "sha256": "de37bb367a8c7799388b583545d6e37af4ca5d39fcd544112ba714df72c8de95"
+      "sha256": "5075d175dea415d552fb3655cdf1d09a97f87bc6f6c22f8d817a85635050f58b"
     },
     {
-      "bytes": 94249,
+      "bytes": 94623,
       "path": "docs/ru/user-guide/img/formula-offers.png",
-      "sha256": "e38f89ff35a8ebb024677a6c725d1985fb3679154d8d88e4f8128d21816b07c0"
+      "sha256": "c4fe25391230ea2a72b8367e1cf2fcf0a4710e2264a8b1ea84b5416e1dfde3b5"
     },
     {
-      "bytes": 56599,
+      "bytes": 56882,
       "path": "docs/ru/user-guide/img/formula-primary.png",
-      "sha256": "b686eebf40e47b10b68d0bdec1a5c92e7b4eee26b2ba8f9130f5fa1c7b3ea04b"
+      "sha256": "85f5bb6adc86900dd6cfc6388df310656546c61151613d371ac55cc9b0974258"
     },
     {
-      "bytes": 57267,
+      "bytes": 57554,
       "path": "docs/ru/user-guide/img/formula.png",
-      "sha256": "0f42055928793b35ccfb80cc0af5e8e1f2f520c6e2eeec7d8de4cac862c98298"
+      "sha256": "a889dd0767cc5c13bb1a105d0b89a9e85ef2c670d1de5431a666936be102e16f"
     },
     {
-      "bytes": 54088,
+      "bytes": 54087,
       "path": "docs/ru/user-guide/img/grid-dark.png",
-      "sha256": "c75e6fd85c346fddef52dc67dbe1a1030fea997da06b5f261a30b01ae81552ef"
+      "sha256": "cb440645214152b5c3702f114ce00c6d163e3cf5b384bfdd61618a21ada4b384"
     },
     {
-      "bytes": 54629,
+      "bytes": 54630,
       "path": "docs/ru/user-guide/img/grid.png",
-      "sha256": "63bc1ecfad36b4d064c58debddf395158127de7fe053f8f271639b5c48d968ff"
+      "sha256": "6359ed260f13a63467492b2e809678ec5be98e91edb6a5a69e822ad4721586b3"
     },
     {
-      "bytes": 67825,
+      "bytes": 67823,
       "path": "docs/ru/user-guide/img/groups.png",
-      "sha256": "f41e946678b4b5f8f64eeb1b1036527d89a85e036920e1b13b54ee37a1ecf31d"
+      "sha256": "3c8467668080d851a11c4b8f5775a63ad7b1c511b1114cdafcdbb4dc904bed92"
     },
     {
-      "bytes": 35881,
+      "bytes": 35862,
       "path": "docs/ru/user-guide/img/home.png",
-      "sha256": "178460bb138c0c1db2b11f57e96d0f00ed32df146ef08ca61f9bb84a0753c8e1"
+      "sha256": "e92e172146e5959a3162bf67d36660f6be5b7b4bba82416ace4d91eb7a006801"
     },
     {
-      "bytes": 72771,
+      "bytes": 72772,
       "path": "docs/ru/user-guide/img/import.png",
-      "sha256": "2896303911bfb10fe6d4037249d630efcb6447787492881a51f1d2b1f5c513c9"
+      "sha256": "4b8ecc606d1462d528dd986c13b1d1a753f8df88466ad7c400e520867ce380ab"
     },
     {
-      "bytes": 127357,
+      "bytes": 127582,
       "path": "docs/ru/user-guide/img/interface-builder.png",
-      "sha256": "9508c48b5b381630b7d42115c862d31dc3dfab969945e18c76a68923d33df962"
+      "sha256": "f7e5416db3f6267453c176ce61af13ed488fe4d78f98aba3c2c352126442cbc9"
     },
     {
-      "bytes": 128276,
+      "bytes": 128350,
       "path": "docs/ru/user-guide/img/interface-current-user.png",
-      "sha256": "38fe1e0341afaa87e9e6fa39e9a95044f4667aaff57d64227dbd0639565992fb"
+      "sha256": "4a04b6dced6a82ea79c9c2092b0e8582d2197e2c005f12fb70106f5c041e978f"
     },
     {
       "bytes": 37148,
@@ -1057,9 +1057,9 @@
       "sha256": "eb7bf43c0d239ba7803eb8def766f686b4a1feec9689dd0f15b94256e72b9821"
     },
     {
-      "bytes": 59098,
+      "bytes": 59000,
       "path": "docs/ru/user-guide/img/interface-grid-window.png",
-      "sha256": "0bf5dd5cb0192298dd1ae71264cb85af35a0d0e73ea65ec449d97b2e9858a3b3"
+      "sha256": "4a6aabee816c9e4a72475c0044c47066e1f45aa1df98a90511fa323f70338f8e"
     },
     {
       "bytes": 47230,
@@ -1072,24 +1072,24 @@
       "sha256": "14bbd3ff689a5d5a69b15bf02dd41ec27739ab558aa0435e5824e788dc0e74f2"
     },
     {
-      "bytes": 62130,
+      "bytes": 62500,
       "path": "docs/ru/user-guide/img/kanban.png",
-      "sha256": "f109c0f8ddbb7eeff8c2cdfc667b44cf60d94a4e94d8e6e3cbc139c1e232063e"
+      "sha256": "a20f8aa6781a09fa5c1819066f82afe7ec136f7b5380091f2f8b8fd74091db78"
     },
     {
-      "bytes": 70000,
+      "bytes": 70332,
       "path": "docs/ru/user-guide/img/language-en.png",
-      "sha256": "4bb21ebaceb875939422bb9cc02014290eea9c489a55cc0b34d9256828a4383c"
+      "sha256": "e5ac1f09ef375085dd5c4ef4c57689d88bdf72f18ae25f3bbb5618b86d11b1f3"
     },
     {
-      "bytes": 103901,
+      "bytes": 104226,
       "path": "docs/ru/user-guide/img/link-choose-chain.png",
-      "sha256": "1ed3876e3d51ba66c65f613885ad0bfcb2c3a912bf4e744c872c2e67ced2a9ae"
+      "sha256": "257499427ae747a3a665bdad0afba79df66d649912fb689951a1e0d6a945ef84"
     },
     {
-      "bytes": 61074,
+      "bytes": 61128,
       "path": "docs/ru/user-guide/img/link.png",
-      "sha256": "210ff7f52c2dd858ce27710118cfc5e2dd4298a259e9fe45c54f63df503aace2"
+      "sha256": "fae4a8566d17d5a83bd34e1757e667d1257022fc4ce465cd958a5af344cdf138"
     },
     {
       "bytes": 20315,
@@ -1097,54 +1097,54 @@
       "sha256": "b9af74c8e54f4f2f7223d34140edb634019a265a6a84cb452c1fda0fb4e86dd6"
     },
     {
-      "bytes": 57302,
+      "bytes": 57598,
       "path": "docs/ru/user-guide/img/lookup.png",
-      "sha256": "34bc691fea9d1dfa69d00ea02151299e6758746c7fe359e66f7d2f1d988008cd"
+      "sha256": "2022783f0b771d9967a67de5398d090eb36422f2ca46ed7e78d2ed3c53c7d59b"
     },
     {
-      "bytes": 61966,
+      "bytes": 62006,
       "path": "docs/ru/user-guide/img/multiple-select.png",
-      "sha256": "0b046134b5d95dc471074f16ae62012181e2f7064850f9354ea562bd9d2a2869"
+      "sha256": "fcf650566c0e53539a09938afd220b199926026ffb41d9f601e409d0b458b86d"
     },
     {
       "bytes": 70205,
       "path": "docs/ru/user-guide/img/new-field.png",
-      "sha256": "7dc7389fee02765a53dd5e128693397ed87e78f4c4310973bf0ca492bea02363"
+      "sha256": "85f136e5d412ccf1c70315cff912993451c5f07c11c4cd2de03e27e3698de8ab"
     },
     {
-      "bytes": 25326,
+      "bytes": 25341,
       "path": "docs/ru/user-guide/img/pdf.png",
-      "sha256": "1b23395d391fc640d8e748a6e01c5719adad706ef06dcbb656ec38d9e5562583"
+      "sha256": "46c4dea35743c13bebb3ef3957094708c5e871cec45206c6f9a914b7988b391f"
     },
     {
-      "bytes": 53223,
+      "bytes": 53225,
       "path": "docs/ru/user-guide/img/range.png",
-      "sha256": "30c602a87e9cbd3538b21911ef158e9c1da6e20e6be0c6da73cfd31326a3e21e"
+      "sha256": "c1bdc261479ac518db884b6671413acafd6d12e8e01b38da821030a22c794539"
     },
     {
-      "bytes": 61337,
+      "bytes": 61338,
       "path": "docs/ru/user-guide/img/record.png",
-      "sha256": "27189c7b49d2b07ccd030852c22df4b6585e1ebf2dbf30e0c0d63e07220c35a7"
+      "sha256": "42260785b034c7cc84f02ac9b097efd942dee48b74c39cbae4b5d6cc2e1fd058"
     },
     {
-      "bytes": 61513,
+      "bytes": 61883,
       "path": "docs/ru/user-guide/img/rich-text.png",
-      "sha256": "3e507bb125321494493da13148363720f4773b203ef1c3d299d52342bde72260"
+      "sha256": "971c4ffbd261d9717bfddf8d9fc29ea91ca7b5f318724148eeb27cab802cf0cf"
     },
     {
-      "bytes": 114783,
+      "bytes": 115004,
       "path": "docs/ru/user-guide/img/rollup-form.png",
-      "sha256": "55bd51fdff88229c5971b8f2d952d3a857aa219f539d71cf0fa645adb093c1f0"
+      "sha256": "c211d55f54dccd657d9bdb40b78c59a252f247b8af232f69882e3e41609c1f09"
     },
     {
-      "bytes": 57000,
+      "bytes": 57285,
       "path": "docs/ru/user-guide/img/rollup.png",
-      "sha256": "a47f561059c2dae080314b73a3f57d9fa9cdd837ea7c944a96551d5837454eaa"
+      "sha256": "fa212d537f37c0f36312697fb4b7a44c94704456ea9dd85b0c465d5c5a556086"
     },
     {
-      "bytes": 64231,
+      "bytes": 64232,
       "path": "docs/ru/user-guide/img/search.png",
-      "sha256": "736c9943f07de9f511f3db234c04ce7e95f74f3cec8a1884ce259a24e14d4c16"
+      "sha256": "fb5dd5454f70a633ab2cd809f07c33b37eefc0f73d442338ecde4ee0530347d7"
     },
     {
       "bytes": 25254,
@@ -1152,64 +1152,64 @@
       "sha256": "e4732332f08e8d8ec23fe7351fe865598c26e7a7a41b6f0f849f982c4b12881c"
     },
     {
-      "bytes": 96415,
+      "bytes": 96715,
       "path": "docs/ru/user-guide/img/second-factor-setup.png",
-      "sha256": "1afb302db11354ec92abb31c890c337129d3c4b26850494fdba72db06abcf25b"
+      "sha256": "b099df19fced1f169e370b74f972fed9c582db1c16441e7d33669c24538d8353"
     },
     {
-      "bytes": 72382,
+      "bytes": 72290,
       "path": "docs/ru/user-guide/img/sessions.png",
-      "sha256": "083b854ed9734d1d36e22d2eeff43eb041b95a114d4e51b4b0fa05430d73b215"
+      "sha256": "d4fefbebf293d150f447f0c43253ed963242d5d2f5a3c0eb908a199dd2fc83b8"
     },
     {
       "bytes": 61249,
       "path": "docs/ru/user-guide/img/sorted-held.png",
-      "sha256": "ec7fe2cf9fbf7b705ce6cd36015b0e1d200230ae9dbb376bdb3b8bda886c04b6"
+      "sha256": "7c05c67d3873a65e1af0ce3f6d062a3b52d076473cf43ffe4640ff1a433c56c7"
     },
     {
-      "bytes": 70060,
+      "bytes": 70061,
       "path": "docs/ru/user-guide/img/switcher-records.png",
-      "sha256": "398d1d836ea47c02a8702f4068087ef8c8d6270ceee2d054ed3f131e98093bef"
+      "sha256": "bd016ad92d731669466a135e578196136ac9f15f52a979ae2d49defb8a0f8eef"
     },
     {
       "bytes": 67484,
       "path": "docs/ru/user-guide/img/switcher.png",
-      "sha256": "ec246c7722adb2f528c94f370d89195e1893b8e788e4c005e24731827670520a"
+      "sha256": "ec29ff2090d84fe93d1a62fd9538be72d5a01d1bce6ac276240ccbf77d4632bc"
     },
     {
-      "bytes": 74710,
+      "bytes": 74829,
       "path": "docs/ru/user-guide/img/table-copy.png",
-      "sha256": "dd073d62b9d865c49c4e8815eec28de9a5c9a8f128e9104b9fda3a489e889af9"
+      "sha256": "801841dc5ee7a8982de4284f2c50b507f8af319d679892b4f29baaac863573ac"
     },
     {
-      "bytes": 107141,
+      "bytes": 106915,
       "path": "docs/ru/user-guide/img/tokens.png",
-      "sha256": "a95763de08c57cbfd20275b929de34ab05a85022f7f169bab3f795b150f49ac6"
+      "sha256": "2b87e436a79b5ea1d3f05d19d77b66469689ce1027fac35cbd9358fdc77fc21f"
     },
     {
-      "bytes": 51886,
+      "bytes": 51906,
       "path": "docs/ru/user-guide/img/user-groups.png",
-      "sha256": "d428f3ee1dd8cc7da3e3ac1042d45d6578f610537619316ea5221df18c5b0975"
+      "sha256": "821a375ea28a488a2a241435ee249c9b05f81f6fcf984aeda7bc720597314f2c"
     },
     {
-      "bytes": 55030,
+      "bytes": 55028,
       "path": "docs/ru/user-guide/img/views.png",
-      "sha256": "10a9f7c513a6babbab72524c3200ad2f56a129216a9e31ad04d2f044828d8d31"
+      "sha256": "160e2a211676f940c5f92567f2fabbc6ccb4f347581322b8bf9a9e2d2de82381"
     },
     {
-      "bytes": 3179,
+      "bytes": 3181,
       "path": "docs/ru/user-guide/index.md",
-      "sha256": "74587c10e25f6b3287df6f772d1a56c74b8bc20585f4cdd32e88ed620574ee23"
+      "sha256": "306e63b1984afe5918b8b79ee33942d33a38f3019df7f1f2e7689d5e89be3c77"
     },
     {
-      "bytes": 6428712,
+      "bytes": 6460273,
       "path": "docs/ru/user-guide/user-guide.pdf",
-      "sha256": "7907b1e4aa24871dd3957a7292647a9642d9147552750261cb21f0cb0a11a9b5"
+      "sha256": "f21a6303e4cb67874ca7c1909f2e5d01f1d3a2bd7f8d2bc1e43d43451d305936"
     },
     {
-      "bytes": 6022,
+      "bytes": 6086,
       "path": "releases/en/index.md",
-      "sha256": "4b2858ea1a6e17a9b8f085ec837118165e369654ffbefc81aeb4e6dfae58c8ba"
+      "sha256": "8d76f6a2fdd0e27e5c364fee2996c98ac03d1c92f58a44078255fda25a211243"
     },
     {
       "bytes": 1376,
@@ -1220,6 +1220,21 @@
       "bytes": 396,
       "path": "releases/en/v0.1.1.md",
       "sha256": "8f34fdd5386532ddcb72f89323d1effa9d2306f1440929d25b89ea8a0036d47d"
+    },
+    {
+      "bytes": 8919,
+      "path": "releases/en/v0.10.0-rc.1.md",
+      "sha256": "c997e41259aefd255d81b888ea4297d2b53d03b4c02a4497ef219e52c03a7d02"
+    },
+    {
+      "bytes": 2335,
+      "path": "releases/en/v0.10.0-rc.2.md",
+      "sha256": "edf50e01eb72c0d22b79851262c97757f2e98425240dd1a8478629921b6808f3"
+    },
+    {
+      "bytes": 8295,
+      "path": "releases/en/v0.10.0.md",
+      "sha256": "7d336626ed4d1be246b7dcf75db510a475c0dfe5aeee1233acfde4ba709c56d0"
     },
     {
       "bytes": 1649,
@@ -1312,9 +1327,9 @@
       "sha256": "a2e35b19776c9bb4ef111f9eae8475a5ea6aec3aa8db3c4bfa106709e6f67905"
     },
     {
-      "bytes": 10221,
+      "bytes": 10337,
       "path": "releases/ru/index.md",
-      "sha256": "874d9e4372a06fd0144af43e4ad35dfa1a7ddfab39f69062fab020a613c18680"
+      "sha256": "1b6ca7388f7bc08a6ed42f282c97b5a0aa747d391c91f00972841343527ae803"
     },
     {
       "bytes": 2168,
@@ -1325,6 +1340,21 @@
       "bytes": 571,
       "path": "releases/ru/v0.1.1.md",
       "sha256": "c8dab7dfcd6204610143fc2378f10ed57e33103575a6f703872ce154c81d05b5"
+    },
+    {
+      "bytes": 13930,
+      "path": "releases/ru/v0.10.0-rc.1.md",
+      "sha256": "9f49028b9d209fa22ff0fc25bf1d8f8fc80deee159515f703317a8c06bd5581d"
+    },
+    {
+      "bytes": 3786,
+      "path": "releases/ru/v0.10.0-rc.2.md",
+      "sha256": "6b81ea4e54309bdb50d21cc8346c11b28121f6cf63450ada110adda0edfe13e7"
+    },
+    {
+      "bytes": 12636,
+      "path": "releases/ru/v0.10.0.md",
+      "sha256": "b9153a667fda140884790ee39136ba759b215292b4b272b313cf149c5568240f"
     },
     {
       "bytes": 2808,
@@ -1419,5 +1449,5 @@
   ],
   "product": "xtab",
   "schema": 1,
-  "version": "v0.9.1"
+  "version": "v0.10.0"
 }

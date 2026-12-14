@@ -1,7 +1,7 @@
 ---
 title: "Attachments"
 description: "An Attachments field holds files: contracts, scans, photos."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 11
 ---

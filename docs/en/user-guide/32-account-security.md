@@ -1,7 +1,7 @@
 ---
 title: "Account security"
 description: "You set up your own account in the profile: the circle with your initials → Profile."
-version: "v0.9.1"
+version: "v0.10.0"
 lang: "en"
 order: 32
 ---

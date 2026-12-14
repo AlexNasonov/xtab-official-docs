@@ -7,7 +7,7 @@
       "name": "LicenseRef-Proprietary",
       "identifier": "LicenseRef-Proprietary"
     },
-    "version": "0.9.1"
+    "version": "0.10.0"
   },
   "servers": [
     {
@@ -12702,7 +12702,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -12842,7 +12842,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -12982,7 +12982,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -13131,7 +13131,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -13943,7 +13943,7 @@
         "tags": [
           "interfaces"
         ],
-        "summary": "Create records through an element (its user at the level «work», when the element allows\ncreating): only the fields it marks editable. A field its required filter leaves one value\nfor — «is», «is me», one of «is any of» — takes that value when not given, a field it does\nnot let change too: the record stays among those it shows. `before` and `after` — only when\nit lets change the order, and only a record it shows.",
+        "summary": "Create records through an element (its user at the level «work», when the element allows\ncreating): only the fields it marks editable. A field its required filter leaves one value\nfor — «is», «is me», one of «is any of» — takes that value when not given, a field it does\nnot let change too: the record stays among those it shows. Created in a tab (`tab`), a field\nthe filter of the tab leaves one value for takes it the same way: the record stays in the\ntab. `before` and `after` — only when it lets change the order, and only a record it shows.",
         "operationId": "element_create_records",
         "parameters": [
           {
@@ -14017,7 +14017,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14048,7 +14048,7 @@
             }
           },
           "400": {
-            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14165,7 +14165,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14325,7 +14325,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14475,7 +14475,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14625,7 +14625,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14777,7 +14777,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14949,7 +14949,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -14990,7 +14990,7 @@
             }
           },
           "400": {
-            "description": "malformed-request: `of` does not fit the elements the element follows",
+            "description": "malformed-request: `of` does not fit the elements the element follows, or `tab` names no tab of the element the form of a new record was opened from",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15128,7 +15128,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -15277,7 +15277,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -15452,7 +15452,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -15591,7 +15591,7 @@
           {
             "name": "tab",
             "in": "query",
-            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it.",
+            "description": "A grid or a list with tabs: the number of the tab whose records are listed — the\nrecords, their count and their groups — under its filter; without it, every record of\nthe element. One record and changes are not narrowed by it; a record created in it takes\nthe values its filter leaves no choice about.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -19100,6 +19100,15 @@
             "format": "int32",
             "description": "The number of the element of records whose «+» opened a form of a new record: the\nnew record keeps to its filters. Without it — to the first element of the page of the\nform that creates its new records in it.",
             "minimum": 0
+          },
+          "tab": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The number of the tab of that element chosen when its «+» was pressed: the new record\ntakes the values its filter leaves no choice about, as those of the required filter of\nthe element. A tab the element does not have is malformed.",
+            "minimum": 0
           }
         },
         "additionalProperties": false
@@ -20071,7 +20080,7 @@
           },
           "code": {
             "type": "string",
-            "description": "What it is: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`,\n`license-ending`, `backup-none`, `backup-old`, `backup-failed`, `backup-foreign`,\n`files-missing`, `wal-stale`, `restore-check-due`, `jobs-dead` or `security-alerts`."
+            "description": "What it is: `license-read-only`, `license-rejected`, `license-grace`, `license-trial`,\n`license-ending`, `backup-none`, `backup-old`, `backup-failed`, `backup-foreign`,\n`files-missing`, `wal-stale`, `wal-archive-failing`, `worker-missing`, `restore-check-due`,\n`jobs-dead` or `security-alerts`."
           },
           "count": {
             "type": [
@@ -20147,14 +20156,37 @@
               "string",
               "null"
             ],
-            "description": "The last segment of the log sent."
+            "description": "No longer filled: the installation does not record each segment of the log it sends.\nSee `wal_waiting_since`.",
+            "deprecated": true
           },
           "wal_sent_at": {
             "type": [
               "string",
               "null"
             ],
-            "description": "When it was sent, RFC 3339."
+            "description": "No longer filled. See `wal_waiting_since`.",
+            "deprecated": true
+          },
+          "wal_waiting_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Since when segments of the log wait to be sent longer than 15 minutes, RFC 3339; absent\nwhen none waits that long."
+          },
+          "wal_waiting_segment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The oldest segment of the log waiting when the waiting began."
+          },
+          "wal_archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When the database last saved a segment of its log for the backups, RFC 3339; absent\nwhen it has saved none since its statistics began. The backups receive it within\n5 minutes unless an alert about the log says otherwise; the latest moment a restore\nreaches is shown by the backup status command on the server."
           },
           "restore_checked_at": {
             "type": [
@@ -21997,7 +22029,7 @@
       },
       "PageSpec": {
         "type": "object",
-        "description": "A page: rows on a grid of 12 columns — 3 on a window of middle width, 1 on a narrow one.\nA row has either cells, each showing one of its elements, or 2 to 3 columns, each showing\nsome of them top to bottom; a column is as high as what it shows.",
+        "description": "A page: rows on a grid of 12 columns; on a narrower window the parts of a row wrap into lines\nthat keep their proportions, on a narrow one they stand one under another.\nA row has either cells, each showing one of its elements, or 2 to 3 columns, each showing\nsome of them top to bottom; a column is as high as what it shows.",
         "required": [
           "id",
           "name",
@@ -23312,7 +23344,7 @@
       },
       "RowHeight": {
         "type": "string",
-        "description": "Height of the rows of a grid.",
+        "description": "Height of the rows of a grid. A text longer than its column — an email, a web address and a\nphone too — wraps by words onto the lines of a medium row (two) or a tall one (four), its\nparagraphs on lines of their own; numbers, dates, choices, people, linked records and files stay\non the first line.",
         "enum": [
           "short",
           "medium",
@@ -23869,7 +23901,7 @@
               "object",
               "null"
             ],
-            "description": "`opt_…` or the name of a choice, `true` or `false` for a checkbox, a day `YYYY-MM-DD`\nfor a date, a decimal for a number, an amount, a percent (as a share: `0.125` is\n12.5 %), a rating or a duration (its seconds), a text otherwise; none for `is_empty`\nand `is_not_empty`. A date with a time takes only `is_empty` and `is_not_empty`;\n`has` — only a text or a choice."
+            "description": "`opt_…` or the name of a choice, `true` or `false` for a checkbox, a day `YYYY-MM-DD`\nfor a date, a decimal for a number, an amount, a percent (as a share: `0.125` is\n12.5 %), a rating or a duration (its seconds), a text otherwise; none for `is_empty`\nand `is_not_empty`. A date with a time, a link and rich text take only `is_empty` and\n`is_not_empty`; `has` — only a text or a choice."
           }
         },
         "additionalProperties": false
